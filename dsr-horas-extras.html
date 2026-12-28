@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de DSR sobre Horas Extras: cálculo do reflexo no descanso</title><meta name="description" content="Calcule o DSR sobre horas extras a 50% e 100% a partir do salário, dos dias úteis, dos domingos e dos feriados do mês. Grátis e sem cadastro.">
+<link rel="canonical" href="https://erczmmr.github.io/dsr-horas-extras.html"><link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="Calculadora de DSR sobre Horas Extras: cálculo do reflexo no descanso"><meta property="og:description" content="Calcule o DSR sobre horas extras a 50% e 100% a partir do salário, dos dias úteis, dos domingos e dos feriados do mês. Grátis e sem cadastro."><meta property="og:type" content="website"><meta property="og:url" content="https://erczmmr.github.io/dsr-horas-extras.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sábado conta como dia útil no cálculo do DSR?","acceptedAnswer":{"@type":"Answer","text":"Em regra, sim, mesmo que você não trabalhe nesse dia. A exceção é o sábado que cai em feriado ou que a convenção coletiva trata como dia de descanso."}},{"@type":"Question","name":"O DSR sobre horas extras entra nas férias, no 13º e no FGTS?","acceptedAnswer":{"@type":"Answer","text":"Sim, para horas extras habituais trabalhadas a partir de 20/03/2023. O TST decidiu que o aumento do DSR também conta no cálculo de férias, 13º, aviso prévio e FGTS (Tema 9 de recursos repetitivos)."}},{"@type":"Question","name":"Quem falta sem justificativa perde o DSR?","acceptedAnswer":{"@type":"Answer","text":"Pode perder o descanso remunerado da semana em que não cumpriu o horário integral sem motivo justificado (Lei 605/1949, art. 6º). Esta calculadora não faz esse desconto."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadora CLT</a><nav aria-label="Calculadoras"><a href="salario-liquido.html">Salário líquido</a><a href="rescisao.html">Rescisão</a><a href="ferias.html">Férias</a><a href="decimo-terceiro.html">13º salário</a><a href="hora-extra.html">Hora extra</a><a href="adicional-noturno.html">Adicional noturno</a><a href="dsr-horas-extras.html">DSR sobre horas extras</a></nav></header>
+<main><h1>Calculadora de DSR sobre horas extras</h1><p class="sub">Descubra quanto as horas extras do mês aumentam o seu descanso semanal remunerado.</p>
+<section class="card" aria-label="Calculadora">
+<form id="calc"><label>Salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="2200" required></label>
+<label>Jornada mensal (horas)<select name="jornada"><option value="220" selected>220 h (44 h/semana)</option><option value="200">200 h (40 h/semana)</option><option value="180">180 h (36 h/semana)</option><option value="150">150 h (30 h/semana)</option></select></label>
+<label>Horas extras a 50% no mês<input type="number" name="h50" inputmode="decimal" step="0.01" min="0" value="10"></label>
+<label>Horas extras a 100% no mês<input type="number" name="h100" inputmode="decimal" step="0.01" min="0" value="0"></label>
+<label>Dias úteis no mês, contando os sábados<input type="number" name="uteis" inputmode="decimal" step="1" min="0" value="25" required></label>
+<label>Domingos e feriados no mês<input type="number" name="descansos" inputmode="decimal" step="1" min="0" value="5" required></label><button type="submit">Calcular</button></form>
+<div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
+<p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
+<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+    const he = CLT.horaExtra(v.sal, Number(v.jornada), v.h50, v.h100);
+    const dsr = CLT.dsrHorasExtras(he.total, v.uteis, v.descansos);
+    return { linhas: [['Valor da hora normal', he.valorHora], ['Total de horas extras', he.total], ['DSR sobre horas extras', dsr, 1], ['Horas extras + DSR', he.total + dsr]],
+      nota: 'Valor bruto, antes de INSS e IR, a somar ao salário. Vale para horas extras habituais.' };
+  };</script><script src="assets/app.js"></script>
+<h2>O que é o DSR sobre horas extras</h2>
+<p>O descanso semanal remunerado (DSR) é o dia de folga pago, de preferência no domingo. O salário mensal já inclui o descanso, mas só sobre as horas normais. Quem faz horas extras com habitualidade tem direito a um valor a mais no descanso (Lei 605/1949, art. 7º, e Súmula 172 do TST).</p>
+<h2>Como calcular</h2>
+<ol><li>Some o valor das horas extras do mês, já com o adicional de 50% ou 100%.</li>
+<li>Divida pelo número de dias úteis do mês. O sábado conta como dia útil, a não ser que seja feriado.</li>
+<li>Multiplique pelo número de domingos e feriados do mês.</li></ol>
+<p>Exemplo: salário de R$ 2.200 e jornada de 220 horas dão R$ 10 por hora. São 10 horas extras a 50%, ou R$ 150. Em um mês com 25 dias úteis e 5 domingos e feriados, o DSR é R$ 150 ÷ 25 × 5 = <strong>R$ 30</strong>.</p>
+<h2>O mês muda o resultado</h2>
+<p>Com os mesmos R$ 150 de horas extras, em um mês de 30 dias:</p>
+<table><tr><th>Dias úteis</th><th>Domingos e feriados</th><th>DSR</th></tr>
+<tr><td>26</td><td>4</td><td>R$ 23,08</td></tr>
+<tr><td>25</td><td>5</td><td>R$ 30,00</td></tr>
+<tr><td>24</td><td>6</td><td>R$ 37,50</td></tr></table>
+<p>Inclua os feriados do seu estado e da sua cidade. A convenção coletiva pode trazer regra própria, como tratar o sábado como descanso. Nesse caso, tire os sábados dos dias úteis e some-os aos domingos e feriados.</p>
+<h2>Perguntas frequentes</h2><h3>Sábado conta como dia útil no cálculo do DSR?</h3><p>Em regra, sim, mesmo que você não trabalhe nesse dia. A exceção é o sábado que cai em feriado ou que a convenção coletiva trata como dia de descanso.</p><h3>O DSR sobre horas extras entra nas férias, no 13º e no FGTS?</h3><p>Sim, para horas extras habituais trabalhadas a partir de 20/03/2023. O TST decidiu que o aumento do DSR também conta no cálculo de férias, 13º, aviso prévio e FGTS (Tema 9 de recursos repetitivos).</p><h3>Quem falta sem justificativa perde o DSR?</h3><p>Pode perder o descanso remunerado da semana em que não cumpriu o horário integral sem motivo justificado (Lei 605/1949, art. 6º). Esta calculadora não faz esse desconto.</p></main>
+<footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-28.</p>
+<p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+</body></html>

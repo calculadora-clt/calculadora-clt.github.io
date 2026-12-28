@@ -62,6 +62,13 @@
     return { valorHora: r2(vh), extra50: r2(v50), extra100: r2(v100), total: r2(v50 + v100) };
   }
 
+  // extras = valor das horas extras do mês, já com adicional; sábado conta como dia útil
+  function dsrHorasExtras(extras, diasUteis, descansos) {
+    if (!(diasUteis > 0)) throw new Error('Informe pelo menos 1 dia útil');
+    if (diasUteis + descansos > 31) throw new Error('Dias úteis, domingos e feriados somam mais de 31 dias');
+    return r2(extras / diasUteis * descansos);
+  }
+
   // horas = horas no relógio; urbano/doméstico: 20% e hora de 52min30s; rural: 25% e hora de 60min
   function adicionalNoturno(sal, jornada = 220, horas = 0, rural = false, pctConvencao = 0) {
     const pct = Math.max(rural ? 25 : 20, pctConvencao);
@@ -145,6 +152,6 @@
     };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, adicionalNoturno, rescisao, meses13, mesesFerias, anosCompletos };
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrHorasExtras, adicionalNoturno, rescisao, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

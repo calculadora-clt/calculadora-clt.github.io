@@ -24,6 +24,17 @@ eq(C.adicionalNoturno(2200, 220, 154, true).total, 385, 'noturno rural 25% sem h
 eq(C.adicionalNoturno(2200, 220, 154, false, 35).total, 616, 'noturno convencao 35%');
 eq(C.adicionalNoturno(2200, 220, 154, false, 10).total, 352, 'convencao menor nao reduz o minimo legal');
 
+// DSR sobre horas extras
+eq(C.dsrHorasExtras(150, 25, 5), 30, 'dsr 25 uteis e 5 descansos');
+eq(C.dsrHorasExtras(150, 26, 4), 23.08, 'dsr arredonda centavos');
+eq(C.dsrHorasExtras(150, 24, 6), 37.5, 'dsr com feriado');
+eq(C.dsrHorasExtras(0, 25, 5), 0, 'sem hora extra, sem dsr');
+for (const [u, d] of [[0, 5], [27, 5]]) {
+  let erro = 0;
+  try { C.dsrHorasExtras(150, u, d); } catch { erro = 1; }
+  eq(erro, 1, 'dsr recusa dias invalidos ' + u + '+' + d);
+}
+
 // rescisão sem justa causa, aviso indenizado
 const r = C.rescisao({ sal: 3000, admissao: '2023-03-10', saida: '2026-12-21', tipo: 'sem_justa', aviso: 'indenizado', fgts: 10000 });
 eq(r.anos, 3, 'anos'); eq(r.diasAviso, 39, 'aviso 39 dias');
