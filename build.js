@@ -1,7 +1,7 @@
 // node build.js — gera as páginas HTML, sitemap.xml e robots.txt a partir de pages/*.js e noticias/*.js
 const fs = require('fs');
 const path = require('path');
-const BASE = 'https://calculadora-clt.github.io';
+const BASE = 'https://descomplicandoclt.com.br';
 const SITE = 'Descomplicando CLT';
 const hoje = new Date().toISOString().slice(0, 10);
 
