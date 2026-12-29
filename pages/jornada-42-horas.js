@@ -25,7 +25,7 @@ module.exports = {
 <h2>O salário não pode diminuir</h2>
 <p>A emenda proíbe qualquer redução de salário por causa da nova jornada, e isso inclui os pisos salariais. Como o salário é o mesmo e as horas diminuem, o valor da hora sobe 4,76% agora e 10% a partir de 16/12/2027, sempre em relação ao divisor 220.</p>
 <p>Exemplo: com salário de R$ 3.000, a hora normal vai de R$ 13,64 para <strong>R$ 14,29</strong>, e a hora extra a 50% vai de R$ 20,45 para <strong>R$ 21,43</strong>. Use a <a href="hora-extra.html">calculadora de hora extra</a> para o total do mês. O <a href="adicional-noturno.html">adicional noturno</a> usa o mesmo valor da hora, e o <a href="dsr-horas-extras.html">reflexo das horas extras no descanso</a> tem regra nova.</p>
-<p>Quem recebe por hora, dia, tarefa ou peça deve ter o valor da unidade ajustado, para que a remuneração do mês não caia.</p>
+<p>Quem recebe por hora, dia, tarefa ou peça deve ter o valor da unidade ajustado, para que a remuneração do mês não caia. Para quem ganha o piso nacional, veja o valor da hora no <a href="salario-minimo-2027.html">salário mínimo de 2027</a>.</p>
 <h2>Duas folgas por semana</h2>
 <p>Cada folga tem 24 horas seguidas, e uma delas deve cair, de preferência, no domingo. As duas podem ser juntas ou separadas, e não precisam ser no sábado e no domingo. Uma semana com só uma folga exige convenção ou acordo coletivo, com média de duas folgas por semana no mês.</p>
 <p>Para quem recebe por mês, a segunda folga não aumenta o salário, porque o descanso já está incluído nele.</p>

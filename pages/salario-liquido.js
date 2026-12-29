@@ -22,6 +22,7 @@ module.exports = {
 <tr><td>Até R$ 1.621,00</td><td>7,5%</td></tr><tr><td>R$ 1.621,01 a R$ 2.902,84</td><td>9%</td></tr>
 <tr><td>R$ 2.902,85 a R$ 4.354,27</td><td>12%</td></tr><tr><td>R$ 4.354,28 a R$ 8.475,55</td><td>14%</td></tr></table>
 <p>Acima do teto de R$ 8.475,55, o desconto para em R$ 988,09.</p>
+<p>O <a href="salario-minimo-2027.html">salário mínimo de 2027</a> é de R$ 1.743, mas a tabela do INSS de 2027 ainda não foi publicada até 29/12/2026. Esta calculadora usa a tabela de 2026.</p>
 <h2>Imposto de Renda 2026: isenção até R$ 5.000</h2>
 <p>Desde janeiro de 2026, a Lei 15.270/2025 criou um redutor que zera o IR de quem recebe até R$ 5.000 por mês. Entre R$ 5.000,01 e R$ 7.350, o imposto cai de forma gradual (redução de R$ 978,62 − 0,133145 × salário). Acima de R$ 7.350, vale a tabela progressiva normal:</p>
 <table><tr><th>Base de cálculo</th><th>Alíquota</th><th>Dedução</th></tr>

@@ -64,6 +64,12 @@ const pagina = (nome, v = {}) => {
 };
 eq(pagina('hora-extra')[3], 150, 'pagina hora extra');
 eq(pagina('adicional-noturno')[4], 352, 'pagina adicional noturno');
+eq(pagina('salario-minimo-2027')[1], 1743, 'minimo 2027');
+eq(pagina('salario-minimo-2027')[2], 122, 'aumento do minimo');
+eq(pagina('salario-minimo-2027', { pct: 150 })[1], 2614.5, 'um minimo e meio');
+eq(C.horaExtra(1743, 210, 1).valorHora, 8.3, 'hora do minimo, divisor 210');
+eq(C.horaExtra(1743, 200, 1).valorHora, 8.72, 'hora do minimo, divisor 200');
+eq(C.horaExtra(1743, 210, 1).extra50, 12.45, 'hora extra do minimo');
 eq(pagina('jornada-42-horas')[1], 14.29, 'pagina jornada 42');
 eq(pagina('dsr-horas-extras')[2], 25, 'pagina dsr regra nova');
 eq(pagina('dsr-horas-extras', { regra: 'antiga', jornada: '220', sal: 2200 })[2], 30, 'pagina dsr regra antiga');

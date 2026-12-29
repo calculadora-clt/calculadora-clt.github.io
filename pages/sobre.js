@@ -10,6 +10,7 @@ module.exports = {
 <li>Portaria interministerial com a tabela de contribuição do INSS de 2026.</li>
 <li>Lei 15.270/2025 (redução do Imposto de Renda para rendas até R$ 7.350).</li>
 <li>Emenda Constitucional 141/2026, Decreto 13.173/2026 e Portaria MTE 2.041/2026 (jornada de 42 horas, divisor 210 e descanso semanal).</li>
+<li>Decreto 13.219/2026 (salário mínimo de 2027).</li>
 <li>Lei 12.506/2011 (aviso prévio proporcional) e Lei 4.090/1962 (13º salário).</li></ul>
 <h2>Limites</h2>
 <p>Os resultados são estimativas. Convenções coletivas, adicionais, faltas e médias de variáveis podem mudar os valores. Para decisões importantes, confirme com o RH, o sindicato ou um contador.</p>
