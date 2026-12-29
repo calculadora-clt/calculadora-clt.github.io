@@ -11,10 +11,10 @@
 <div class="titulo"><h1>Calculadora de hora extra 2027</h1><p>Descubra quanto vale sua hora normal e quanto você deve receber pelas horas extras.</p></div></div>
 <main id="conteudo">
 <section class="calc" aria-label="Calculadora de hora extra">
-<form id="calc" novalidate><label>Salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="2100" required></label>
-<label>Jornada mensal (horas)<select name="jornada"><option value="210" selected>210 h (42 h, desde 16/12/2026)</option><option value="200">200 h (40 h/semana)</option><option value="180">180 h (36 h/semana)</option><option value="150">150 h (30 h/semana)</option><option value="220">220 h (44 h, até 15/12/2026)</option></select></label>
-<label>Horas extras a 50%<input type="number" name="h50" inputmode="decimal" step="0.5" min="0" value="10"></label>
-<label>Horas extras a 100%<input type="number" name="h100" inputmode="decimal" step="0.5" min="0" value="0"></label><button type="submit">Calcular</button>
+<form id="calc" novalidate><div class="campo"><label for="c-sal">Salário bruto (R$)</label><input type="number" id="c-sal" name="sal" inputmode="decimal" step="0.01" min="0" value="2100" required></div>
+<div class="campo"><label for="c-jornada">Jornada mensal (horas)</label><select id="c-jornada" name="jornada"><option value="210" selected>210 h (42 h, desde 16/12/2026)</option><option value="200">200 h (40 h/semana)</option><option value="180">180 h (36 h/semana)</option><option value="150">150 h (30 h/semana)</option><option value="220">220 h (44 h, até 15/12/2026)</option></select></div>
+<div class="campo"><label for="c-h50">Horas extras a 50%</label><input type="number" id="c-h50" name="h50" inputmode="decimal" step="0.5" min="0" value="10"></div>
+<div class="campo"><label for="c-h100">Horas extras a 100%</label><input type="number" id="c-h100" name="h100" inputmode="decimal" step="0.5" min="0" value="0"></div><button type="submit">Calcular</button>
 <p class="aviso">Estimativa com o divisor 210, em vigor desde 16/12/2026. Não substitui o cálculo do RH ou de um contador.</p></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>
 <a class="fixo" id="fixo" href="#resultado" hidden><span></span><strong></strong></a>

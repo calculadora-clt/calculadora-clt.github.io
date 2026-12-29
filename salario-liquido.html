@@ -11,9 +11,9 @@
 <div class="titulo"><h1>Calculadora de salário líquido 2027</h1><p>Descubra quanto cai na conta depois do INSS e do Imposto de Renda, já com a isenção até R$ 5.000.</p></div></div>
 <main id="conteudo">
 <section class="calc" aria-label="Calculadora de salário líquido">
-<form id="calc" novalidate><label>Salário bruto (R$)<input type="number" name="bruto" inputmode="decimal" step="0.01" min="0" value="3000" required></label>
-<label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label>
-<label>Outros descontos (R$)<input type="number" name="outros" inputmode="decimal" step="0.01" min="0" value="0"></label><button type="submit">Calcular</button>
+<form id="calc" novalidate><div class="campo"><label for="c-bruto">Salário bruto (R$)</label><input type="number" id="c-bruto" name="bruto" inputmode="decimal" step="0.01" min="0" value="3000" required></div>
+<div class="campo"><label for="c-deps">Dependentes no IR</label><input type="number" id="c-deps" name="deps" inputmode="decimal" step="1" min="0" value="0"></div>
+<div class="campo"><label for="c-outros">Outros descontos (R$)</label><input type="number" id="c-outros" name="outros" inputmode="decimal" step="0.01" min="0" value="0"></div><button type="submit">Calcular</button>
 <p class="aviso">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Estimativa: não substitui o cálculo do RH ou de um contador.</p></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>
 <a class="fixo" id="fixo" href="#resultado" hidden><span></span><strong></strong></a>

@@ -11,14 +11,14 @@
 <div class="titulo"><h1>Calculadora de rescisão trabalhista 2027</h1><p>Simule quanto você recebe ao sair da empresa, em qualquer tipo de demissão.</p></div></div>
 <main id="conteudo">
 <section class="calc" aria-label="Calculadora de rescisão">
-<form id="calc" novalidate><label>Último salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="3000" required></label>
-<label>Data de admissão<input type="date" name="admissao" required></label>
-<label>Último dia trabalhado<input type="date" name="saida" required></label>
-<label>Motivo da saída<select name="tipo"><option value="sem_justa" selected>Demissão sem justa causa</option><option value="pedido">Pedido de demissão</option><option value="acordo">Acordo (demissão consensual)</option><option value="justa">Demissão por justa causa</option></select></label>
-<label>Aviso prévio<select name="aviso"><option value="indenizado" selected>Indenizado (não trabalhado)</option><option value="trabalhado">Trabalhado</option><option value="nao_cumprido">Não cumprido (pedido de demissão)</option></select></label>
-<label>Períodos de férias vencidas<input type="number" name="vencidas" inputmode="decimal" step="1" min="0" value="0"></label>
-<label>Saldo do FGTS (R$, opcional)<input type="number" name="fgts" inputmode="decimal" step="0.01" min="0" value=""></label>
-<label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label><button type="submit">Calcular</button>
+<form id="calc" novalidate><div class="campo"><label for="c-sal">Último salário bruto (R$)</label><input type="number" id="c-sal" name="sal" inputmode="decimal" step="0.01" min="0" value="3000" required></div>
+<div class="campo"><label for="c-admissao">Data de admissão</label><input type="date" id="c-admissao" name="admissao" min="1900-01-01" max="2099-12-31" required></div>
+<div class="campo"><label for="c-saida">Último dia trabalhado</label><input type="date" id="c-saida" name="saida" min="1900-01-01" max="2099-12-31" required></div>
+<div class="campo"><label for="c-tipo">Motivo da saída</label><select id="c-tipo" name="tipo"><option value="sem_justa" selected>Demissão sem justa causa</option><option value="pedido">Pedido de demissão</option><option value="acordo">Acordo (demissão consensual)</option><option value="justa">Demissão por justa causa</option></select></div>
+<div class="campo"><label for="c-aviso">Aviso prévio</label><select id="c-aviso" name="aviso"><option value="indenizado" selected>Indenizado (não trabalhado)</option><option value="trabalhado">Trabalhado</option><option value="nao_cumprido">Não cumprido (pedido de demissão)</option></select></div>
+<div class="campo"><label for="c-vencidas">Períodos de férias vencidas</label><input type="number" id="c-vencidas" name="vencidas" inputmode="decimal" step="1" min="0" value="0"></div>
+<div class="campo"><label for="c-fgts">Saldo do FGTS (R$, opcional)</label><input type="number" id="c-fgts" name="fgts" inputmode="decimal" step="0.01" min="0" value=""></div>
+<div class="campo"><label for="c-deps">Dependentes no IR</label><input type="number" id="c-deps" name="deps" inputmode="decimal" step="1" min="0" value="0"></div><button type="submit">Calcular</button>
 <p class="aviso">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Estimativa: não substitui o cálculo do RH ou de um contador.</p></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>
 <a class="fixo" id="fixo" href="#resultado" hidden><span></span><strong></strong></a>

@@ -18,13 +18,45 @@
     if (/^([1-9]\d{0,2}(\.\d{3})+|\d+)(,\d*)?$/.test(s)) return Number(s.replace(/\./g, '').replace(',', '.'));
     return /^\d+\.\d{0,2}$/.test(s) ? Number(s) : s ? NaN : 0;
   }
-  function valido() {
-    for (const el of numeros) {
-      const n = ler(el.value), inteiro = el.step === '1';
-      el.setCustomValidity(Number.isNaN(n) || (inteiro && n % 1) ? (inteiro ? 'Digite um número inteiro, como 2.' : 'Digite um número, como 3500 ou 3.500,00.') : '');
-    }
-    return form.checkValidity();
+  // tocar num número seleciona o valor, para digitar por cima; tocar de novo só posiciona o cursor
+  let antes;
+  form.addEventListener('pointerdown', () => { antes = document.activeElement; });
+  // no Chrome do Android, tocar no texto selecionado mantém a seleção; desfeita aqui, o toque posiciona o cursor
+  form.addEventListener('pointerup', ({ target: el, pointerType }) => {
+    if (pointerType === 'touch' && numeros.includes(el) && el === antes && el.selectionEnd - el.selectionStart === el.value.length) el.setSelectionRange(el.value.length, el.value.length);
+  });
+  form.addEventListener('click', ({ target: el }) => {
+    if (numeros.includes(el) && el !== antes && el.selectionStart === el.selectionEnd) el.setSelectionRange(0, el.value.length);
+  });
+
+  function problema(el) {
+    if (el.type === 'date') return el.validity.valid ? '' : el.validity.valueMissing && !el.validity.badInput ? 'Informe a data.' : 'Confira a data: dia, mês e ano com 4 números.';
+    if (!numeros.includes(el)) return '';
+    if (el.required && !el.value.trim()) return 'Preencha este campo.';
+    const n = ler(el.value), inteiro = el.step === '1';
+    return Number.isNaN(n) || (inteiro && n % 1) ? (inteiro ? 'Digite um número inteiro, como 2.' : 'Digite um número, como 3500 ou 3.500,00.') : '';
   }
+  // campo que corrige cada erro lançado por calc.js; erro fora da lista aparece acima do botão Calcular
+  const botao = form.querySelector('button');
+  const ONDE = [[/saída/, 'saida'], [/dia útil|Dias úteis/, 'uteis'], [/média/, 'media'], [/^Os meses com salário/, 'carencia'], [/^Os meses trabalhados/, 'meses36'], [/último seguro/, 'intervalo'], [/^Informe o salário/, 'sal'], [/^A data do aviso/, 'comunicacao'], [/1 mês de trabalho/, 'meses'], [/^Os saques/, 'saques']];
+  const campoDoErro = (msg) => form.elements[ONDE.find(([re]) => re.test(msg))?.[1]] || botao;
+
+  // escreve, troca ou apaga a mensagem acima do campo; devolve o campo só quando a mensagem é nova
+  function marcar(el, msg) {
+    const id = 'erro-' + (el.name || 'calcular'), atual = document.getElementById(id);
+    if ((atual?.textContent || '') === msg) return;
+    atual?.remove();
+    el.removeAttribute('aria-describedby');
+    el.removeAttribute('aria-invalid');
+    if (!msg) return;
+    const p = Object.assign(document.createElement('p'), { id, className: 'erro', textContent: msg });
+    p.setAttribute('role', 'alert');
+    el.before(p);
+    el.setAttribute('aria-describedby', id);
+    if (el !== botao) el.setAttribute('aria-invalid', 'true');
+    return el;
+  }
+  const revelar = (el) => (el === botao ? el.previousElementSibling : el.parentElement).scrollIntoView({ block: 'nearest' });
   // contagem até o valor novo; leitores de tela recebem só o valor final
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   let anterior = 0;
@@ -56,31 +88,39 @@
   fixo.addEventListener('click', (e) => { e.preventDefault(); out.scrollIntoView({ block: 'start', behavior: calmo.matches ? 'auto' : 'smooth' }); });
 
   let entrou = false;
-  function calcular() {
-    const v = {};
+  // calcula ou mostra os erros. Enquanto a pessoa digita, campo vazio ou incompleto só é cobrado se já estava marcado
+  function conferir(cobrar) {
+    const erros = new Map(), v = {};
+    let r, novo;
+    for (const el of form.elements) { const msg = problema(el); if (msg) erros.set(el, msg); }
     for (const el of form.elements) {
       if (!el.name) continue;
       v[el.name] = el.type === 'checkbox' ? el.checked : numeros.includes(el) ? ler(el.value) : el.value;
     }
-    try {
-      const r = window.calcular(v);
-      out.innerHTML = '<table>' + r.linhas.map(([k, x, d]) =>
-        `<tr class="${d ? 'destaque' : ''}${x < 0 ? ' desconto' : ''}"><th scope="row">${k}</th><td>${typeof x !== 'number' ? x : d ? `<span class="sr-only">${brl(x)}</span><span class="conta" aria-hidden="true">${brl(x)}</span>` : brl(x || 0)}</td></tr>`).join('') + '</table>' +
-        barra(r.linhas) + (r.nota ? `<p class="nota">${r.nota}</p>` : '');
-      out.classList.toggle('entra', !entrou);
-      entrou = true;
-      const total = r.linhas.find(([, x, d]) => d && typeof x === 'number'), alvo = out.querySelector('.conta');
-      temResultado = !!total;
-      if (total) {
-        contar(alvo, total[1]);
-        fixo.firstElementChild.textContent = total[0];
-        fixo.lastElementChild.textContent = brl(total[1]);
-      }
-      mostrarFixo();
-    } catch (err) {
-      temResultado = false; mostrarFixo();
-      out.innerHTML = `<p class="erro" role="alert">${err.message}</p>`;
+    if (!erros.size) {
+      try { r = window.calcular(v); } catch (err) { erros.set(campoDoErro(err.message), err.message); cobrar = true; }
     }
+    for (const el of form.elements) {
+      if (erros.has(el) && !cobrar && !el.hasAttribute('aria-describedby')) continue;
+      novo = marcar(el, erros.get(el) || '') || novo;
+    }
+    if (r) mostrar(r); else limpar();
+    return { novo, primeiro: [...form.elements].find((el) => erros.has(el)) };
+  }
+  function mostrar(r) {
+    out.innerHTML = '<table>' + r.linhas.map(([k, x, d]) =>
+      `<tr class="${d ? 'destaque' : ''}${x < 0 ? ' desconto' : ''}"><th scope="row">${k}</th><td>${typeof x !== 'number' ? x : d ? `<span class="sr-only">${brl(x)}</span><span class="conta" aria-hidden="true">${brl(x)}</span>` : brl(x || 0)}</td></tr>`).join('') + '</table>' +
+      barra(r.linhas) + (r.nota ? `<p class="nota">${r.nota}</p>` : '');
+    out.classList.toggle('entra', !entrou);
+    entrou = true;
+    const total = r.linhas.find(([, x, d]) => d && typeof x === 'number'), alvo = out.querySelector('.conta');
+    temResultado = !!total;
+    if (total) {
+      contar(alvo, total[1]);
+      fixo.firstElementChild.textContent = total[0];
+      fixo.lastElementChild.textContent = brl(total[1]);
+    }
+    mostrarFixo();
   }
   // sem dados válidos, o resultado anterior não vale mais
   function limpar() {
@@ -89,13 +129,13 @@
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!valido()) { limpar(); form.reportValidity(); return; }
-    calcular();
+    const { primeiro } = conferir(true);
+    if (primeiro) { primeiro.focus({ preventScroll: true }); revelar(primeiro); return; }
     out.focus({ preventScroll: true });
     out.scrollIntoView({ block: 'nearest' });
   });
   // recalcula enquanto a pessoa digita, só quando tudo o que é obrigatório está preenchido
   let espera;
-  form.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { if (valido()) calcular(); else limpar(); }, 250); });
-  if (valido()) calcular();
+  form.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { const { novo } = conferir(); if (novo) revelar(novo); }, 250); });
+  conferir();
 })();

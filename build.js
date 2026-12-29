@@ -13,10 +13,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const url = (p) => BASE + '/' + (p.slug === 'index' ? '' : p.slug + '.html');
 
 function campo(c) {
-  if (c.tipo === 'select') return `<label>${c.rotulo}<select name="${c.nome}">${c.opcoes.map(([v, t]) => `<option value="${v}"${v === c.valor ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  const caixa = (controle) => `<div class="campo"><label for="c-${c.nome}">${c.rotulo}</label>${controle}</div>`;
+  if (c.tipo === 'select') return caixa(`<select id="c-${c.nome}" name="${c.nome}">${c.opcoes.map(([v, t]) => `<option value="${v}"${v === c.valor ? ' selected' : ''}>${t}</option>`).join('')}</select>`);
   if (c.tipo === 'checkbox') return `<label class="check"><input type="checkbox" name="${c.nome}"${c.valor ? ' checked' : ''}> ${c.rotulo}</label>`;
-  if (c.tipo === 'date') return `<label>${c.rotulo}<input type="date" name="${c.nome}" required${c.valor ? ` value="${c.valor}"` : ''}></label>`;
-  return `<label>${c.rotulo}<input type="number" name="${c.nome}" inputmode="decimal" step="${c.passo || '0.01'}" min="0" value="${c.valor ?? ''}"${c.obrigatorio ? ' required' : ''}></label>`;
+  if (c.tipo === 'date') return caixa(`<input type="date" id="c-${c.nome}" name="${c.nome}" min="1900-01-01" max="2099-12-31" required${c.valor ? ` value="${c.valor}"` : ''}>`);
+  return caixa(`<input type="number" id="c-${c.nome}" name="${c.nome}" inputmode="decimal" step="${c.passo || '0.01'}" min="0" value="${c.valor ?? ''}"${c.obrigatorio ? ' required' : ''}>`);
 }
 
 // janeiro: quando sair a portaria do INSS 2027, trocar T.inss em assets/calc.js, a tabela em pages/salario-liquido.js e esta frase

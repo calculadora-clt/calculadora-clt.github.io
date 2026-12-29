@@ -11,9 +11,9 @@
 <div class="titulo"><h1>Calculadora de férias 2027</h1><p>Veja quanto você recebe de férias, com o terço constitucional e a opção de vender 10 dias.</p></div></div>
 <main id="conteudo">
 <section class="calc" aria-label="Calculadora de férias">
-<form id="calc" novalidate><label>Salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="3000" required></label>
-<label>Dias de férias<input type="number" name="dias" inputmode="decimal" step="1" min="0" value="30"></label>
-<label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label>
+<form id="calc" novalidate><div class="campo"><label for="c-sal">Salário bruto (R$)</label><input type="number" id="c-sal" name="sal" inputmode="decimal" step="0.01" min="0" value="3000" required></div>
+<div class="campo"><label for="c-dias">Dias de férias</label><input type="number" id="c-dias" name="dias" inputmode="decimal" step="1" min="0" value="30"></div>
+<div class="campo"><label for="c-deps">Dependentes no IR</label><input type="number" id="c-deps" name="deps" inputmode="decimal" step="1" min="0" value="0"></div>
 <label class="check"><input type="checkbox" name="vender"> Vender 10 dias (abono pecuniário)</label><button type="submit">Calcular</button>
 <p class="aviso">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Estimativa: não substitui o cálculo do RH ou de um contador.</p></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>

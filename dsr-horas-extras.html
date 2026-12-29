@@ -11,13 +11,13 @@
 <div class="titulo"><h1>Calculadora de DSR sobre horas extras</h1><p>Descubra quanto as horas extras do mês aumentam o seu descanso semanal remunerado, pela regra nova ou pela antiga.</p></div></div>
 <main id="conteudo">
 <section class="calc" aria-label="Calculadora de dsr sobre horas extras">
-<form id="calc" novalidate><label>Salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="2100" required></label>
-<label>Jornada mensal (horas)<select name="jornada"><option value="210" selected>210 h (42 h, desde 16/12/2026)</option><option value="200">200 h (40 h/semana)</option><option value="180">180 h (36 h/semana)</option><option value="150">150 h (30 h/semana)</option><option value="220">220 h (44 h, até 15/12/2026)</option></select></label>
-<label>Horas extras a 50% no período<input type="number" name="h50" inputmode="decimal" step="0.01" min="0" value="10"></label>
-<label>Horas extras a 100% no período<input type="number" name="h100" inputmode="decimal" step="0.01" min="0" value="0"></label>
-<label>Quando as horas extras foram feitas<select name="regra"><option value="nova" selected>Desde 16/12/2026 (1/6)</option><option value="antiga">Até 15/12/2026 (dias úteis e descansos)</option></select></label>
-<label>Só na regra antiga: dias úteis, contando os sábados<input type="number" name="uteis" inputmode="decimal" step="1" min="0" value="25"></label>
-<label>Só na regra antiga: domingos e feriados<input type="number" name="descansos" inputmode="decimal" step="1" min="0" value="5"></label><button type="submit">Calcular</button>
+<form id="calc" novalidate><div class="campo"><label for="c-sal">Salário bruto (R$)</label><input type="number" id="c-sal" name="sal" inputmode="decimal" step="0.01" min="0" value="2100" required></div>
+<div class="campo"><label for="c-jornada">Jornada mensal (horas)</label><select id="c-jornada" name="jornada"><option value="210" selected>210 h (42 h, desde 16/12/2026)</option><option value="200">200 h (40 h/semana)</option><option value="180">180 h (36 h/semana)</option><option value="150">150 h (30 h/semana)</option><option value="220">220 h (44 h, até 15/12/2026)</option></select></div>
+<div class="campo"><label for="c-h50">Horas extras a 50% no período</label><input type="number" id="c-h50" name="h50" inputmode="decimal" step="0.01" min="0" value="10"></div>
+<div class="campo"><label for="c-h100">Horas extras a 100% no período</label><input type="number" id="c-h100" name="h100" inputmode="decimal" step="0.01" min="0" value="0"></div>
+<div class="campo"><label for="c-regra">Quando as horas extras foram feitas</label><select id="c-regra" name="regra"><option value="nova" selected>Desde 16/12/2026 (1/6)</option><option value="antiga">Até 15/12/2026 (dias úteis e descansos)</option></select></div>
+<div class="campo"><label for="c-uteis">Só na regra antiga: dias úteis, contando os sábados</label><input type="number" id="c-uteis" name="uteis" inputmode="decimal" step="1" min="0" value="25"></div>
+<div class="campo"><label for="c-descansos">Só na regra antiga: domingos e feriados</label><input type="number" id="c-descansos" name="descansos" inputmode="decimal" step="1" min="0" value="5"></div><button type="submit">Calcular</button>
 <p class="aviso">Estimativa com a regra de 1/6 da Portaria MTE 2.041/2026 ou com a regra anterior, conforme o período escolhido. Não substitui o cálculo do RH ou de um contador.</p></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>
 <a class="fixo" id="fixo" href="#resultado" hidden><span></span><strong></strong></a>
