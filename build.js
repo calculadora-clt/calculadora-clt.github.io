@@ -29,6 +29,7 @@ const nbsp = (html) => html.replace(/R\$ (?=\d)/g, 'R$$\u00a0');
 const lista = () => `<div class="lista">${grupos.map(([g, l]) => `<div class="grupo"><h3>${g}</h3><ul>${l.map((c) => `<li><a href="${c.slug}.html"><span><strong>${c.curto}</strong><span>${c.sub}</span></span>${SETA}</a></li>`).join('')}</ul></div>`).join('')}</div>`;
 const capa = '<div class="capa" aria-hidden="true"><span>Guia do Trabalhador CLT</span><i></i><small>Holerite, férias, 13º, horas extras e rescisão</small></div>';
 const oferta = `<aside class="oferta">${capa}<div><h2>Entenda cada linha do seu holerite</h2><p>O Guia do Trabalhador CLT explica as regras por trás dos cálculos e o que fazer quando o valor está errado, com modelos de mensagem para o RH.</p><p><a class="botao" href="guia.html">Conhecer o guia</a> <span class="valor">PDF por R$ 19,90</span></p></div></aside>`;
+const ofertaKit = `<aside class="oferta"><div class="capa" aria-hidden="true"><span>Kit Rescisão 2027</span><i></i><small>Planilha de conferência e guia em PDF</small></div><div><h2>Compare com o termo da empresa, linha por linha</h2><p>O Kit Rescisão traz uma planilha que aponta a diferença em cada verba e um PDF com checklist, prazos e 5 mensagens prontas para o RH. INSS e Imposto de Renda pelas tabelas de 2026. Material informativo.</p><p><a class="botao" href="https://pay.kiwify.com.br/GugCCAb" rel="nofollow">Comprar o kit</a> <span class="valor">Planilha e PDF por R$ 24,90</span></p></div></aside>`;
 
 // rosácea de documento oficial (guilhochê), só decorativa; duas camadas giram em sentidos opostos
 const elipses = (n, rx, ry) => Array.from({ length: n }, (_, i) => `<ellipse rx="${rx}" ry="${ry}" transform="rotate(${(180 / n) * i})"/>`).join('');
@@ -67,7 +68,7 @@ ${faq}</head><body>
 <div class="titulo"><h1>${nbsp(p.h1)}</h1><p>${nbsp(p.sub)}</p></div></div>
 <main id="conteudo">
 ${calc ? calculadora(calc) : ''}
-${p.campos ? `<div class="corpo">${nbsp(corpo)}${outras}</div>${nbsp(oferta)}` : nbsp(corpo)}</main>
+${p.campos ? `<div class="corpo">${nbsp(corpo)}${outras}</div>${nbsp(p.grupo === 'Saída da empresa' ? ofertaKit : oferta)}` : nbsp(corpo)}</main>
 <footer><div><p><strong>${SITE}</strong><br>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <p>${TABELAS}<br>Página atualizada em ${hoje.split('-').reverse().join('/')}.</p>
 <p><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></p></div></footer>
