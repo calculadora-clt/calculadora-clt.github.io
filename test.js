@@ -203,6 +203,18 @@ for (const [atividade, das] of [['comercio', 89.15], ['servicos', 93.15], ['ambo
 eq(pagina('limite-mei-2027')[2], 50000, 'pagina mei falta');
 eq(pagina('limite-mei-2027', { fat: 60000, abertura: '7' })[2], 4999.98, 'pagina mei excesso');
 
+// abono do PIS 2027: 1/12 de R$ 1.743 por mês, centavos para cima; limite de R$ 2.874 inclusive
+const pis = (v) => C.abonoPis({ meses: 12, media: 2000, nascimento: 1, cadastro5: true, ...v });
+[146, 291, 436, 581, 727, 872, 1017, 1162, 1308, 1453, 1598, 1743].forEach((x, i) => eq(pis({ meses: i + 1 }).valor, x, 'pis ' + (i + 1) + ' meses'));
+eq(pis({ media: 2874 }).direito, true, 'pis no limite');
+eq(pis({ media: 2874.01 }).direito, false, 'pis 1 centavo acima');
+eq(pis({ meses: 0 }).direito, false, 'pis menos de 30 dias');
+eq(pis({ cadastro5: false }).direito, false, 'pis sem 5 anos de cadastro');
+eq(pis({ meses: 0, media: 3000, cadastro5: false }).faltas.length, 3, 'pis lista todas as faltas');
+['15/02', '15/03', '15/04', '15/04', '17/05', '17/05', '15/06', '15/06', '15/07', '15/07', '16/08', '16/08'].forEach((d, i) => eq(pis({ nascimento: i + 1 }).data === d + '/2027', true, 'pis data mes ' + (i + 1)));
+eq(pagina('pis-2027')[1], 1743, 'pagina pis');
+eq(pagina('pis-2027', { meses: '1', nascimento: '12' })[2] === '16/08/2027', true, 'pagina pis data');
+
 // leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
 const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
 if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em assets/app.js'); process.exitCode = 1; } else {

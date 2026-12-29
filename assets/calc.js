@@ -223,6 +223,20 @@
     return { limite, teto, falta: r2(Math.max(0, limite - fat)), excesso: r2(Math.max(0, fat - limite)), situacao: fat <= limite ? 'dentro' : fat <= teto ? 'ate20' : 'acima20', das };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, meses13, mesesFerias, anosCompletos };
+  // ---- abono do PIS/Pasep de 2027, ano-base 2025 (Lei 7.998/1990, art. 9º; EC 135/2024; Resolução Codefat 1.032/2025; calendário do MTE de 09/12/2026) ----
+  // em dezembro: trocar limite e calendário pelos do ano seguinte (e os textos em pages/pis-2027.js)
+  const PIS = { limite: 2874, datas: ['15/02/2027', '15/03/2027', '15/04/2027', '15/04/2027', '17/05/2027', '17/05/2027', '15/06/2027', '15/06/2027', '15/07/2027', '15/07/2027', '16/08/2027', '16/08/2027'] };
+  // meses: 0 (menos de 30 dias no ano) a 12, já com 15 dias ou mais contados como mês; nascimento: 1 a 12
+  function abonoPis({ meses, media, nascimento, cadastro5 }) {
+    if (!(media > 0)) throw new Error('Informe a média salarial de 2025');
+    const faltas = [];
+    if (meses < 1) faltas.push('é preciso ter trabalhado pelo menos 30 dias em 2025');
+    if (media > PIS.limite) faltas.push('a média salarial de 2025 passa do limite de R$ 2.874,00');
+    if (!cadastro5) faltas.push('é preciso ter cadastro no PIS/Pasep há pelo menos 5 anos');
+    if (faltas.length) return { direito: false, faltas };
+    return { direito: true, valor: Math.ceil(T.minimos[2027] * meses / 12), data: PIS.datas[nascimento - 1] }; // centavos sobem para o real inteiro (art. 9º, § 4º)
+  }
+
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

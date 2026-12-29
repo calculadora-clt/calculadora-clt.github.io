@@ -33,7 +33,7 @@ module.exports = {
 <ul><li><strong>Seguro-desemprego:</strong> nenhuma parcela pode ser menor que o mínimo (Lei 7.998/1990, art. 5º).</li>
 <li><strong>Aposentadoria e outros benefícios do INSS que substituem o salário:</strong> não podem ficar abaixo de um mínimo (Constituição, art. 201).</li>
 <li><strong>BPC:</strong> o benefício é de um salário mínimo por mês (Constituição, art. 203).</li>
-<li><strong>Abono salarial do PIS/Pasep:</strong> vai até um salário mínimo, pelo valor em vigor na data do pagamento (Lei 7.998/1990, art. 9º).</li>
+<li><strong>Abono salarial do PIS/Pasep:</strong> vai até um salário mínimo, pelo valor em vigor na data do pagamento (Lei 7.998/1990, art. 9º). Calcule o seu <a href="pis-2027.html">abono do PIS 2027 e veja a data</a>.</li>
 <li><strong>Guia do MEI:</strong> a parte do INSS é 5% do mínimo, ou R$ 87,15. Veja o <a href="limite-mei-2027.html">valor do DAS e o limite do MEI em 2027</a>.</li>
 <li><strong>Adicional de insalubridade:</strong> a CLT (art. 192) prevê 10%, 20% ou 40% do mínimo, o que dá R$ 174,30, R$ 348,60 ou R$ 697,20. A convenção coletiva pode usar uma base maior.</li></ul>
 <h2>E o desconto do INSS?</h2>
