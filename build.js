@@ -30,11 +30,16 @@ const lista = () => `<div class="lista">${grupos.map(([g, l]) => `<div class="gr
 const capa = '<div class="capa" aria-hidden="true"><span>Guia do Trabalhador CLT</span><i></i><small>Holerite, férias, 13º, horas extras e rescisão</small></div>';
 const oferta = `<aside class="oferta">${capa}<div><h2>Entenda cada linha do seu holerite</h2><p>O Guia do Trabalhador CLT explica as regras por trás dos cálculos e o que fazer quando o valor está errado, com modelos de mensagem para o RH.</p><p><a class="botao" href="guia.html">Conhecer o guia</a> <span class="valor">PDF por R$ 19,90</span></p></div></aside>`;
 
+// rosácea de documento oficial (guilhochê), só decorativa; duas camadas giram em sentidos opostos
+const elipses = (n, rx, ry) => Array.from({ length: n }, (_, i) => `<ellipse rx="${rx}" ry="${ry}" transform="rotate(${(180 / n) * i})"/>`).join('');
+const ROSACEA = `<svg class="rosacea" viewBox="-200 -200 400 400" aria-hidden="true"><g>${elipses(24, 196, 74)}</g><g>${elipses(18, 128, 40)}</g></svg>`;
+
 function calculadora(p) {
   return `<section class="calc" aria-label="Calculadora de ${esc(p.curto.toLowerCase())}">
 <form id="calc" novalidate>${p.campos.map(campo).join('\n')}<button type="submit">Calcular</button>
 <p class="aviso">${p.aviso || `${TABELAS} Estimativa: não substitui o cálculo do RH ou de um contador.`}</p></form>
-<div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>`;
+<div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>
+<a class="fixo" id="fixo" href="#resultado" hidden><span></span><strong></strong></a>`;
 }
 
 function render(p) {
@@ -57,8 +62,8 @@ function render(p) {
 <meta property="og:title" content="${esc(p.titulo)}"><meta property="og:description" content="${esc(p.descricao)}"><meta property="og:type" content="website"><meta property="og:url" content="${url(p)}"><meta property="og:image" content="${BASE}/assets/og.png"><meta property="og:locale" content="pt_BR">
 ${faq}</head><body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="topo${calc ? ' com-calc' : ''}"><header><a class="logo" href="./">${LOGO}${SITE}</a>
-<nav aria-label="Principal"><details class="menu"><summary>Calculadoras</summary><div>${grupos.map(([g, l]) => `<div><p>${g}</p>${l.map((c) => `<a href="${c.slug}.html"${c === p ? ' aria-current="page"' : ''}>${c.curto}</a>`).join('')}</div>`).join('')}</div></details><a href="guia.html"${p.slug === 'guia' ? ' aria-current="page"' : ''}>Guia</a><a href="sobre.html"${p.slug === 'sobre' ? ' aria-current="page"' : ''}>Sobre</a></nav></header>
+<div class="topo${calc ? ' com-calc' : ''}">${ROSACEA}<header><a class="logo" href="./">${LOGO}${SITE}</a>
+<nav aria-label="Principal"><details class="menu"><summary>Calculadoras</summary><div>${grupos.map(([g, l]) => `<div><p>${g}</p>${l.map((c) => `<a href="${c.slug}.html"${c === p ? ' aria-current="page"' : ''}>${c.curto.replace(/ (?=h$)/, '\u00a0')}</a>`).join('')}</div>`).join('')}</div></details><a href="guia.html"${p.slug === 'guia' ? ' aria-current="page"' : ''}>Guia</a><a href="sobre.html"${p.slug === 'sobre' ? ' aria-current="page"' : ''}>Sobre</a></nav></header>
 <div class="titulo"><h1>${nbsp(p.h1)}</h1><p>${nbsp(p.sub)}</p></div></div>
 <main id="conteudo">
 ${calc ? calculadora(calc) : ''}
