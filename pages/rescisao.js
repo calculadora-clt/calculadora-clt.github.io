@@ -27,7 +27,7 @@ module.exports = {
     l.push(['Total líquido da rescisão', r.liquido, 1]);
     if (r.multaFgts) l.push(['Multa do FGTS (paga à parte)', r.multaFgts]);
     if (r.saqueFgts) l.push(['Saque do FGTS liberado', r.saqueFgts]);
-    let nota = r.fgtsEstimado && r.multaFgts ? 'Saldo do FGTS estimado em 8% do salário por mês trabalhado. Informe o saldo real para um valor exato. ' : '';
+    let nota = r.fgtsEstimado && r.multaFgts ? 'Saldo do FGTS estimado em 8% dos salários e do 13º de cada mês trabalhado, sem rendimento. Informe o saldo real para um valor exato. ' : '';
     if (r.seguroDesemprego) nota += 'Você pode ter direito ao seguro-desemprego: <a href="seguro-desemprego.html">calcule as parcelas</a>.';
     if (r.meses13 > 12) nota += ' Se o 13º deste ano já foi pago, ele não entra de novo.';
     return { linhas: l, nota };

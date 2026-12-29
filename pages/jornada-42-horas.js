@@ -40,7 +40,8 @@ module.exports = {
 <li><strong>Terceirizados em contratos com o poder público:</strong> a redução de horas depende do ajuste do contrato com o órgão. A emenda dava até um ano para isso, e o STF reduziu o prazo para seis meses.</li>
 <li><strong>Escala 12x36:</strong> continua permitida. As horas acima da média semanal do mês devem ser compensadas, com previsão em norma coletiva, ou pagas como extras.</li>
 <li><strong>Servidores estatutários:</strong> dependem das leis do próprio regime.</li>
-<li><strong>Estagiários:</strong> não entram, porque o estágio tem lei própria. O jovem aprendiz entra e tem direito às duas folgas.</li></ul>
+<li><strong>Estagiários:</strong> não entram, porque o estágio tem lei própria. O jovem aprendiz entra e tem direito às duas folgas.</li>
+<li><strong>Contrato de primeiro emprego:</strong> a lei que o criou, de 29/12/2026, ainda fala em 44 horas. Veja o que se sabe na página sobre o <a href="primeiro-emprego.html">contrato de primeiro emprego</a>.</li></ul>
 <h2>Fontes oficiais</h2>
 <ul><li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">Emenda Constitucional 141/2026</a></li>
 <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm">Decreto 13.173/2026</a>, art. 5º (divisores 210 e 200)</li>

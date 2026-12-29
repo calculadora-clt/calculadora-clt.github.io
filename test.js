@@ -160,6 +160,28 @@ for (const g of [() => f({ sal: 0 }), () => f({ meses: 0 }), () => f({ saques: 7
   eq(erro, 1, 'recusa dado invalido: ' + g);
 }
 
+// rescisão sem saldo informado usa a mesma estimativa da página de FGTS: 24 meses e R$ 3.000
+for (const [tipo, multa, saque] of [['sem_justa', 2496, 6240], ['acordo', 1248, 4992], ['pedido', 0, 0]]) {
+  const x = resc({ saida: '2026-01-09', tipo });
+  eq(x.saldoFgts, 6240, 'rescisao estima FGTS com 13º ' + tipo); eq(x.saldoFgts, f({ tipo }).saldo, 'rescisao igual ao FGTS ' + tipo);
+  eq(x.multaFgts, multa, 'rescisao multa estimada ' + tipo); eq(x.saqueFgts, saque, 'rescisao saque estimado ' + tipo);
+}
+eq(resc({ saida: '2026-01-09', fgts: 5000 }).saldoFgts, 5000, 'rescisao usa o saldo informado');
+
+// primeiro emprego: exemplos publicados e limites de 6 e 24 meses
+for (const [v, mes, total, comum, dif] of [
+  [{}, 120, 1560, 2080, 520], [{ aliquota: '4' }, 80, 1040, 2080, 1040], [{ aliquota: '2' }, 40, 520, 2080, 1560],
+  [{ sal: 1743, meses: 6, aliquota: '2' }, 34.86, 226.59, 906.36, 679.77], [{ sal: 3000, meses: 24 }, 180, 4680, 6240, 1560],
+]) {
+  const x = pagina('primeiro-emprego', v), caso = 'primeiro emprego ' + JSON.stringify(v);
+  eq(x[0], mes, caso + ' mes'); eq(x[2], total, caso + ' total'); eq(x[3], comum, caso + ' comum'); eq(x[4], dif, caso + ' diferenca');
+}
+for (const v of [{ meses: 5 }, { meses: 25 }, { sal: 0 }]) {
+  let erro = 0;
+  try { pagina('primeiro-emprego', v); } catch { erro = 1; }
+  eq(erro, 1, 'primeiro emprego recusa ' + JSON.stringify(v));
+}
+
 // leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
 const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
 if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em assets/app.js'); process.exitCode = 1; } else {

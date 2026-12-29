@@ -53,7 +53,7 @@ module.exports = {
 <h2>Contratos com outra regra</h2>
 <p>Esta calculadora não serve para estes casos:</p>
 <ul><li><strong>Aprendiz:</strong> o depósito é de 2%.</li>
-<li><strong>Contrato de primeiro emprego:</strong> criado pela Lei 15.601, em vigor desde 29/12/2026, para jovens de 18 a 29 anos. O depósito é de 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos, e 6% nas demais.</li>
+<li><strong><a href="primeiro-emprego.html">Contrato de primeiro emprego</a>:</strong> criado pela Lei 15.601, em vigor desde 29/12/2026, para jovens de 18 a 29 anos. O depósito é de 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos, e 6% nas demais.</li>
 <li><strong>Empregado doméstico:</strong> além dos 8%, o patrão deposita 3,2% por mês, que substituem a multa de 40%.</li></ul>
 <h2>Antes de assinar a rescisão</h2>
 <p>Confira no extrato se há depósito em todos os meses. Depois, veja quantos dias você tem de <a href="aviso-previo.html">aviso prévio</a> e, se foi demitido sem justa causa, calcule o <a href="seguro-desemprego.html">seguro-desemprego</a>.</p>

@@ -132,12 +132,18 @@
     return { anos, dias, fim, valor: r2(sal / 30 * dias) };
   }
 
+  // depósitos sobre os salários e sobre 1/12 de 13º por mês, sem rendimento
+  function depositosFgts(sal, meses, pct = 8) {
+    const deposito = r2(sal * pct / 100), depSalarios = r2(deposito * meses), dep13 = r2(deposito * meses / 12);
+    return { deposito, depSalarios, dep13, base: r2(depSalarios + dep13) };
+  }
+
   // saldoReal = saldo do extrato (0 = estimar, sem rendimento); a multa incide sobre os depósitos, sem descontar saques (Decreto 99.684, art. 9º, § 1º)
   function fgts({ sal, meses, tipo, saldoReal = 0, saques = 0, aniversario = false }) {
     if (!(sal > 0)) throw new Error('Informe o salário');
     if (!(meses > 0)) throw new Error('Informe pelo menos 1 mês de trabalho');
-    const deposito = r2(sal * 0.08), depSalarios = r2(deposito * meses), dep13 = r2(deposito * meses / 12);
-    const estimado = !(saldoReal > 0), base = estimado ? r2(depSalarios + dep13) : r2(saldoReal + saques);
+    const { deposito, depSalarios, dep13, base: soma } = depositosFgts(sal, meses);
+    const estimado = !(saldoReal > 0), base = estimado ? soma : r2(saldoReal + saques);
     if (saques > base) throw new Error('Os saques passam do total de depósitos estimado. Informe também o saldo do extrato');
     const saldo = r2(base - saques), pctMulta = MULTA_FGTS[tipo] || 0;
     return { deposito, depSalarios, dep13, estimado, base, saldo, pctMulta, multa: r2(base * pctMulta / 100), saque: aniversario ? 0 : r2(saldo * (SAQUE_FGTS[tipo] || 0) / 100) };
@@ -174,7 +180,7 @@
     const i13 = inss(d13), ir13 = irrf(d13, i13, deps, 0, false);
     const bruto = [saldo, avisoV, d13, fProp, fVenc, tercoF].reduce((t, x) => t + r2(x), 0); // soma igual às linhas mostradas
     const descontos = iSaldo + irSaldo + i13 + ir13 + descontoAviso;
-    const saldoFgts = fgts != null ? fgts : 0.08 * sal * Math.max(1, Math.round(daysIncl(adm, fim) / 30.44));
+    const saldoFgts = fgts != null ? fgts : depositosFgts(sal, Math.max(1, Math.round(daysIncl(adm, fim) / 30.44))).base;
     const multa = (MULTA_FGTS[tipo] || 0) / 100, saque = (SAQUE_FGTS[tipo] || 0) / 100;
     return {
       anos, diasAviso: diasAvisoPago, saldoDias, saldo: r2(saldo), aviso: r2(avisoV), meses13: m13, decimo: r2(d13),
@@ -208,6 +214,6 @@
     return { direito: true, parcelas, tabela, piso: tabela < minimo, valor, total: valor * parcelas };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, fgts, rescisao, seguroDesemprego, meses13, mesesFerias, anosCompletos };
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);
