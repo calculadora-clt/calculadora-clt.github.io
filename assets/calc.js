@@ -111,7 +111,7 @@
   function mesesFerias(adm, fim) {
     const ini = addMonths(adm, 12 * anosCompletos(adm, fim));
     let n = 0, cur = ini;
-    while (addMonths(cur, 1) <= addDays(fim, 1)) { n++; cur = addMonths(cur, 1); }
+    while (addMonths(ini, n + 1) <= addDays(fim, 1)) cur = addMonths(ini, ++n); // sempre a partir de ini: 31/08 não vira dia 30 para sempre
     if (n < 12 && cur <= fim && daysIncl(cur, fim) >= 15) n++;
     return Math.min(n, 12);
   }
@@ -125,11 +125,14 @@
     let diasAvisoPago = 0, descontoAviso = 0;
     if (aviso === 'indenizado') {
       if (tipo === 'sem_justa') diasAvisoPago = diasAviso;
-      if (tipo === 'acordo') diasAvisoPago = Math.floor(diasAviso / 2);
+      if (tipo === 'acordo') diasAvisoPago = diasAviso / 2; // CLT, art. 484-A, I, a: metade exata
     }
     if (tipo === 'pedido' && aviso === 'nao_cumprido') descontoAviso = sal;
-    const proj = addDays(fim, diasAvisoPago); // aviso indenizado projeta o contrato
-    const saldoDias = Math.min(30, fim.getUTCDate());
+    const proj = addDays(fim, Math.floor(diasAvisoPago)); // aviso indenizado projeta o contrato
+    // mês inteiro trabalhado vale 30 dias, inclusive fevereiro; quem entrou no mesmo mês recebe desde a admissão
+    const dia1 = new Date(Date.UTC(fim.getUTCFullYear(), fim.getUTCMonth(), 1));
+    const mesInteiro = adm <= dia1 && addDays(fim, 1).getUTCDate() === 1;
+    const saldoDias = mesInteiro ? 30 : Math.min(30, daysIncl(adm > dia1 ? adm : dia1, fim));
     const saldo = (sal / 30) * saldoDias;
     const avisoV = (sal / 30) * diasAvisoPago;
     const justa = tipo === 'justa';
@@ -142,7 +145,7 @@
     const tercoF = (fProp + fVenc) / 3;
     const iSaldo = inss(saldo), irSaldo = irrf(saldo, iSaldo, deps);
     const i13 = inss(d13), ir13 = irrf(d13, i13, deps, 0, false);
-    const bruto = saldo + avisoV + d13 + fProp + fVenc + tercoF;
+    const bruto = [saldo, avisoV, d13, fProp, fVenc, tercoF].reduce((t, x) => t + r2(x), 0); // soma igual às linhas mostradas
     const descontos = iSaldo + irSaldo + i13 + ir13 + descontoAviso;
     const saldoFgts = fgts != null ? fgts : 0.08 * sal * Math.max(1, Math.round(daysIncl(adm, fim) / 30.44));
     const multa = tipo === 'sem_justa' ? 0.4 : tipo === 'acordo' ? 0.2 : 0;

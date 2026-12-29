@@ -79,6 +79,18 @@ for (const v of [{ media: 0 }, { carencia: 19 }, { meses36: 37 }, { meses36: 11 
   eq(erro, 1, 'seguro recusa ' + JSON.stringify(v));
 }
 
+// saldo: admissão no mesmo mês, fevereiro inteiro e mês de 31 dias
+const resc = (v) => C.rescisao({ sal: 3000, admissao: '2024-01-10', saida: '2026-09-20', tipo: 'sem_justa', aviso: 'trabalhado', ...v });
+eq(resc({ admissao: '2026-09-10' }).saldo, 1100, 'saldo desde a admissao');
+eq(resc({ saida: '2026-02-28' }).saldo, 3000, 'fevereiro inteiro');
+eq(resc({ saida: '2026-02-27' }).saldo, 2700, 'fevereiro incompleto');
+eq(resc({ admissao: '2026-02-10', saida: '2026-02-28' }).saldo, 1900, 'admissao em fevereiro');
+eq(resc({ saida: '2026-10-31' }).saldo, 3000, 'mes de 31 dias');
+eq(resc({ tipo: 'acordo', aviso: 'indenizado', admissao: '2025-01-10' }).aviso, 1650, 'acordo: metade de 33 dias');
+eq(resc({ admissao: '2025-08-31', saida: '2026-04-12' }).mesesFerias, 7, 'admissao no dia 31');
+const s1 = resc({ sal: 2345.67, aviso: 'indenizado' });
+eq(s1.saldo + s1.aviso + s1.decimo + s1.feriasProp + s1.feriasVenc + s1.terco, s1.bruto, 'bruto igual a soma das linhas');
+
 // páginas: calcular() com os valores padrão do formulário
 global.CLT = C;
 const pagina = (nome, v = {}) => {

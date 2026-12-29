@@ -45,7 +45,7 @@
 <script src="assets/calc.js"></script><script>window.calcular=function (v) {
     const r = CLT.rescisao({ sal: v.sal, admissao: v.admissao, saida: v.saida, tipo: v.tipo, aviso: v.aviso, vencidas: v.vencidas, fgts: v.fgts > 0 ? v.fgts : null, deps: v.deps });
     const l = [['Saldo de salário (' + r.saldoDias + ' dias)', r.saldo]];
-    if (r.aviso) l.push(['Aviso prévio indenizado (' + r.diasAviso + ' dias)', r.aviso]);
+    if (r.aviso) l.push(['Aviso prévio indenizado (' + String(r.diasAviso).replace('.', ',') + ' dias)', r.aviso]);
     if (r.decimo) l.push(['13º proporcional (' + r.meses13 + '/12)', r.decimo]);
     if (r.feriasProp) l.push(['Férias proporcionais (' + r.mesesFerias + '/12)', r.feriasProp]);
     if (r.feriasVenc) l.push(['Férias vencidas', r.feriasVenc]);
