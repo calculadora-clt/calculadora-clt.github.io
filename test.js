@@ -15,16 +15,24 @@ eq(C.decimoTerceiro(3000, 12).bruto, 3000, '13 cheio');
 eq(C.decimoTerceiro(3000, 6).bruto, 1500, '13 meio');
 eq(C.ferias(3000).terco, 1000, 'terco ferias');
 eq(C.ferias(3000, 30, true).abono, 1000, 'abono 10 dias');
-eq(C.horaExtra(2200, 220, 10).extra50, 150, 'hora extra 50');
+eq(C.horaExtra(2100, 210, 10).extra50, 150, 'hora extra 50');
+eq(C.horaExtra(2200, 220, 10).extra50, 150, 'hora extra 50 ate 15/12/2026');
+// exemplo do Ministério do Trabalho: salário de R$ 3.000 nas três fases
+for (const [d, h, he] of [[220, 13.64, 20.45], [210, 14.29, 21.43], [200, 15, 22.5]]) {
+  eq(C.horaExtra(3000, d, 1).valorHora, h, 'hora divisor ' + d);
+  eq(C.horaExtra(3000, d, 1).extra50, he, 'extra divisor ' + d);
+}
 
 // adicional noturno
-eq(C.adicionalNoturno(2200, 220, 7).horasPagas, 8, '7h no relogio = 8h noturnas');
-eq(C.adicionalNoturno(2200, 220, 154).total, 352, 'noturno urbano 20%');
-eq(C.adicionalNoturno(2200, 220, 154, true).total, 385, 'noturno rural 25% sem hora reduzida');
-eq(C.adicionalNoturno(2200, 220, 154, false, 35).total, 616, 'noturno convencao 35%');
-eq(C.adicionalNoturno(2200, 220, 154, false, 10).total, 352, 'convencao menor nao reduz o minimo legal');
+eq(C.adicionalNoturno(2100, 210, 7).horasPagas, 8, '7h no relogio = 8h noturnas');
+eq(C.adicionalNoturno(2100, 210, 154).total, 352, 'noturno urbano 20%');
+eq(C.adicionalNoturno(2100, 210, 154, true).total, 385, 'noturno rural 25% sem hora reduzida');
+eq(C.adicionalNoturno(2100, 210, 154, false, 35).total, 616, 'noturno convencao 35%');
+eq(C.adicionalNoturno(2100, 210, 154, false, 10).total, 352, 'convencao menor nao reduz o minimo legal');
 
-// DSR sobre horas extras
+// DSR sobre horas extras: 1/6 desde 16/12/2026 (exemplo do Ministério do Trabalho) e regra antiga
+eq(C.dsrUmSexto(120), 20, 'dsr um sexto');
+eq(C.dsrUmSexto(150), 25, 'dsr um sexto do mes');
 eq(C.dsrHorasExtras(150, 25, 5), 30, 'dsr 25 uteis e 5 descansos');
 eq(C.dsrHorasExtras(150, 26, 4), 23.08, 'dsr arredonda centavos');
 eq(C.dsrHorasExtras(150, 24, 6), 37.5, 'dsr com feriado');
@@ -47,5 +55,17 @@ eq(p.meses13, 6, '13 jan-jun'); eq(p.mesesFerias, 6, 'ferias 6 meses'); eq(p.des
 // justa causa: só saldo + vencidas
 const j = C.rescisao({ sal: 3000, admissao: '2020-01-01', saida: '2026-05-15', tipo: 'justa', vencidas: 1 });
 eq(j.decimo, 0, 'justa sem 13'); eq(j.feriasVenc, 3000, 'vencidas pagas'); eq(j.terco, 1000, 'terco vencidas');
+
+// páginas: calcular() com os valores padrão do formulário
+global.CLT = C;
+const pagina = (nome, v = {}) => {
+  const pg = require('./pages/' + nome);
+  return pg.calcular({ ...Object.fromEntries(pg.campos.map((c) => [c.nome, c.valor])), ...v }).linhas.map((l) => l[1]);
+};
+eq(pagina('hora-extra')[3], 150, 'pagina hora extra');
+eq(pagina('adicional-noturno')[4], 352, 'pagina adicional noturno');
+eq(pagina('jornada-42-horas')[1], 14.29, 'pagina jornada 42');
+eq(pagina('dsr-horas-extras')[2], 25, 'pagina dsr regra nova');
+eq(pagina('dsr-horas-extras', { regra: 'antiga', jornada: '220', sal: 2200 })[2], 30, 'pagina dsr regra antiga');
 
 if (!process.exitCode) console.log('OK: todos os testes passaram');

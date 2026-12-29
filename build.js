@@ -29,7 +29,7 @@ function render(p) {
   const form = p.campos ? `<section class="card" aria-label="Calculadora">
 <form id="calc">${p.campos.map(campo).join('\n')}<button type="submit">Calcular</button></form>
 <div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
-<p class="aviso">Estimativa com as tabelas oficiais de ${2026}. Não substitui o cálculo do RH ou de um contador.</p></section>
+<p class="aviso">${p.aviso || 'Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.'}</p></section>
 <p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
 <script src="assets/calc.js"></script><script>window.calcular=${p.calcular.toString()};</script><script src="assets/app.js"></script>` : '';
   return `<!DOCTYPE html>
@@ -43,7 +43,7 @@ ${faq}</head><body>
 ${form}
 ${typeof p.conteudo === 'function' ? p.conteudo(calcs) : p.conteudo || ''}
 ${faqHtml}</main>
-<footer><p>${SITE} · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em ${hoje}.</p>
+<footer><p>${SITE} · cálculos feitos no seu navegador, nada é enviado. Tabelas de INSS e Imposto de Renda de 2026. Página atualizada em ${hoje}.</p>
 <p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
 </body></html>`;
 }

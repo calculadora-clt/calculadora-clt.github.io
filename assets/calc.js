@@ -56,13 +56,16 @@
     return { bruto: r2(bruto), parcela1: p1, inss: i, irrf: ir, parcela2: r2(bruto - p1 - i - ir), liquido: r2(bruto - i - ir) };
   }
 
-  function horaExtra(sal, jornada = 220, h50 = 0, h100 = 0) {
+  function horaExtra(sal, jornada = 210, h50 = 0, h100 = 0) {
     const vh = sal / jornada;
     const v50 = vh * 1.5 * h50, v100 = vh * 2 * h100;
     return { valorHora: r2(vh), extra50: r2(v50), extra100: r2(v100), total: r2(v50 + v100) };
   }
 
-  // extras = valor das horas extras do mês, já com adicional; sábado conta como dia útil
+  // regra desde 16/12/2026 (Portaria MTE 2.041/2026, art. 11, § 7º): 1/6 das extras da semana, logo 1/6 do total do mês
+  const dsrUmSexto = (extras) => r2(extras / 6);
+
+  // regra até 15/12/2026; extras = valor das horas extras do mês, já com adicional; sábado conta como dia útil
   function dsrHorasExtras(extras, diasUteis, descansos) {
     if (!(diasUteis > 0)) throw new Error('Informe pelo menos 1 dia útil');
     if (diasUteis + descansos > 31) throw new Error('Dias úteis, domingos e feriados somam mais de 31 dias');
@@ -70,7 +73,7 @@
   }
 
   // horas = horas no relógio; urbano/doméstico: 20% e hora de 52min30s; rural: 25% e hora de 60min
-  function adicionalNoturno(sal, jornada = 220, horas = 0, rural = false, pctConvencao = 0) {
+  function adicionalNoturno(sal, jornada = 210, horas = 0, rural = false, pctConvencao = 0) {
     const pct = Math.max(rural ? 25 : 20, pctConvencao);
     const vh = sal / jornada, horasPagas = rural ? horas : horas * 60 / 52.5;
     return { valorHora: r2(vh), pct, horasPagas: r2(horasPagas), porHora: r2(vh * pct / 100), total: r2(vh * pct / 100 * horasPagas) };
@@ -152,6 +155,6 @@
     };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrHorasExtras, adicionalNoturno, rescisao, meses13, mesesFerias, anosCompletos };
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, rescisao, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);
