@@ -237,6 +237,42 @@
     return { direito: true, valor: Math.ceil(T.minimos[2027] * meses / 12), data: PIS.datas[nascimento - 1] }; // centavos sobem para o real inteiro (art. 9º, § 4º)
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, meses13, mesesFerias, anosCompletos };
+  // ---- CLT x PJ, regras do Simples de 2027 (LC 123/2006, art. 18, com os Anexos III e V dados pela LC 214/2025) ----
+  // um ano completo de CLT: 11 salários, um mês de férias com 1/3, 13º, FGTS (também sobre o 1/3) e 12 meses de benefícios
+  function cltAnual(sal, deps = 0, beneficios = 0) {
+    if (!(sal > 0)) throw new Error('Informe o salário CLT');
+    const mes = salarioLiquido(sal, deps).liquido, salarios = r2(11 * mes), fer = ferias(sal, 30, false, deps).liquido;
+    const d13 = decimoTerceiro(sal, 12, deps).liquido, dep = r2(depositosFgts(sal, 12).base + sal / 3 * 0.08), ben = r2(12 * beneficios);
+    const total = r2(salarios + fer + d13 + dep + ben);
+    return { mes, salarios, ferias: fer, decimo: d13, fgts: dep, beneficios: ben, total, porMes: r2(total / 12) };
+  }
+
+  // shortcut: só as 3 primeiras faixas do Anexo III; acima de R$ 60 mil por mês entram faixas novas e o imposto sobre lucros altos (Lei 15.270/2025)
+  const PJ_MAX = 60000, ANEXO3 = [[180000, 0.06, 0], [360000, 0.112, 9360], [720000, 0.135, 17640]];
+  // 12 notas iguais por ano. simples: pró-labore de 28% da nota (Fator R), no mínimo um salário mínimo; o resto é lucro isento
+  function pjMensal(valor, { regime = 'simples', custos = 0, deps = 0 } = {}) {
+    if (!(valor > 0)) throw new Error('Informe o valor mensal como PJ');
+    if (regime === 'mei') {
+      const { situacao, das } = limiteMei({ fat: r2(12 * valor), atividade: 'servicos' });
+      if (situacao !== 'dentro') throw new Error('Esse valor passa do limite do MEI em 2027, de R$ 110.000 por ano. Escolha Simples Nacional em Tipo de empresa');
+      return { das, proLabore: 0, inss: 0, irrf: 0, custos: r2(custos), liquido: r2(valor - das - custos) };
+    }
+    if (valor > PJ_MAX) throw new Error('Esta calculadora vai até R$ 60.000 por mês como PJ');
+    const ano = r2(12 * valor), [, aliq, deduzir] = ANEXO3.find(([lim]) => ano <= lim);
+    const das = r2(valor * (ano * aliq - deduzir) / ano), proLabore = r2(Math.max(T.minimos[2027], valor * 0.28));
+    const i = r2(Math.min(proLabore, T.inss.at(-1)[0]) * 0.11), ir = irrf(proLabore, i, deps);
+    return { das, proLabore, inss: i, irrf: ir, custos: r2(custos), liquido: r2(valor - das - i - ir - custos) };
+  }
+
+  // menor valor mensal, em centavos, que deixa como PJ pelo menos `alvo` por mês; null se não houver dentro do limite do regime
+  function pjEmpate(alvo, op = {}) {
+    let lo = 0, hi = op.regime === 'mei' ? 916666 : PJ_MAX * 100;
+    const chega = (c) => pjMensal(c / 100, op).liquido >= alvo;
+    if (!chega(hi)) return null;
+    while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (chega(m)) hi = m; else lo = m; }
+    return hi / 100;
+  }
+
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

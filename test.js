@@ -215,6 +215,40 @@ eq(pis({ meses: 0, media: 3000, cadastro5: false }).faltas.length, 3, 'pis lista
 eq(pagina('pis-2027')[1], 1743, 'pagina pis');
 eq(pagina('pis-2027', { meses: '1', nascimento: '12' })[2] === '16/08/2027', true, 'pagina pis data');
 
+// CLT x PJ, contas feitas à mão. R$ 3.000: 11 x 2.751,40 + férias 3.631,40 + 13º 2.751,40 + FGTS 3.200 (240 x 13 + 8% de 1.000)
+for (const [sal, ben, salarios, fer, d13, dep, total, mes] of [
+  [3000, 0, 30265.4, 3631.4, 2751.4, 3200, 39848.2, 3320.68], [3000, 500, 30265.4, 3631.4, 2751.4, 3200, 45848.2, 3820.68],
+  [10000, 0, 81865.96, 9859.03, 7442.36, 10666.67, 109834.02, 9152.84],
+]) {
+  const x = C.cltAnual(sal, 0, ben), caso = 'clt anual ' + [sal, ben];
+  eq(x.salarios, salarios, caso + ' salarios'); eq(x.ferias, fer, caso + ' ferias'); eq(x.decimo, d13, caso + ' 13'); eq(x.fgts, dep, caso + ' fgts'); eq(x.total, total, caso + ' total'); eq(x.porMes, mes, caso + ' mes');
+}
+// [nota, DAS, pró-labore, INSS, IR, líquido]: Fator R com piso de um mínimo até 6.225; faixas do Anexo III mudam em 15.000 e 30.000 por mês
+for (const [valor, das, pl, i, ir, liquido] of [
+  [5000, 300, 1743, 191.73, 0, 4508.27], [6225, 373.5, 1743, 191.73, 0, 5659.77], [10000, 600, 2800, 308, 0, 9092], [15000, 900, 4200, 462, 0, 13638],
+  [20000, 1460, 5600, 616, 228.86, 17695.14], [30000, 2580, 8400, 924, 1147.17, 25348.83], [60000, 6630, 16800, 932.31, 3454.88, 48982.81],
+]) {
+  const x = C.pjMensal(valor), caso = 'pj ' + valor;
+  eq(x.das, das, caso + ' das'); eq(x.proLabore, pl, caso + ' pro-labore'); eq(x.inss, i, caso + ' inss'); eq(x.irrf, ir, caso + ' ir'); eq(x.liquido, liquido, caso + ' liquido');
+}
+eq(C.pjMensal(5000, { custos: 300 }).liquido, 4208.27, 'pj com custos');
+eq(C.pjMensal(5000, { regime: 'mei' }).liquido, 4906.85, 'pj mei: 5.000 - 93,15');
+eq(C.pjMensal(9166.66, { regime: 'mei' }).liquido, 9073.51, 'pj mei no limite');
+eq(C.pjEmpate(3320.68), 3736.61, 'empate de R$ 3.000: (3.320,68 + 191,73) / 0,94');
+eq(C.pjEmpate(3320.68, { regime: 'mei' }), 3413.83, 'empate mei');
+eq(C.pjEmpate(48982.81), 60000, 'empate no maximo da calculadora');
+for (const [alvo, op] of [[48983, {}], [9073.52, { regime: 'mei' }]]) if (C.pjEmpate(alvo, op) !== null) { console.error('FALHOU: empate deveria ser null', alvo); process.exitCode = 1; }
+for (const sal of [1621, 1743, 5000, 5000.01, 7350, 8475.55, 12000, 30000]) for (const op of [{}, { custos: 450, deps: 2 }]) {
+  const alvo = C.cltAnual(sal, op.deps).porMes, e = C.pjEmpate(alvo, op);
+  if (!(C.pjMensal(e, op).liquido >= alvo && C.pjMensal(e - 0.01, op).liquido < alvo)) { console.error('FALHOU: empate não é o menor valor', sal, e); process.exitCode = 1; }
+}
+for (const g of [() => C.cltAnual(0), () => C.pjMensal(0), () => C.pjMensal(60000.01), () => C.pjMensal(9166.67, { regime: 'mei' })]) {
+  let erro = 0;
+  try { g(); } catch { erro = 1; }
+  eq(erro, 1, 'clt x pj recusa: ' + g);
+}
+eq(pagina('clt-x-pj')[0], 3736.61, 'pagina clt x pj empate'); eq(pagina('clt-x-pj')[5], 2971.04, 'pagina clt x pj diferenca no ano');
+
 // leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
 const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
 if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em assets/app.js'); process.exitCode = 1; } else {
