@@ -8,6 +8,23 @@
   const form = document.getElementById('calc');
   const out = document.getElementById('resultado');
   if (!form) return;
+  const vazio = out.innerHTML;
+
+  // type=number lê "3.500" como 3,5; como texto, o valor é lido do jeito que se escreve no Brasil
+  const numeros = [...form.querySelectorAll('input[type=number]')];
+  for (const el of numeros) { el.type = 'text'; if (el.step === '1') el.inputMode = 'numeric'; }
+  function ler(texto) {
+    const s = texto.replace(/R\$|\s/g, '');
+    if (/^([1-9]\d{0,2}(\.\d{3})+|\d+)(,\d*)?$/.test(s)) return Number(s.replace(/\./g, '').replace(',', '.'));
+    return /^\d+\.\d{0,2}$/.test(s) ? Number(s) : s ? NaN : 0;
+  }
+  function valido() {
+    for (const el of numeros) {
+      const n = ler(el.value), inteiro = el.step === '1';
+      el.setCustomValidity(Number.isNaN(n) || (inteiro && n % 1) ? (inteiro ? 'Digite um número inteiro, como 2.' : 'Digite um número, como 3500 ou 3.500,00.') : '');
+    }
+    return form.checkValidity();
+  }
   // contagem até o valor novo; leitores de tela recebem só o valor final
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   let anterior = 0;
@@ -43,7 +60,7 @@
     const v = {};
     for (const el of form.elements) {
       if (!el.name) continue;
-      v[el.name] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value || 0) : el.value;
+      v[el.name] = el.type === 'checkbox' ? el.checked : numeros.includes(el) ? ler(el.value) : el.value;
     }
     try {
       const r = window.calcular(v);
@@ -65,15 +82,20 @@
       out.innerHTML = `<p class="erro" role="alert">${err.message}</p>`;
     }
   }
+  // sem dados válidos, o resultado anterior não vale mais
+  function limpar() {
+    temResultado = false; mostrarFixo();
+    if (!out.querySelector('.vazio')) out.innerHTML = vazio;
+  }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!valido()) { limpar(); form.reportValidity(); return; }
     calcular();
     out.focus({ preventScroll: true });
     out.scrollIntoView({ block: 'nearest' });
   });
   // recalcula enquanto a pessoa digita, só quando tudo o que é obrigatório está preenchido
   let espera;
-  form.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { if (form.checkValidity()) calcular(); }, 250); });
-  if (form.checkValidity()) calcular();
+  form.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(() => { if (valido()) calcular(); else limpar(); }, 250); });
+  if (valido()) calcular();
 })();
