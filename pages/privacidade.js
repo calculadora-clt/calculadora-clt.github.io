@@ -1,7 +1,7 @@
 module.exports = {
   slug: 'privacidade',
-  titulo: 'Política de privacidade · Calculadora CLT',
-  descricao: 'Como a Calculadora CLT trata seus dados: os cálculos rodam no navegador e nada é enviado.',
+  titulo: 'Política de privacidade · Descomplicando CLT',
+  descricao: 'Como o Descomplicando CLT trata seus dados: os cálculos rodam no navegador e nada é enviado.',
   h1: 'Política de privacidade',
   sub: 'Resumo: seus números não saem do seu aparelho.',
   conteudo: `<p>Os valores digitados nas calculadoras são processados apenas no seu navegador. O site não coleta, armazena nem envia esses dados a nenhum servidor.</p>

@@ -4,6 +4,18 @@
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
+  // o termo do holerite e, embaixo, o que ele quer dizer
+  const TRADUCAO = [
+    [/^Salário bruto/, 'o combinado, antes dos descontos'], [/^INSS/, 'conta para aposentadoria e auxílios'], [/^Imposto de Renda/, 'vai para a Receita Federal'],
+    [/^Outros descontos/, 'os que você informou'], [/^(Salário|Valor|Total) líquido$/, 'o que cai na sua conta'], [/^Valor da hora normal/, 'quanto vale 1 hora do seu trabalho'],
+    [/^Adicional noturno no mês/, 'o extra por trabalhar de noite'], [/^DSR sobre/, 'a parte das extras na sua folga paga'], [/^13º bruto/, 'antes dos descontos'], [/^1ª parcela/, 'vem sem desconto'], [/^2ª parcela/, 'o que sobra depois dos descontos'],
+    [/^Férias$/, 'o salário dos dias de descanso'], [/^1\/3 (de|sobre) férias/, 'o extra que a Constituição garante'], [/^Abono pecuniário/, 'os dias de férias que você vendeu'], [/^1\/3 do abono/, 'o terço sobre os dias vendidos'],
+    [/^Saldo de salário/, 'os dias trabalhados no último mês'], [/^(Aviso prévio|Valor do aviso) indenizado/, 'o aviso pago sem você trabalhar'], [/^13º proporcional/, 'os meses que contam para o 13º'], [/^Férias proporcionais/, 'as férias que você ainda estava juntando'],
+    [/^Férias vencidas/, 'as que você já podia tirar e não tirou'], [/^Desconto do aviso/, 'os dias de aviso que você não trabalhou'], [/^Total líquido da rescisão/, 'o que a empresa te paga'], [/^Multa (do FGTS|de)/, 'a empresa paga sobre os depósitos do seu FGTS'],
+    [/^Saque do/, 'o que dá para tirar na Caixa'], [/^Depósito por mês \(8%\)/, 'a empresa paga, não sai do seu salário'], [/^Fim do contrato, com/, 'a data que vai para a carteira'], [/^Guia DAS/, 'o boleto mensal do MEI'],
+  ];
+  const traduzir = (k) => { const t = TRADUCAO.find(([re]) => re.test(k)); return t ? `<small>${t[1]}</small>` : ''; };
+
   const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const form = document.getElementById('calc');
   const out = document.getElementById('resultado');
@@ -84,7 +96,7 @@
   const fixo = document.getElementById('fixo');
   let naTela = false, temResultado = false;
   const mostrarFixo = () => { fixo.hidden = naTela || !temResultado; };
-  new IntersectionObserver(([e]) => { naTela = e.isIntersecting || e.boundingClientRect.top < 0; mostrarFixo(); }, { threshold: 0.35 }).observe(out);
+  const olho = new IntersectionObserver((es) => { const e = es.at(-1); naTela = e.isIntersecting || e.boundingClientRect.top < 0; mostrarFixo(); }, { rootMargin: '0px 0px -72px' });
   fixo.addEventListener('click', (e) => { e.preventDefault(); out.scrollIntoView({ block: 'start', behavior: calmo.matches ? 'auto' : 'smooth' }); });
 
   let entrou = false;
@@ -108,13 +120,15 @@
     return { novo, primeiro: [...form.elements].find((el) => erros.has(el)) };
   }
   function mostrar(r) {
-    out.innerHTML = '<table>' + r.linhas.map(([k, x, d]) =>
-      `<tr class="${d ? 'destaque' : ''}${x < 0 ? ' desconto' : ''}"><th scope="row">${k}</th><td>${typeof x !== 'number' ? x : d ? `<span class="sr-only">${brl(x)}</span><span class="conta" aria-hidden="true">${brl(x)}</span>` : brl(x || 0)}</td></tr>`).join('') + '</table>' +
+    out.innerHTML = '<table role="table">' + r.linhas.map(([k, x, d]) =>
+      `<tr role="row" class="${d ? 'destaque' : ''}${x < 0 ? ' desconto' : ''}"><th scope="row" role="rowheader">${k}${traduzir(k)}</th><td role="cell">${typeof x !== 'number' ? x : d ? `<span class="sr-only">${brl(x)}</span><span class="conta" aria-hidden="true">${brl(x)}</span>` : brl(x || 0)}</td></tr>`).join('') + '</table>' +
       barra(r.linhas) + (r.nota ? `<p class="nota">${r.nota}</p>` : '');
     out.classList.toggle('entra', !entrou);
     entrou = true;
     const total = r.linhas.find(([, x, d]) => d && typeof x === 'number'), alvo = out.querySelector('.conta');
     temResultado = !!total;
+    olho.disconnect();
+    olho.observe(out.querySelector('.destaque') || out);
     if (total) {
       contar(alvo, total[1]);
       fixo.firstElementChild.textContent = total[0];
