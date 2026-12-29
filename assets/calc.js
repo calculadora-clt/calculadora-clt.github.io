@@ -273,6 +273,27 @@
     return hi / 100;
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, meses13, mesesFerias, anosCompletos };
+  // ---- consignado CLT, Crédito do Trabalhador (Lei 10.820/2003, art. 1º, § 1º; Portaria MTE 435/2025, arts. 7º e 30; Manual do Empregador 2.1, itens 5.1 e 5.7) ----
+  const CONSIG_MAX = 35; // %; os outros 5% da lei são só para cartão consignado
+  // centavos sempre para baixo, como nos exemplos do manual (15% de 5.663,33 = 849,49)
+  const parteConsig = (base, pct) => Math.floor(Math.round(base * 100) * pct / 100 + 1e-6) / 100;
+
+  // sal = verbas com INSS no mês; outros = descontos obrigatórios que não reduzem o IR (ordem judicial, Fies)
+  function margemConsignado({ sal, faltas = 0, pensao = 0, outros = 0, deps = 0 }) {
+    if (!(sal > 0)) throw new Error('Informe o salário');
+    if (faltas > sal) throw new Error('O desconto de faltas não pode passar do salário');
+    const base = sal - faltas, i = inss(base), ir = irrf(base, i, deps, pensao);
+    const disponivel = r2(Math.max(0, base - i - ir - pensao - outros));
+    return { inss: i, irrf: ir, disponivel, margem: parteConsig(disponivel, CONSIG_MAX) };
+  }
+
+  // base = verbas rescisórias já sem INSS, IR, pensão e outros descontos obrigatórios; pct = percentual dado em garantia
+  function consignadoRescisao({ base, pct, saldo }) {
+    if (pct > CONSIG_MAX) throw new Error('O percentual em garantia vai até 35%');
+    const limite = parteConsig(base, pct), desconto = r2(Math.min(limite, saldo));
+    return { limite, desconto, divida: r2(saldo - desconto), recebe: r2(base - desconto) };
+  }
+
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, margemConsignado, consignadoRescisao, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

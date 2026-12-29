@@ -32,7 +32,8 @@ module.exports = {
     if (r.meses13 > 12) nota += ' Se o 13º deste ano já foi pago, ele não entra de novo.';
     return { linhas: l, nota };
   },
-  conteudo: `<h2>O que entra na rescisão em cada caso</h2>
+  conteudo: `<p><strong>Seu contrato é de primeiro emprego (Lei 15.601/2026)?</strong> Nele, o FGTS é de 2%, 4% ou 6%, e não de 8%. Não use o saldo estimado: informe o do extrato. A multa mostrada aqui também pode não valer para você, porque a lei não informa o percentual dessa indenização. Veja as regras do <a href="primeiro-emprego.html">contrato de primeiro emprego</a>.</p>
+<h2>O que entra na rescisão em cada caso</h2>
 <table><tr><th>Verba</th><th>Sem justa causa</th><th>Pedido de demissão</th><th>Acordo</th><th>Justa causa</th></tr>
 <tr><td>Saldo de salário</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
 <tr><td>Aviso prévio indenizado</td><td>Sim</td><td>Não</td><td>Metade</td><td>Não</td></tr>
@@ -45,6 +46,8 @@ module.exports = {
 <p>Foi dispensado sem justa causa? Veja o valor e o número de parcelas na <a href="seguro-desemprego.html">calculadora de seguro-desemprego</a>. Para estimar o saldo e a multa, use a <a href="fgts.html">calculadora de FGTS</a>.</p>
 <h2>Como funciona o aviso prévio</h2>
 <p>O aviso prévio é de 30 dias, mais 3 dias por ano completo de empresa, até o máximo de 90 dias (Lei 12.506/2011). Quando é indenizado, esses dias contam como tempo de serviço: aumentam o 13º e as férias proporcionais. No acordo, o aviso indenizado cai pela metade. No pedido de demissão, quem não cumpre o aviso pode ter um salário descontado. Para saber a data em que o contrato termina, use a <a href="aviso-previo.html">calculadora de aviso prévio</a>.</p>
+<h2>Tem empréstimo consignado?</h2>
+<p>Se você deu parte da rescisão em garantia, a empresa desconta esse percentual, até o valor da dívida. O total desta página não inclui esse desconto. Faça a conta na <a href="consignado-clt.html">calculadora do consignado CLT</a>.</p>
 <h2>Regra dos 15 dias</h2>
 <p>Para o 13º e as férias proporcionais, cada mês só conta se você trabalhou 15 dias ou mais nele.</p>
 <h2>Prazo de pagamento</h2>

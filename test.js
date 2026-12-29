@@ -249,6 +249,38 @@ for (const g of [() => C.cltAnual(0), () => C.pjMensal(0), () => C.pjMensal(6000
 }
 eq(pagina('clt-x-pj')[0], 3736.61, 'pagina clt x pj empate'); eq(pagina('clt-x-pj')[7], 2971.04, 'pagina clt x pj diferenca no ano');
 
+// consignado CLT: exemplos do Manual do Empregador 2.1 do MTE (itens 5.1, 5.2 e 5.7.3); o manual usa INSS e IR próprios, por isso entram como descontos prontos
+const cons = (base, pct, saldo) => C.consignadoRescisao({ base, pct, saldo });
+const exato = (a, b, msg) => { if (a !== b) { console.error('FALHOU', msg, a, '!=', b); process.exitCode = 1; } }; // aqui 1 centavo conta
+exato(cons(3400, 35, 1e6).limite, 1190, 'manual: 35% de 3.400');
+exato(cons(462.5, 35, 1e6).limite, 161.87, 'manual: 35% de 462,50, centavos para baixo');
+exato(cons(17245, 25, 15600).desconto, 4311.25, 'manual: 25% em garantia');
+exato(cons(17245, 25, 15600).divida, 11288.75, 'divida que sobra');
+exato(cons(5663.33, 15, 700).limite, 849.49, 'manual: 15% de 5.663,33');
+exato(cons(5663.33, 15, 700).desconto, 700, 'manual: limitado ao saldo devedor');
+exato(cons(5663.33, 15, 700).divida, 0, 'divida quitada');
+exato(cons(5663.33, 0, 700).desconto, 0, 'sem garantia, sem desconto');
+exato(cons(5663.33, 35, 0).desconto, 0, 'sem saldo devedor, sem desconto');
+// margem do mês, contas feitas à mão com as tabelas de 2026
+for (const [v, i, ir, disponivel, margem] of [
+  [{ sal: 3000 }, 248.6, 0, 2751.4, 962.99],
+  [{ sal: 3000, faltas: 100, pensao: 600, outros: 50 }, 236.69, 0, 2013.31, 704.65],
+  [{ sal: 10000 }, 988.09, 1569.55, 7442.36, 2604.82],
+  [{ sal: 10000, pensao: 2000 }, 988.09, 1019.55, 5992.36, 2097.32],
+  [{ sal: 2000, pensao: 1900 }, 155.69, 0, 0, 0],
+]) {
+  const x = C.margemConsignado(v), caso = 'margem ' + JSON.stringify(v);
+  eq(x.inss, i, caso + ' inss'); eq(x.irrf, ir, caso + ' ir'); eq(x.disponivel, disponivel, caso + ' disponivel'); eq(x.margem, margem, caso);
+}
+for (const g of [() => C.margemConsignado({ sal: 0 }), () => C.margemConsignado({ sal: 1000, faltas: 1000.01 }), () => cons(1000, 35.01, 500)]) {
+  let erro = 0;
+  try { g(); } catch { erro = 1; }
+  eq(erro, 1, 'consignado recusa: ' + g);
+}
+eq(pagina('consignado-clt')[0], 962.99, 'pagina consignado margem'); exato(pagina('consignado-clt').length, 4, 'sem dados da rescisao, so a margem');
+eq(pagina('consignado-clt', { base: 17245, pct: 25, saldo: 15600 })[1], 4311.25, 'pagina consignado rescisao');
+eq(pagina('consignado-clt', { base: 17245, pct: 25 })[1], 4311.25, 'pagina consignado sem saldo mostra so o limite'); exato(pagina('consignado-clt', { base: 17245, pct: 25 }).length, 5, 'pagina consignado sem saldo');
+
 // leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
 const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
 if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em assets/app.js'); process.exitCode = 1; } else {

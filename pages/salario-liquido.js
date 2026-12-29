@@ -30,6 +30,8 @@ module.exports = {
 <tr><td>R$ 2.826,66 a R$ 3.751,05</td><td>15%</td><td>R$ 394,16</td></tr><tr><td>R$ 3.751,06 a R$ 4.664,68</td><td>22,5%</td><td>R$ 675,49</td></tr>
 <tr><td>Acima de R$ 4.664,68</td><td>27,5%</td><td>R$ 908,73</td></tr></table>
 <p>A base é o salário menos o INSS e R$ 189,59 por dependente, ou o desconto simplificado de R$ 607,20, o que for melhor para você.</p>
+<h2>Tem empréstimo consignado?</h2>
+<p>A parcela sai direto do salário e a soma delas tem limite de 35%, calculado depois do INSS e do Imposto de Renda. Veja o seu na <a href="consignado-clt.html">calculadora do consignado CLT</a>.</p>
 <h2>Recebeu proposta para ser PJ?</h2>
 <p>O valor da nota não se compara direto com o salário. A <a href="clt-x-pj.html">calculadora CLT x PJ</a> soma férias, 13º e FGTS e mostra o valor que empata.</p>`,
   faq: [
