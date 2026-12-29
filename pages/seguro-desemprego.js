@@ -12,7 +12,7 @@ module.exports = {
     { nome: 'carencia', rotulo: 'Meses com salário dentro desse período', valor: 12, passo: '1', obrigatorio: true },
     { nome: 'meses36', rotulo: 'Meses trabalhados nos últimos 36 meses, sem os empregos já usados em outro pedido', valor: 24, passo: '1', obrigatorio: true },
     { nome: 'intervalo', rotulo: 'Se já recebeu antes: meses entre a dispensa daquele pedido e a de agora', valor: '', passo: '1' },
-    { nome: 'pagamento', rotulo: 'Data de pagamento da parcela (define o salário mínimo)', tipo: 'select', valor: '2027', opcoes: [['2027', 'Desde 11/01/2027 (R$ 1.743)'], ['2026', 'Até 10/01/2027 (R$ 1.621)']] },
+    { nome: 'pagamento', rotulo: 'Data de pagamento da parcela (define o salário mínimo)', tipo: 'select', valor: '2027', opcoes: [['2027', 'Desde 11/01/27 (R$ 1.743)'], ['2026', 'Até 10/01/27 (R$ 1.621)']] },
   ],
   calcular: function (v) {
     const r = CLT.seguroDesemprego({ media: v.media, tipo: v.tipo, pedido: v.pedido, carencia: v.carencia, meses36: v.meses36, intervalo: v.intervalo, minimo: CLT.T.minimos[v.pagamento] });
@@ -60,7 +60,7 @@ module.exports = {
 <h2>Prazo para pedir</h2>
 <p>Peça do 7º ao 120º dia depois da dispensa, pelo aplicativo Carteira de Trabalho Digital ou pelo portal gov.br. A primeira parcela é liberada 30 dias depois do pedido, e as outras a cada 30 dias.</p>
 <h2>Empregado doméstico</h2>
-<p>A regra é outra: 15 meses de trabalho doméstico nos últimos 24, até 3 parcelas de um salário mínimo e pedido do 7º ao 90º dia. O intervalo de 16 meses também vale.</p>
+<p>A regra é outra: 15 meses de trabalho doméstico nos últimos 24, até 3 parcelas de um salário mínimo e pedido do 7º ao 90º dia. O intervalo de 16 meses também vale. O doméstico recebe o mínimo vigente na época do pagamento, então uma parcela paga de 1º a 10/01/2027 pode já vir com R$ 1.743, e não com os R$ 1.621 que a calculadora mostra.</p>
 <p>O seguro é pago pelo governo e não entra na conta da empresa. Para saber o que ela deve pagar, use a <a href="rescisao.html">calculadora de rescisão</a>.</p>
 <p>Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/l7998.htm">Lei 7.998/1990</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm">Lei Complementar 150/2015</a>, <a href="https://portalfat.trabalho.gov.br/wp-content/uploads/2026/09/Resolucao-no-957-de-21-de-setembro-de-2022-Revisao-do-SD.pdf">Resolução Codefat 957/2022</a> e <a href="https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/janeiro/mte-reajusta-valores-do-beneficio-seguro-desemprego">tabela do Ministério do Trabalho</a>.</p>`,
   faq: [
