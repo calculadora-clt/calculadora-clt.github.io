@@ -296,6 +296,19 @@
     return { limite, desconto, divida: r2(saldo - desconto), recebe: r2(base - desconto) };
   }
 
-  const api = { T, erro, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, margemConsignado, consignadoRescisao, meses13, mesesFerias, anosCompletos };
+  // ---- preço de venda de quem faz e vende: mesma conta e mesmos arredondamentos da aba Preço final da Planilha de Precificação ----
+  // materiais e minutos são da receita ou do lote inteiro; taxa e margem em % do preço; horas = horas de produção no mês
+  function precoVenda({ materiais, rende, minutos = 0, ganho = 0, fixos = 0, horas, taxa = 0, taxaFixa = 0, margem = 0 }) {
+    if (!(rende > 0)) throw erro('rende', 'Informe quantas unidades a receita rende');
+    if (!(horas > 0)) throw erro('horas', 'Informe as horas de produção por mês');
+    if (taxa + margem >= 100) throw erro('margem', 'Taxa e margem somam 100% ou mais: nenhum preço paga isso. Baixe a margem');
+    const h = minutos / 60 / rende, mat = materiais / rende, trabalho = h * ganho / horas, fixo = h * fixos / horas, custo = mat + trabalho + fixo;
+    const lucro = (p) => p - r2(p * taxa / 100) - taxaFixa - custo;
+    const preco = Math.ceil(Math.round((custo + taxaFixa) / (1 - (taxa + margem) / 100) * 1e6) / 1e4) / 100; // centavo de cima
+    const somado = r2(custo * (1 + margem / 100)); // o erro comum: porcentagem somada ao custo
+    return { materiais: r2(mat), trabalho: r2(trabalho), fixo: r2(fixo), custo: r2(custo), preco, taxas: r2(r2(preco * taxa / 100) + taxaFixa), lucro: r2(lucro(preco)), somado, lucroSomado: r2(lucro(somado)) };
+  }
+
+  const api = { T, erro, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, margemConsignado, consignadoRescisao, precoVenda, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

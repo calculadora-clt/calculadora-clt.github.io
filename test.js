@@ -281,6 +281,21 @@ eq(pagina('consignado-clt')[0], 962.99, 'pagina consignado margem'); exato(pagin
 eq(pagina('consignado-clt', { base: 17245, pct: 25, saldo: 15600 })[1], 4311.25, 'pagina consignado rescisao');
 eq(pagina('consignado-clt', { base: 17245, pct: 25 })[1], 4311.25, 'pagina consignado sem saldo mostra so o limite'); exato(pagina('consignado-clt', { base: 17245, pct: 25 }).length, 5, 'pagina consignado sem saldo');
 
+// preço de venda: os três exemplos da Planilha de Precificação, com os valores que ela mostra na aba Preço final
+for (const [nome, v, espera] of [
+  ['bolo de pote', { materiais: 51.49, rende: 10, minutos: 90, taxa: 5, margem: 25 }, { materiais: 5.15, trabalho: 3, fixo: 0.6, custo: 8.75, preco: 12.5, taxas: 0.63, lucro: 3.12 }],
+  ['brigadeiro', { materiais: 19.625, rende: 30, minutos: 80, taxa: 5, margem: 25 }, { materiais: 0.65, trabalho: 0.89, fixo: 0.18, custo: 1.72, preco: 2.46 }],
+  ['caderneta', { materiais: 38.345, rende: 4, minutos: 170, taxa: 15, taxaFixa: 4, margem: 20 }, { materiais: 9.59, trabalho: 14.17, fixo: 2.83, custo: 26.59, preco: 47.06, taxas: 11.06, lucro: 9.41 }],
+]) {
+  const x = C.precoVenda({ ganho: 2000, fixos: 400, horas: 100, ...v });
+  for (const [k, y] of Object.entries(espera)) exato(x[k], y, 'planilha, ' + nome + ', ' + k);
+}
+// aba Margem x acréscimo: custo de 10 e 30%
+const dez = { materiais: 10, rende: 1, horas: 1, margem: 30 };
+exato(C.precoVenda(dez).preco, 14.29, 'margem de 30%'); exato(C.precoVenda(dez).somado, 13, 'acrescimo de 30%'); exato(C.precoVenda(dez).lucroSomado, 3, 'lucro do acrescimo');
+exato(C.precoVenda({ ...dez, margem: 50 }).preco, 20, 'preco redondo nao ganha 1 centavo');
+exato(pagina('calculadora-de-preco')[0], 12.5, 'pagina preco: bolo de pote da planilha');
+
 // cada erro de cálculo aponta um campo que existe na página
 for (const [nome, v, campo] of [
   ['dsr-horas-extras', { regra: 'antiga', uteis: 0 }, 'uteis'], ['dsr-horas-extras', { regra: 'antiga', uteis: 28, descansos: 5 }, 'uteis'],
@@ -292,6 +307,7 @@ for (const [nome, v, campo] of [
   ['pis-2027', { media: 0 }, 'media'], ['primeiro-emprego', { sal: 0 }, 'sal'], ['primeiro-emprego', { meses: 25 }, 'meses'],
   ['clt-x-pj', { sal: 0 }, 'sal'], ['clt-x-pj', { pj: 0 }, 'pj'], ['clt-x-pj', { pj: 60001 }, 'pj'], ['clt-x-pj', { pj: 9167, regime: 'mei' }, 'pj'],
   ['consignado-clt', { sal: 0 }, 'sal'], ['consignado-clt', { faltas: 3000.01 }, 'faltas'], ['consignado-clt', { base: 5000, pct: 36, saldo: 100 }, 'pct'],
+  ['calculadora-de-preco', { rende: 0 }, 'rende'], ['calculadora-de-preco', { horas: 0 }, 'horas'], ['calculadora-de-preco', { taxa: 75 }, 'margem'],
 ]) {
   let e = {};
   try { pagina(nome, v); } catch (err) { e = err; }

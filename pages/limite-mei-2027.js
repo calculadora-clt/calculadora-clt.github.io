@@ -44,6 +44,7 @@ module.exports = {
 <p>Esses valores são para quem abriu antes de 2027. Para quem abriu no ano, os 20% valem sobre o limite proporcional.</p>
 <p>Nos dois casos, você precisa comunicar o excesso no Portal do Simples Nacional até o último dia útil do mês seguinte àquele em que passou. Sair do MEI não significa fechar a empresa: ela pode continuar no Simples Nacional como microempresa.</p>
 <p>Vai trocar a carteira assinada pelo MEI? Veja antes, na <a href="clt-x-pj.html">calculadora CLT x PJ</a>, quanto a nota precisa valer para empatar.</p>
+<p>Faz e vende doces, bolos ou artesanato? A <a href="calculadora-de-preco.html">calculadora de preço de venda</a> mostra quanto cobrar por unidade.</p>
 <h2>Valor do DAS do MEI em 2027</h2>
 <p>A parte do INSS é 5% do <a href="salario-minimo-2027.html">salário mínimo de 2027</a>: 5% de R$ 1.743 = R$ 87,15. As outras parcelas são fixas. A novidade é R$ 1,00 de CBS e IBS, os tributos criados pela reforma tributária.</p>
 <table><tr><th>Atividade</th><th>INSS</th><th>ICMS</th><th>ISS</th><th>CBS e IBS</th><th>Total por mês</th></tr>
