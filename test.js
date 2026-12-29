@@ -182,6 +182,27 @@ for (const v of [{ meses: 5 }, { meses: 25 }, { sal: 0 }]) {
   eq(erro, 1, 'primeiro emprego recusa ' + JSON.stringify(v));
 }
 
+// MEI: mesmos casos de borda de produtos/kit-mei-2027/teste.py e exemplos publicados: [faturamento, abertura, limite, teto, falta, excesso, situação]
+for (const [fat, abertura, limite, teto, falta, excesso, situacao] of [
+  [0, 0, 110000, 132000, 110000, 0, 'dentro'], [60000, 0, 110000, 132000, 50000, 0, 'dentro'],
+  [110000, 0, 110000, 132000, 0, 0, 'dentro'], [110000.01, 0, 110000, 132000, 0, 0.01, 'ate20'],
+  [132000, 0, 110000, 132000, 0, 22000, 'ate20'], [132000.01, 0, 110000, 132000, 0, 22000.01, 'acima20'],
+  [90000, 1, 110000, 132000, 20000, 0, 'dentro'], [0, 4, 82500.03, 99000.04, 82500.03, 0, 'dentro'],
+  [55000.02, 7, 55000.02, 66000.02, 0, 0, 'dentro'], [55000.03, 7, 55000.02, 66000.02, 0, 0.01, 'ate20'], [60000, 7, 55000.02, 66000.02, 0, 4999.98, 'ate20'],
+  [66000.02, 7, 55000.02, 66000.02, 0, 11000, 'ate20'], [66000.03, 7, 55000.02, 66000.02, 0, 11000.01, 'acima20'],
+  [0, 10, 27500.01, 33000.01, 27500.01, 0, 'dentro'], [9166.67, 12, 9166.67, 11000, 0, 0, 'dentro'],
+]) {
+  const x = C.limiteMei({ fat, abertura, atividade: 'servicos' }), caso = 'mei ' + [fat, abertura];
+  for (const [k, y] of Object.entries({ limite, teto, falta, excesso })) if (Math.abs(x[k] - y) > 0.001) { console.error('FALHOU', caso, k, x[k], '!=', y); process.exitCode = 1; } // aqui 1 centavo decide
+  if (x.situacao !== situacao) { console.error('FALHOU', caso, x.situacao, '!=', situacao); process.exitCode = 1; }
+}
+for (const [atividade, das] of [['comercio', 89.15], ['servicos', 93.15], ['ambos', 94.15]]) {
+  if (C.limiteMei({ fat: 0, atividade }).das !== das) { console.error('FALHOU das', atividade); process.exitCode = 1; }
+  eq(pagina('limite-mei-2027', { atividade })[4], das, 'pagina mei das ' + atividade);
+}
+eq(pagina('limite-mei-2027')[2], 50000, 'pagina mei falta');
+eq(pagina('limite-mei-2027', { fat: 60000, abertura: '7' })[2], 4999.98, 'pagina mei excesso');
+
 // leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
 const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
 if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em assets/app.js'); process.exitCode = 1; } else {

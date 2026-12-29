@@ -34,6 +34,7 @@ module.exports = {
 <li><strong>Aposentadoria e outros benefícios do INSS que substituem o salário:</strong> não podem ficar abaixo de um mínimo (Constituição, art. 201).</li>
 <li><strong>BPC:</strong> o benefício é de um salário mínimo por mês (Constituição, art. 203).</li>
 <li><strong>Abono salarial do PIS/Pasep:</strong> vai até um salário mínimo, pelo valor em vigor na data do pagamento (Lei 7.998/1990, art. 9º).</li>
+<li><strong>Guia do MEI:</strong> a parte do INSS é 5% do mínimo, ou R$ 87,15. Veja o <a href="limite-mei-2027.html">valor do DAS e o limite do MEI em 2027</a>.</li>
 <li><strong>Adicional de insalubridade:</strong> a CLT (art. 192) prevê 10%, 20% ou 40% do mínimo, o que dá R$ 174,30, R$ 348,60 ou R$ 697,20. A convenção coletiva pode usar uma base maior.</li></ul>
 <h2>E o desconto do INSS?</h2>
 <p>A tabela do INSS de 2027 ainda não foi publicada até 29/12/2026. Por isso, esta página mostra só valores brutos. A <a href="salario-liquido.html">calculadora de salário líquido</a> usa a tabela de 2026.</p>

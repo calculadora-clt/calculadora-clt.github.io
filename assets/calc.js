@@ -214,6 +214,15 @@
     return { direito: true, parcelas, tabela, piso: tabela < minimo, valor, total: valor * parcelas };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, meses13, mesesFerias, anosCompletos };
+  // ---- MEI (LC 238/2026, art. 2º; LC 123/2006, art. 18-A; LC 214/2025, Anexo XXIII) ----
+  // abertura: 0 = antes de 2027; 1 a 12 = mês de 2027. Limites só de 2027: em 2028 o ano passa a R$ 140 mil
+  function limiteMei({ fat, abertura = 0, atividade }) {
+    // janeiro fica em 110.000: 12 x 9.166,67 passaria do limite do ano em 4 centavos
+    const limite = abertura <= 1 ? 110000 : r2(9166.67 * (13 - abertura)), teto = r2(limite * 1.2);
+    const das = r2(T.minimos[2027] * 0.05 + 1 + { comercio: 1, servicos: 5, ambos: 6 }[atividade]); // INSS + CBS e IBS + ICMS e ISS
+    return { limite, teto, falta: r2(Math.max(0, limite - fat)), excesso: r2(Math.max(0, fat - limite)), situacao: fat <= limite ? 'dentro' : fat <= teto ? 'ate20' : 'acima20', das };
+  }
+
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);
