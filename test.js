@@ -113,4 +113,62 @@ for (const [v, valor, soma] of [[{ media: 1900, carencia: 14, meses36: 14 }, 174
   eq(pagina('seguro-desemprego', v)[3], valor, 'pagina seguro parcela'); eq(pagina('seguro-desemprego', v)[4], soma, 'pagina seguro soma');
 }
 
+// 13º: mais de 12 meses calcula 12 e avisa
+eq(pagina('decimo-terceiro', { meses: 13 })[0], 3000, 'pagina 13 limita a 12 meses');
+for (const [meses, avisa] of [[0, 0], [11, 0], [12, 0], [13, 1], [120, 1]]) {
+  eq(/12 meses/.test(require('./pages/decimo-terceiro').calcular({ sal: 3000, meses, deps: 0 }).nota || '') ? 1 : 0, avisa, 'aviso do 13 com ' + meses + ' meses');
+}
+
+// aviso prévio: [admissão, aviso dado em, tipo, trabalhado, anos, dias, fim, valor]; salário de R$ 3.000 = R$ 100 por dia
+for (const [admissao, comunicacao, tipo, trabalhado, anos, dias, fim, valor] of [
+  ['2023-03-10', '2026-12-21', 'sem_justa', false, 3, 39, '2027-01-29', 3900],
+  ['2026-06-01', '2026-12-21', 'sem_justa', false, 0, 30, '2027-01-20', 3000],
+  ['2025-01-10', '2026-01-08', 'sem_justa', false, 0, 30, '2026-02-07', 3000], // falta 1 dia para completar o ano
+  ['2025-01-10', '2026-01-09', 'sem_justa', false, 1, 33, '2026-02-11', 3300],
+  ['2007-01-02', '2027-01-04', 'sem_justa', true, 20, 90, '2027-04-04', 9000],
+  ['1997-01-02', '2027-01-04', 'sem_justa', false, 30, 90, '2027-04-04', 9000], // teto
+  ['2024-02-29', '2025-02-27', 'sem_justa', false, 0, 30, '2025-03-29', 3000],
+  ['2024-02-29', '2025-02-28', 'sem_justa', false, 1, 33, '2025-04-02', 3300],
+  ['2024-02-29', '2028-02-28', 'sem_justa', false, 4, 42, '2028-04-10', 4200],
+  ['2027-06-01', '2028-01-30', 'sem_justa', true, 0, 30, '2028-02-29', 3000], // termina em 29/02
+  ['2010-01-04', '2027-01-04', 'pedido', true, 17, 30, '2027-02-03', 3000],
+  ['2010-01-04', '2027-01-04', 'pedido', false, 17, 30, null, 3000],
+  ['2025-01-10', '2026-09-20', 'acordo', false, 1, 16.5, null, 1650],
+  ['2025-01-10', '2026-09-20', 'acordo', true, 1, 33, '2026-10-23', 3300],
+  ['2006-06-01', '2007-06-01', 'pedido', true, 1, 30, '2007-07-01', 3000], // datas de acórdão do TST que aplica a Súmula 380
+]) {
+  const a = C.avisoPrevio({ sal: 3000, admissao, comunicacao, tipo, trabalhado }), caso = 'aviso ' + [admissao, comunicacao, tipo, trabalhado];
+  eq(a.anos, anos, caso + ' anos'); eq(a.dias, dias, caso + ' dias'); eq(a.valor, valor, caso + ' valor');
+  if (a.fim !== fim) { console.error('FALHOU', caso, a.fim, '!=', fim); process.exitCode = 1; }
+}
+eq(C.avisoPrevio({ sal: 3000, admissao: '2023-03-10', comunicacao: '2026-12-21', tipo: 'sem_justa' }).valor, r.aviso, 'aviso igual ao da rescisao');
+
+// FGTS: exemplos publicados na página e casos de borda
+const f = (v) => C.fgts({ sal: 3000, meses: 24, tipo: 'sem_justa', ...v });
+for (const [v, deposito, saldo, multa, saque] of [
+  [{}, 240, 6240, 2496, 6240], [{ tipo: 'acordo' }, 240, 6240, 1248, 4992], [{ saques: 1000 }, 240, 5240, 2496, 5240],
+  [{ tipo: 'pedido' }, 240, 6240, 0, 0], [{ tipo: 'justa' }, 240, 6240, 0, 0], [{ aniversario: true }, 240, 6240, 2496, 0],
+  [{ saldoReal: 10000 }, 240, 10000, 4000, 10000], [{ saldoReal: 10000, saques: 2000, tipo: 'acordo' }, 240, 10000, 2400, 8000],
+  [{ sal: 1743, meses: 1 }, 139.44, 151.06, 60.42, 151.06],
+]) {
+  const x = f(v), caso = 'fgts ' + JSON.stringify(v);
+  eq(x.deposito, deposito, caso + ' deposito'); eq(x.saldo, saldo, caso + ' saldo'); eq(x.multa, multa, caso + ' multa'); eq(x.saque, saque, caso + ' saque');
+}
+for (const g of [() => f({ sal: 0 }), () => f({ meses: 0 }), () => f({ saques: 7000 }), () => C.avisoPrevio({ sal: 3000, admissao: '2026-02-01', comunicacao: '2026-01-31', tipo: 'pedido' })]) {
+  let erro = 0;
+  try { g(); } catch { erro = 1; }
+  eq(erro, 1, 'recusa dado invalido: ' + g);
+}
+
+// leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
+const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
+if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em assets/app.js'); process.exitCode = 1; } else {
+  const ler = new Function(fonteLer[0] + '; return ler;')();
+  for (const [texto, n] of [
+    ['3.500,00', 3500], ['3.500', 3500], ['3500', 3500], ['3500,5', 3500.5], ['3500,', 3500], ['3500.5', 3500.5], ['3500.50', 3500.5],
+    ['1.234.567,89', 1234567.89], ['R$ 3.500,00', 3500], [' 3500 ', 3500], ['0,5', 0.5], ['0', 0], ['', 0], ['   ', 0],
+    ['abc', NaN], ['3,500.00', NaN], ['3.50.0', NaN], ['35.00,00', NaN], ['0.500', NaN], ['1,2,3', NaN], ['-100', NaN], ['1e3', NaN], [',5', NaN],
+  ]) if (!Object.is(ler(texto), n)) { console.error('FALHOU leitura de', JSON.stringify(texto), ler(texto), '!=', n); process.exitCode = 1; }
+}
+
 if (!process.exitCode) console.log('OK: todos os testes passaram');

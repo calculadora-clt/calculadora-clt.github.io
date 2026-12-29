@@ -11,7 +11,8 @@ module.exports = {
   ],
   calcular: function (v) {
     const r = CLT.decimoTerceiro(v.sal, v.meses, v.deps);
-    return { linhas: [['13º bruto', r.bruto], ['1ª parcela (até 30/11)', r.parcela1], ['INSS (na 2ª parcela)', -r.inss], ['Imposto de Renda (na 2ª parcela)', -r.irrf], ['2ª parcela (até 20/12)', r.parcela2], ['Total líquido', r.liquido, 1]] };
+    return { linhas: [['13º bruto', r.bruto], ['1ª parcela (até 30/11)', r.parcela1], ['INSS (na 2ª parcela)', -r.inss], ['Imposto de Renda (na 2ª parcela)', -r.irrf], ['2ª parcela (até 20/12)', r.parcela2], ['Total líquido', r.liquido, 1]],
+      nota: v.meses > 12 ? 'Você informou ' + v.meses + ' meses, mas o ano tem 12. O cálculo usou 12 meses, o 13º cheio.' : '' };
   },
   conteudo: `<h2>Como o 13º é calculado</h2>
 <p>O 13º salário equivale a 1/12 do salário por mês trabalhado no ano. Cada mês só conta se você trabalhou pelo menos 15 dias nele. Médias de horas extras e comissões também entram.</p>

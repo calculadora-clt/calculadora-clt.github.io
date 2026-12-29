@@ -93,7 +93,8 @@
 
   function anosCompletos(adm, fim) {
     let n = 0;
-    while (addMonths(adm, 12 * (n + 1)) <= addDays(fim, 1)) n++;
+    // Date.UTC leva 29/02 para 01/03 nos anos comuns (Código Civil, art. 132, § 3º)
+    while (new Date(Date.UTC(adm.getUTCFullYear() + n + 1, adm.getUTCMonth(), adm.getUTCDate())) <= addDays(fim, 1)) n++;
     return n;
   }
   // meses do 13º no ano da data final (mês conta com 15+ dias trabalhados)
@@ -116,12 +117,38 @@
     return Math.min(n, 12);
   }
 
+  const diasAvisoPrevio = (anos) => Math.min(90, 30 + 3 * anos); // Lei 12.506/2011
+  const MULTA_FGTS = { sem_justa: 40, acordo: 20 }, SAQUE_FGTS = { sem_justa: 100, acordo: 80 }; // %
+
+  // tipo: sem_justa | pedido | acordo ; fim = null quando a lei não define a data (acordo) ou não há projeção (pedido não cumprido)
+  function avisoPrevio({ sal, admissao, comunicacao, tipo, trabalhado }) {
+    const adm = D(admissao), com = D(comunicacao);
+    if (!(sal > 0)) throw new Error('Informe o salário');
+    if (com < adm) throw new Error('A data do aviso está antes da admissão');
+    const anos = anosCompletos(adm, com);
+    const cheio = tipo === 'pedido' ? 30 : diasAvisoPrevio(anos); // o proporcional só vale a favor do empregado
+    const dias = tipo === 'acordo' && !trabalhado ? cheio / 2 : cheio;
+    const fim = trabalhado || tipo === 'sem_justa' ? addDays(com, dias).toISOString().slice(0, 10) : null;
+    return { anos, dias, fim, valor: r2(sal / 30 * dias) };
+  }
+
+  // saldoReal = saldo do extrato (0 = estimar, sem rendimento); a multa incide sobre os depósitos, sem descontar saques (Decreto 99.684, art. 9º, § 1º)
+  function fgts({ sal, meses, tipo, saldoReal = 0, saques = 0, aniversario = false }) {
+    if (!(sal > 0)) throw new Error('Informe o salário');
+    if (!(meses > 0)) throw new Error('Informe pelo menos 1 mês de trabalho');
+    const deposito = r2(sal * 0.08), depSalarios = r2(deposito * meses), dep13 = r2(deposito * meses / 12);
+    const estimado = !(saldoReal > 0), base = estimado ? r2(depSalarios + dep13) : r2(saldoReal + saques);
+    if (saques > base) throw new Error('Os saques passam do total de depósitos estimado. Informe também o saldo do extrato');
+    const saldo = r2(base - saques), pctMulta = MULTA_FGTS[tipo] || 0;
+    return { deposito, depSalarios, dep13, estimado, base, saldo, pctMulta, multa: r2(base * pctMulta / 100), saque: aniversario ? 0 : r2(saldo * (SAQUE_FGTS[tipo] || 0) / 100) };
+  }
+
   // tipo: sem_justa | pedido | acordo | justa ; aviso: indenizado | trabalhado | nao_cumprido
   function rescisao({ sal, admissao, saida, tipo, aviso = 'indenizado', vencidas = 0, fgts = null, deps = 0 }) {
     const adm = D(admissao), fim = D(saida);
     if (fim < adm) throw new Error('Data de saída antes da admissão');
     const anos = anosCompletos(adm, fim);
-    const diasAviso = Math.min(90, 30 + 3 * anos);
+    const diasAviso = diasAvisoPrevio(anos);
     let diasAvisoPago = 0, descontoAviso = 0;
     if (aviso === 'indenizado') {
       if (tipo === 'sem_justa') diasAvisoPago = diasAviso;
@@ -148,8 +175,7 @@
     const bruto = [saldo, avisoV, d13, fProp, fVenc, tercoF].reduce((t, x) => t + r2(x), 0); // soma igual às linhas mostradas
     const descontos = iSaldo + irSaldo + i13 + ir13 + descontoAviso;
     const saldoFgts = fgts != null ? fgts : 0.08 * sal * Math.max(1, Math.round(daysIncl(adm, fim) / 30.44));
-    const multa = tipo === 'sem_justa' ? 0.4 : tipo === 'acordo' ? 0.2 : 0;
-    const saque = tipo === 'sem_justa' ? 1 : tipo === 'acordo' ? 0.8 : 0;
+    const multa = (MULTA_FGTS[tipo] || 0) / 100, saque = (SAQUE_FGTS[tipo] || 0) / 100;
     return {
       anos, diasAviso: diasAvisoPago, saldoDias, saldo: r2(saldo), aviso: r2(avisoV), meses13: m13, decimo: r2(d13),
       mesesFerias: mF, feriasProp: r2(fProp), feriasVenc: r2(fVenc), terco: r2(tercoF),
@@ -182,6 +208,6 @@
     return { direito: true, parcelas, tabela, piso: tabela < minimo, valor, total: valor * parcelas };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, rescisao, seguroDesemprego, meses13, mesesFerias, anosCompletos };
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, fgts, rescisao, seguroDesemprego, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);
