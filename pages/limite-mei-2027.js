@@ -24,6 +24,7 @@ module.exports = {
       ['Situação', texto[0]], ['Guia DAS por mês em 2027', r.das]],
       nota: texto[1] + 'O valor do DAS é a soma das parcelas oficiais. Se a guia emitida pelo governo vier diferente, vale a guia.' };
   },
+  oferta: `<aside class="oferta"><div class="capa" aria-hidden="true"><span>Kit MEI 2027</span><i></i><small>Planilha de vendas, limite e DAS, com guia em PDF</small></div><div><h2>Para acompanhar o limite o ano todo</h2><p>Esta calculadora é grátis. O Kit MEI 2027 serve para quem quer registrar cada venda: a planilha soma o ano, mostra quanto falta para o limite e controla a guia DAS mês a mês. O guia em PDF explica o limite, a guia e as novas regras de nota fiscal. Não emite nota nem gera a guia. Material informativo, não substitui contador.</p><p><a class="botao" href="https://pay.kiwify.com.br/eXIEOem" rel="nofollow">Ver o kit na Kiwify</a> <span class="valor">Planilha e PDF por R$ 19,90</span></p></div></aside>`,
   conteudo: `<h2>Qual é o limite do MEI em 2027</h2>
 <p>O MEI pode faturar até <strong>R$ 110.000</strong> de janeiro a dezembro de 2027. Em 2026, o limite era de R$ 81.000. Para 2028, a lei prevê R$ 140.000.</p>
 <p>Conta tudo o que você vendeu no ano, à vista ou a prazo, com ou sem nota. Vendas canceladas não entram, e as despesas não diminuem a conta.</p>

@@ -54,7 +54,7 @@ module.exports = {
     ['As tabelas de INSS e Imposto de Renda já são as de 2027?', 'Não. Em 29/12/2026, quando o guia foi fechado, elas ainda não tinham sido publicadas. O guia usa as de 2026 e avisa isso ao lado das contas. O salário mínimo de R$ 1.743 e a jornada de 42 horas já são os de 2027.'],
     ['Consigo ler no celular?', 'Sim, em qualquer aplicativo que abra PDF. As páginas são do tamanho A4, então pode ser preciso ampliar as tabelas. Os checklists também podem ser impressos.'],
     ['O guia faz as contas por mim?', 'Não. Ele explica as fórmulas e mostra exemplos. Para calcular o seu caso, use as calculadoras gratuitas do site.'],
-    ['Vou sair da empresa. O guia basta?', 'Ele explica o que entra em cada tipo de saída, os prazos e os documentos. Para estimar os valores, use a calculadora de rescisão, que é gratuita. Se quiser comparar o termo da empresa linha por linha, o Kit Rescisão, vendido à parte, traz uma planilha para isso.'],
+    ['Vou sair da empresa. O guia basta?', 'Ele explica o que entra em cada tipo de saída, os prazos e os documentos. Para estimar os valores, use a calculadora de rescisão, que é gratuita. Se quiser comparar o termo da empresa linha por linha, o Kit Rescisão, vendido à parte, traz uma planilha para isso. O <a href="https://pay.kiwify.com.br/vMV2RnH" rel="nofollow">Pacote CLT 2027</a> reúne o guia, a Planilha de Horas Extras e o Kit Rescisão por R$ 39,90. Comprados separadamente, os três custam R$ 59,70.'],
     ['Preciso comprar mais alguma coisa?', 'Não. Na tela de pagamento, a Kiwify também oferece a Planilha de Horas Extras 2027 por R$ 14,90. Ela é opcional, e o guia funciona sem ela.'],
   ],
 };

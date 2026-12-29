@@ -69,7 +69,7 @@ ${faq}</head><body>
 <div class="titulo"><h1>${nbsp(p.h1)}</h1><p>${nbsp(p.sub)}</p></div></div>
 <main id="conteudo">
 ${calc ? calculadora(calc) : ''}
-${p.campos ? `<div class="corpo">${nbsp(corpo)}${outras}</div>${nbsp(p.grupo === 'Saída da empresa' ? ofertaKit : oferta)}` : nbsp(corpo)}</main>
+${p.campos ? `<div class="corpo">${nbsp(corpo)}${outras}</div>${nbsp(p.oferta || (p.grupo === 'Saída da empresa' ? ofertaKit : oferta))}` : nbsp(corpo)}</main>
 <footer><div><p><strong>${SITE}</strong><br>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <p>${TABELAS}<br>Página atualizada em ${hoje.split('-').reverse().join('/')}.</p>
 <p><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></p></div></footer>
