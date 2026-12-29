@@ -1,6 +1,8 @@
 /* Direção visual em DESIGN.md. Céu = holerite; sol = tradução ou resposta; tinta = escrita. */
 @font-face { font-family: Gabarito; font-weight: 600 900; font-display: swap; src: url("fonts/gabarito-latin.woff2") format("woff2"); }
 @font-face { font-family: Figtree; font-weight: 400 700; font-display: swap; src: url("fonts/figtree-latin.woff2") format("woff2"); }
+/* letra de espera no iPhone e no Windows, com a largura da Gabarito para a página não pular na troca; no Android, a Roboto já tem largura parecida */
+@font-face { font-family: Espera; font-weight: 600 900; size-adjust: 94%; src: local("Trebuchet MS Bold"), local("TrebuchetMS-Bold"); }
 :root {
   color-scheme: light dark;
   --fundo: #fff; --ceu: #a9cdff; --ceu-suave: #e6f1ff; --sol: #ffc83d; --no-sol: #0f2f5f; --perda-sol: #8f1f14;
@@ -9,7 +11,7 @@
   --perguntas: #ffc83d; --na-pergunta: #0f2f5f; --linha-pergunta: #0f2f5f40;
   --margem: max(20px, (100vw - 1140px) / 2);
   --sai: cubic-bezier(.16, 1, .3, 1);
-  --titulo: Gabarito, "Trebuchet MS", sans-serif;
+  --titulo: Gabarito, Espera, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -287,7 +289,8 @@ footer .letra { max-width: 80ch; font-size: 15px; }
   .traduz { font-size: 18px; margin-top: 14px; }
   .inicio .topo { padding-bottom: 28px; }
   .inicio .titulo { padding-top: 4px; }
-  .inicio .titulo h1 { font-size: clamp(33px, 10vw, 58px); }
+  /* 9.6vw: "O holerite fala difícil." cabe em uma linha com qualquer das letras, de 320 px para cima */
+  .inicio .titulo h1 { font-size: clamp(28px, 9.6vw, 58px); }
   .inicio .titulo h1 .legenda { white-space: nowrap; }
   .inicio .sub { font-size: 18px; margin-top: 12px; }
   main > .calc { margin-top: -72px; }
