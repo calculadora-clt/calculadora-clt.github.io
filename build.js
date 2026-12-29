@@ -19,6 +19,8 @@ function campo(c) {
   return `<label>${c.rotulo}<input type="number" name="${c.nome}" inputmode="decimal" step="${c.passo || '0.01'}" min="0" value="${c.valor ?? ''}"${c.obrigatorio ? ' required' : ''}></label>`;
 }
 
+// janeiro: quando sair a portaria do INSS 2027, trocar T.inss em assets/calc.js, a tabela em pages/salario-liquido.js e esta frase
+const TABELAS = 'INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada.';
 const GRUPOS = ['Todo mês', 'Horas e jornada', 'Uma vez por ano', 'Saída da empresa', 'Outras'];
 const grupos = GRUPOS.map((g) => [g, calcs.filter((c) => (GRUPOS.includes(c.grupo) ? c.grupo : 'Outras') === g)]).filter(([, l]) => l.length);
 const SETA = '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -31,7 +33,7 @@ const oferta = `<aside class="oferta">${capa}<div><h2>Entenda cada linha do seu 
 function calculadora(p) {
   return `<section class="calc" aria-label="Calculadora de ${esc(p.curto.toLowerCase())}">
 <form id="calc" novalidate>${p.campos.map(campo).join('\n')}<button type="submit">Calcular</button>
-<p class="aviso">${p.aviso || 'Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.'}</p></form>
+<p class="aviso">${p.aviso || `${TABELAS} Estimativa: não substitui o cálculo do RH ou de um contador.`}</p></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>`;
 }
 
@@ -62,7 +64,7 @@ ${faq}</head><body>
 ${calc ? calculadora(calc) : ''}
 ${p.campos ? `<div class="corpo">${nbsp(corpo)}${outras}</div>${nbsp(oferta)}` : nbsp(corpo)}</main>
 <footer><div><p><strong>${SITE}</strong><br>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
-<p>Tabelas de INSS e Imposto de Renda de 2026.<br>Página atualizada em ${hoje.split('-').reverse().join('/')}.</p>
+<p>${TABELAS}<br>Página atualizada em ${hoje.split('-').reverse().join('/')}.</p>
 <p><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></p></div></footer>
 ${calc ? `<script src="assets/calc.js"></script><script>window.calcular=${calc.calcular.toString()};</script>` : ''}<script src="assets/app.js"></script>
 </body></html>`;

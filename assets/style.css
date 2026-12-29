@@ -124,7 +124,7 @@ form .aviso { grid-column: 1 / -1; }
 
 footer { background: var(--papel); padding: 36px var(--margem); font-size: 15px; color: var(--suave); }
 footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
-footer p { margin: 0; }
+footer p { margin: 0; max-width: 46ch; }
 footer strong { color: var(--azul); }
 footer a { display: inline-block; padding: 4px 0; margin-right: 20px; }
 

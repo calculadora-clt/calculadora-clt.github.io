@@ -1,9 +1,9 @@
 module.exports = {
   slug: 'hora-extra', ordem: 5, curto: 'Hora extra', grupo: 'Horas e jornada',
   aviso: 'Estimativa com o divisor 210, em vigor desde 16/12/2026. Não substitui o cálculo do RH ou de um contador.',
-  titulo: 'Calculadora de Hora Extra: 50% e 100% com a jornada de 42 horas',
+  titulo: 'Calculadora de Hora Extra 2027: 50% e 100% com a jornada de 42 horas',
   descricao: 'Calcule o valor da sua hora extra com adicional de 50% e de 100% já com a jornada de 42 horas e o divisor 210. Grátis e sem cadastro.',
-  h1: 'Calculadora de hora extra',
+  h1: 'Calculadora de hora extra 2027',
   sub: 'Descubra quanto vale sua hora normal e quanto você deve receber pelas horas extras.',
   campos: [
     { nome: 'sal', rotulo: 'Salário bruto (R$)', valor: 2100, obrigatorio: true },

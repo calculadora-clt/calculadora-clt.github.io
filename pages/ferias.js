@@ -1,8 +1,8 @@
 module.exports = {
   slug: 'ferias', ordem: 3, curto: 'Férias', grupo: 'Uma vez por ano',
-  titulo: 'Calculadora de Férias 2026: valor líquido com 1/3 e venda de 10 dias',
-  descricao: 'Calcule o valor das suas férias 2026: 1/3 constitucional, abono de 10 dias, INSS e IR com a isenção até R$ 5 mil. Grátis e sem cadastro.',
-  h1: 'Calculadora de férias 2026',
+  titulo: 'Calculadora de Férias 2027: valor líquido com 1/3 e venda de 10 dias',
+  descricao: 'Calcule o valor das suas férias em 2027: 1/3 constitucional, abono de 10 dias, INSS e IR com a isenção até R$ 5 mil. Grátis e sem cadastro.',
+  h1: 'Calculadora de férias 2027',
   sub: 'Veja quanto você recebe de férias, com o terço constitucional e a opção de vender 10 dias.',
   campos: [
     { nome: 'sal', rotulo: 'Salário bruto (R$)', valor: 3000, obrigatorio: true },
@@ -25,7 +25,7 @@ module.exports = {
 <p>O pagamento deve sair até 2 dias antes do início das férias (art. 145 da CLT).</p>`,
   faq: [
     ['Vender 10 dias de férias vale a pena?', 'Financeiramente, sim: o abono e seu terço não têm desconto de INSS nem de Imposto de Renda. Em troca, você descansa 20 dias em vez de 30.'],
-    ['Férias têm desconto de Imposto de Renda em 2026?', 'Têm, mas quem recebe até R$ 5.000 por mês fica isento pela nova regra da Lei 15.270/2025.'],
+    ['Férias têm desconto de Imposto de Renda em 2027?', 'Têm, mas quem recebe até R$ 5.000 por mês fica isento pela Lei 15.270/2025.'],
     ['Posso dividir as férias?', 'Sim, em até três períodos, se o empregado concordar: um deles com pelo menos 14 dias e os outros com pelo menos 5 dias cada.'],
   ],
 };
