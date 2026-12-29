@@ -6,6 +6,8 @@
     minimos: { 2026: 1621, 2027: 1743 }, // Decretos 12.797/2025 e 13.219/2026; a tabela do INSS abaixo ainda é a de 2026
     inss: [[1621.0, 0.075], [2902.84, 0.09], [4354.27, 0.12], [8475.55, 0.14]],
     irrf: [[2428.8, 0, 0], [2826.65, 0.075, 182.16], [3751.05, 0.15, 394.16], [4664.68, 0.225, 675.49], [Infinity, 0.275, 908.73]],
+    // seguro-desemprego: faixas do MTE desde 11/01/2026; trocar quando sair a tabela de 2027 (e os textos em pages/seguro-desemprego.js)
+    seguro: { faixa1: 2222.17, faixa2: 3703.99, base: 1777.74, teto: 2518.65 },
     depIR: 189.59,
     simplificado: 607.2,
   };
@@ -155,6 +157,28 @@
     };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, rescisao, meses13, mesesFerias, anosCompletos };
+  // ---- seguro-desemprego (Lei 7.998/1990, LC 150/2015 e Resolução Codefat 957/2022) ----
+  // pedido: '1' | '2' | '3' (terceiro em diante) | 'domestico'; intervalo = meses desde a dispensa do último seguro (0 = não informado)
+  const CARENCIA = { 1: [12, 18], 2: [9, 12], 3: [6, 6], domestico: [15, 24] }; // [meses exigidos, janela]
+  function seguroDesemprego({ media, tipo = 'sem_justa', pedido = '1', carencia, meses36, intervalo = 0, minimo }) {
+    const nao = (motivo) => ({ direito: false, motivo });
+    const dom = pedido === 'domestico', [exigidos, janela] = CARENCIA[pedido];
+    if (tipo !== 'sem_justa') return nao('O seguro-desemprego só é pago a quem foi dispensado sem justa causa, inclusive por rescisão indireta.');
+    if (!dom && !(media > 0)) throw new Error('Informe a média dos 3 últimos salários');
+    if (carencia > janela) throw new Error('Os meses com salário não podem passar de ' + janela + ' neste tipo de pedido');
+    if (!dom && meses36 > 36) throw new Error('Os meses trabalhados não podem passar de 36');
+    if (pedido === '1' && meses36 < carencia) throw new Error('Os meses trabalhados nos últimos 36 não podem ser menos que os meses com salário nos últimos 18');
+    if ((pedido === '2' || pedido === '3') && !(intervalo > 0)) throw new Error('Informe quantos meses se passaram desde a dispensa do último seguro');
+    if (carencia < exigidos) return nao('Faltam meses de trabalho: este pedido exige ' + exigidos + ' nos últimos ' + janela + ' meses, e você informou ' + carencia + '.');
+    if (pedido !== '1' && intervalo > 0 && intervalo < 16) return nao('Um novo seguro exige 16 meses desde a dispensa que gerou o último. Se sobraram parcelas daquele pedido, você pode retomar o saldo.');
+    if (!dom && meses36 < exigidos) return nao('Sem os empregos já usados em outro pedido, faltam meses de trabalho: são pelo menos ' + exigidos + ' nos últimos 36.');
+    const parcelas = dom ? 3 : meses36 >= 24 ? 5 : meses36 >= 12 ? 4 : 3;
+    const { faixa1, faixa2, base, teto } = T.seguro;
+    const tabela = dom ? minimo : r2(media <= faixa1 ? media * 0.8 : media <= faixa2 ? base + (media - faixa1) * 0.5 : teto);
+    const valor = Math.ceil(Math.max(tabela, minimo)); // centavos sobem para o real inteiro (art. 4º, § 4º)
+    return { direito: true, parcelas, tabela, piso: tabela < minimo, valor, total: valor * parcelas };
+  }
+
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, rescisao, seguroDesemprego, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

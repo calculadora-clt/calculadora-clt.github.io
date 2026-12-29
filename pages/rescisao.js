@@ -28,7 +28,7 @@ module.exports = {
     if (r.multaFgts) l.push(['Multa do FGTS (paga à parte)', r.multaFgts]);
     if (r.saqueFgts) l.push(['Saque do FGTS liberado', r.saqueFgts]);
     let nota = r.fgtsEstimado && r.multaFgts ? 'Saldo do FGTS estimado em 8% do salário por mês trabalhado. Informe o saldo real para um valor exato. ' : '';
-    if (r.seguroDesemprego) nota += 'Você pode ter direito ao seguro-desemprego.';
+    if (r.seguroDesemprego) nota += 'Você pode ter direito ao seguro-desemprego: <a href="seguro-desemprego.html">calcule as parcelas</a>.';
     if (r.meses13 > 12) nota += ' Se o 13º deste ano já foi pago, ele não entra de novo.';
     return { linhas: l, nota };
   },
@@ -42,6 +42,7 @@ module.exports = {
 <tr><td>Multa do FGTS</td><td>40%</td><td>Não</td><td>20%</td><td>Não</td></tr>
 <tr><td>Saque do FGTS</td><td>100%</td><td>Não</td><td>80%</td><td>Não</td></tr>
 <tr><td>Seguro-desemprego</td><td>Sim</td><td>Não</td><td>Não</td><td>Não</td></tr></table>
+<p>Foi dispensado sem justa causa? Veja o valor e o número de parcelas na <a href="seguro-desemprego.html">calculadora de seguro-desemprego</a>.</p>
 <h2>Como funciona o aviso prévio</h2>
 <p>O aviso prévio é de 30 dias, mais 3 dias por ano completo de empresa, até o máximo de 90 dias (Lei 12.506/2011). Quando é indenizado, esses dias contam como tempo de serviço: aumentam o 13º e as férias proporcionais. No acordo, o aviso indenizado cai pela metade. No pedido de demissão, quem não cumpre o aviso pode ter um salário descontado.</p>
 <h2>Regra dos 15 dias</h2>

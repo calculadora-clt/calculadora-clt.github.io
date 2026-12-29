@@ -56,6 +56,29 @@ eq(p.meses13, 6, '13 jan-jun'); eq(p.mesesFerias, 6, 'ferias 6 meses'); eq(p.des
 const j = C.rescisao({ sal: 3000, admissao: '2020-01-01', saida: '2026-05-15', tipo: 'justa', vencidas: 1 });
 eq(j.decimo, 0, 'justa sem 13'); eq(j.feriasVenc, 3000, 'vencidas pagas'); eq(j.terco, 1000, 'terco vencidas');
 
+// seguro-desemprego: faixas de 2026, piso, teto e arredondamento para o real inteiro acima
+const sd = (v) => C.seguroDesemprego({ media: 2500, pedido: '1', carencia: 12, meses36: 24, minimo: 1743, ...v });
+for (const [media, tabela, valor] of [[2222.17, 1777.74, 1778], [2222.18, 1777.75, 1778], [3703.99, 2518.65, 2519], [3704, 2518.65, 2519], [20000, 2518.65, 2519], [2178.75, 1743, 1743], [2178.77, 1743.02, 1744], [1743, 1394.4, 1743]]) {
+  eq(sd({ media }).tabela, tabela, 'seguro tabela ' + media);
+  eq(sd({ media }).valor, valor, 'seguro valor ' + media);
+}
+eq(sd({ media: 1800, minimo: 1621 }).valor, 1621, 'seguro piso ate 10/01/2027');
+// [pedido, carencia, meses36, parcelas]; 0 = sem direito
+for (const [pedido, carencia, meses36, n] of [
+  ['1', 11, 24, 0], ['1', 12, 12, 4], ['1', 12, 23, 4], ['1', 12, 24, 5], ['1', 18, 36, 5],
+  ['2', 8, 24, 0], ['2', 9, 8, 0], ['2', 9, 9, 3], ['2', 9, 11, 3], ['2', 9, 12, 4], ['2', 9, 23, 4], ['2', 9, 24, 5],
+  ['3', 5, 24, 0], ['3', 6, 5, 0], ['3', 6, 6, 3], ['3', 6, 11, 3], ['3', 6, 12, 4], ['3', 6, 23, 4], ['3', 6, 24, 5],
+  ['domestico', 14, 0, 0], ['domestico', 15, 0, 3],
+]) eq(sd({ pedido, carencia, meses36, intervalo: pedido === 'domestico' ? 0 : 16 }).parcelas || 0, n, 'seguro parcelas ' + [pedido, carencia, meses36]);
+eq(sd({ pedido: 'domestico', carencia: 15, media: 5000 }).valor, 1743, 'seguro domestico recebe o minimo');
+for (const tipo of ['pedido', 'acordo', 'justa']) eq(sd({ tipo }).direito ? 1 : 0, 0, 'seguro sem direito: ' + tipo);
+for (const pedido of ['2', 'domestico']) eq(sd({ pedido, carencia: pedido === '2' ? 12 : 24, intervalo: 15 }).direito ? 1 : 0, 0, 'seguro antes de 16 meses ' + pedido);
+for (const v of [{ media: 0 }, { carencia: 19 }, { meses36: 37 }, { meses36: 11 }, { pedido: '2' }]) {
+  let erro = 0;
+  try { sd(v); } catch { erro = 1; }
+  eq(erro, 1, 'seguro recusa ' + JSON.stringify(v));
+}
+
 // páginas: calcular() com os valores padrão do formulário
 global.CLT = C;
 const pagina = (nome, v = {}) => {
@@ -73,5 +96,9 @@ eq(C.horaExtra(1743, 210, 1).extra50, 12.45, 'hora extra do minimo');
 eq(pagina('jornada-42-horas')[1], 14.29, 'pagina jornada 42');
 eq(pagina('dsr-horas-extras')[2], 25, 'pagina dsr regra nova');
 eq(pagina('dsr-horas-extras', { regra: 'antiga', jornada: '220', sal: 2200 })[2], 30, 'pagina dsr regra antiga');
+// exemplos publicados na página: [entrada, parcela, soma]
+for (const [v, valor, soma] of [[{ media: 1900, carencia: 14, meses36: 14 }, 1743, 6972], [{}, 1917, 9585], [{ media: 5000, pedido: '2', carencia: 10, meses36: 10, intervalo: 16 }, 2519, 7557]]) {
+  eq(pagina('seguro-desemprego', v)[3], valor, 'pagina seguro parcela'); eq(pagina('seguro-desemprego', v)[4], soma, 'pagina seguro soma');
+}
 
 if (!process.exitCode) console.log('OK: todos os testes passaram');
