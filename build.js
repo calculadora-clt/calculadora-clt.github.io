@@ -28,6 +28,8 @@ const noticias = (fs.existsSync(dirNoticias) ? fs.readdirSync(dirNoticias) : [])
   return { ...n, pagina, arquivo: `noticia-${n.slug}.html` };
 }).sort((a, b) => b.data.localeCompare(a.data) || a.slug.localeCompare(b.slug));
 
+// versão pelo conteúdo: arquivo mudou, endereço muda, e o navegador não mistura página nova com script antigo do cache
+const ativo = (f) => `assets/${f}?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'assets', f), 'utf8').replace(/\r/g, '')).digest('hex').slice(0, 8)}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const url = (p) => BASE + '/' + (p.slug === 'index' ? '' : p.slug + '.html');
 
@@ -48,6 +50,7 @@ const TRADUCAO = {
   'salario-liquido': ['Quanto cai na minha conta?', 'Líquido a receber', 'o que cai na sua conta'],
   'primeiro-emprego': ['Quanto de FGTS junto no primeiro emprego?', 'Depósito fundiário', 'o FGTS que a empresa guarda para você'],
   'salario-minimo-2027': ['Quanto é o mínimo em 2027?', 'Piso nacional', 'o menor salário para a jornada completa'],
+  'consignado-clt': ['Quanto o consignado pode tirar do meu salário?', 'Margem consignável', 'o máximo que as parcelas podem tirar do seu salário'],
   'hora-extra': ['Quanto vale a minha hora extra?', 'H.E. 50%', 'sua hora normal e mais metade'],
   'adicional-noturno': ['Quanto a mais por trabalhar de noite?', 'Adic. noturno', 'o extra de quem trabalha de noite'],
   'dsr-horas-extras': ['Hora extra aumenta a minha folga paga?', 'Reflexo DSR', 'a parte das extras na sua folga paga'],
@@ -140,7 +143,7 @@ function render(p) {
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.titulo)}</title><meta name="description" content="${esc(p.descricao)}">
 <link rel="canonical" href="${url(p)}"><link rel="icon" href="assets/icone.svg" type="image/svg+xml"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#a9cdff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17335f" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${ativo('style.css')}">
 <meta property="og:site_name" content="${SITE}"><meta property="og:title" content="${esc(p.titulo)}"><meta property="og:description" content="${esc(p.descricao)}"><meta property="og:type" content="${p.noticia ? 'article' : 'website'}"><meta property="og:url" content="${url(p)}"><meta property="og:image" content="${BASE}/assets/og.png"><meta property="og:locale" content="pt_BR">
 ${site}${faq}${p.cabeca || ''}</head><body class="${home ? 'inicio' : p.noticia ? 'noticia' : 'interna'}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -153,7 +156,7 @@ ${p.campos ? `${calculadora(p)}${nbsp(corpo)}${nbsp(p.oferta || (p.grupo === 'Sa
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé">${noticias.length ? '<a href="noticias.html">Notícias</a>' : ''}<a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">${TABELAS} Página atualizada em ${(p.lastmod || hoje).split('-').reverse().join('/')}.</p></div></footer>
-${calc ? `<script src="assets/calc.js"></script><script>window.calcular=${calc.calcular.toString()};</script>` : ''}<script src="assets/app.js"></script>
+${calc ? `<script src="${ativo('calc.js')}"></script><script>window.calcular=${calc.calcular.toString()};</script>` : ''}<script src="${ativo('app.js')}"></script>
 </body></html>`;
 }
 

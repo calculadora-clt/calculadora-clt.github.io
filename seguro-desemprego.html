@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora Seguro-Desemprego 2027: valor e número de parcelas</title><meta name="description" content="Calcule o seguro-desemprego em 2027: se você tem direito, quantas parcelas recebe e o valor de cada uma, com o piso de R$ 1.743. Grátis, sem cadastro.">
 <link rel="canonical" href="https://descomplicandoclt.com.br/seguro-desemprego.html"><link rel="icon" href="assets/icone.svg" type="image/svg+xml"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#a9cdff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17335f" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css?v=ea9300b2">
 <meta property="og:site_name" content="Descomplicando CLT"><meta property="og:title" content="Calculadora Seguro-Desemprego 2027: valor e número de parcelas"><meta property="og:description" content="Calcule o seguro-desemprego em 2027: se você tem direito, quantas parcelas recebe e o valor de cada uma, com o piso de R$ 1.743. Grátis, sem cadastro."><meta property="og:type" content="website"><meta property="og:url" content="https://descomplicandoclt.com.br/seguro-desemprego.html"><meta property="og:image" content="https://descomplicandoclt.com.br/assets/og.png"><meta property="og:locale" content="pt_BR">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual é o valor do seguro-desemprego em 2027?","acceptedAnswer":{"@type":"Answer","text":"O piso é de R$ 1.743 para parcelas pagas a partir de 11/01/2027. As faixas e o teto de 2027 ainda não foram publicados até 29/12/2026. Pela tabela de 2026, o teto é de R$ 2.518,65."}},{"@type":"Question","name":"Quem pede demissão ou faz acordo recebe seguro-desemprego?","acceptedAnswer":{"@type":"Answer","text":"Não. O seguro é para quem foi dispensado sem justa causa, inclusive por rescisão indireta. A lei exclui de forma expressa a demissão por acordo."}},{"@type":"Question","name":"Quem tem MEI pode receber?","acceptedAnswer":{"@type":"Answer","text":"Pode. Só ter o registro de MEI não prova renda suficiente para sustentar a família, a não ser que a declaração anual do MEI mostre essa renda."}},{"@type":"Question","name":"O que acontece se eu conseguir outro emprego?","acceptedAnswer":{"@type":"Answer","text":"O pagamento é suspenso. Se você for dispensado de novo sem justa causa dentro do mesmo período de 16 meses, pode retomar as parcelas que faltavam."}}]}</script></head><body class="interna">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -60,7 +60,7 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
     const r = CLT.seguroDesemprego({ media: v.media, tipo: v.tipo, pedido: v.pedido, carencia: v.carencia, meses36: v.meses36, intervalo: v.intervalo, minimo: CLT.T.minimos[v.pagamento] });
     if (!r.direito) return { linhas: [['Direito ao seguro-desemprego', 'Não']], nota: r.motivo };
     const dom = v.pedido === 'domestico';
@@ -72,5 +72,5 @@
     else if (r.piso) nota = 'O resultado da tabela ficou abaixo do salário mínimo, então vale o mínimo. ' + nota;
     else if (r.valor > r.tabela) nota = 'A lei manda arredondar os centavos para o real inteiro acima. ' + nota;
     return { linhas: l, nota };
-  };</script><script src="assets/app.js"></script>
+  };</script><script src="assets/app.js?v=b9a49163"></script>
 </body></html>

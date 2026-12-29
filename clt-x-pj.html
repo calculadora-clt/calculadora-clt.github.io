@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora CLT x PJ 2027: quanto pedir como PJ para empatar</title><meta name="description" content="Compare CLT e PJ em 2027: salário líquido, 13º, férias com 1/3 e FGTS contra a nota como PJ no Simples Nacional ou MEI. Veja o valor que empata, por mês e por ano.">
 <link rel="canonical" href="https://descomplicandoclt.com.br/clt-x-pj.html"><link rel="icon" href="assets/icone.svg" type="image/svg+xml"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#a9cdff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17335f" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css?v=ea9300b2">
 <meta property="og:site_name" content="Descomplicando CLT"><meta property="og:title" content="Calculadora CLT x PJ 2027: quanto pedir como PJ para empatar"><meta property="og:description" content="Compare CLT e PJ em 2027: salário líquido, 13º, férias com 1/3 e FGTS contra a nota como PJ no Simples Nacional ou MEI. Veja o valor que empata, por mês e por ano."><meta property="og:type" content="website"><meta property="og:url" content="https://descomplicandoclt.com.br/clt-x-pj.html"><meta property="og:image" content="https://descomplicandoclt.com.br/assets/og.png"><meta property="og:locale" content="pt_BR">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto um PJ precisa ganhar para empatar com um CLT de R$ 3.000?","acceptedAnswer":{"@type":"Answer","text":"Cerca de R$ 3.737 por mês no Simples Nacional, sem contar benefícios nem custos como contador. O total do CLT, com férias, 13º e FGTS, equivale a R$ 3.320,68 por mês."}},{"@type":"Question","name":"PJ tem direito a férias, 13º e FGTS?","acceptedAnswer":{"@type":"Answer","text":"Esses direitos são do empregado com carteira. Quem é PJ recebe o que estiver no contrato, por isso a comparação soma esses valores no lado CLT."}},{"@type":"Question","name":"O que é o Fator R?","acceptedAnswer":{"@type":"Answer","text":"É a divisão entre a folha de pagamento, incluído o pró-labore, e o faturamento da empresa, os dois em 12 meses. Se der 28% ou mais, vários serviços pagam o Simples pelo Anexo III, que começa em 6%, e não pelo Anexo V, que começa em 15,5%."}},{"@type":"Question","name":"A empresa pode me demitir e me contratar como PJ?","acceptedAnswer":{"@type":"Answer","text":"A Lei 6.019/1974, art. 5º-C, impede a contratação de prestadora de serviços cujo sócio tenha trabalhado para a contratante nos 18 meses anteriores, com ou sem vínculo de emprego. A exceção é o sócio aposentado."}}]}</script></head><body class="interna">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -67,7 +67,7 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
     const op = { regime: v.regime, custos: v.custos, deps: v.deps }, mei = v.regime === 'mei';
     const c = CLT.cltAnual(v.sal, v.deps, v.beneficios), p = CLT.pjMensal(v.pj, op), empate = CLT.pjEmpate(c.porMes, op);
     const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -83,5 +83,5 @@
       ['PJ: o que sai da nota no mês'], [mei ? 'Guia DAS do MEI' : 'Imposto do Simples', p.das],
       ...(mei ? [] : [['INSS de 11% sobre o pró-labore de ' + brl(p.proLabore), p.inss], ['Imposto de Renda do pró-labore', p.irrf]]),
       ['Custos informados', p.custos]], nota };
-  };</script><script src="assets/app.js"></script>
+  };</script><script src="assets/app.js?v=b9a49163"></script>
 </body></html>
