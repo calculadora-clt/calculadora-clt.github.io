@@ -11,9 +11,9 @@
 <div class="titulo"><h1>Contrato de primeiro emprego: quem pode, prazo e FGTS</h1><p>A Lei 15.601/2026 criou um contrato com FGTS menor para jovens de 18 a 29 anos. Compare com o contrato comum.</p></div></div>
 <main id="conteudo">
 <section class="calc" aria-label="Calculadora de primeiro emprego">
-<form id="calc" novalidate><label>Salário bruto por mês (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="2000" required></label>
-<label>Duração do contrato, de 6 a 24 meses<input type="number" name="meses" inputmode="decimal" step="1" min="0" value="12" required></label>
-<label>Tipo de empresa<select name="aliquota"><option value="2">Microempresa (2%)</option><option value="4">Empresa de pequeno porte ou entidade sem fins lucrativos (4%)</option><option value="6" selected>Demais empresas (6%)</option></select></label><button type="submit">Calcular</button>
+<form id="calc" novalidate><div class="campo"><label for="c-sal">Salário bruto por mês (R$)</label><input type="number" id="c-sal" name="sal" inputmode="decimal" step="0.01" min="0" value="2000" required></div>
+<div class="campo"><label for="c-meses">Duração do contrato, de 6 a 24 meses</label><input type="number" id="c-meses" name="meses" inputmode="decimal" step="1" min="0" value="12" required></div>
+<div class="campo"><label for="c-aliquota">Tipo de empresa</label><select id="c-aliquota" name="aliquota"><option value="2">Microempresa (2%)</option><option value="4">Empresa de pequeno porte ou entidade sem fins lucrativos (4%)</option><option value="6" selected>Demais empresas (6%)</option></select></div><button type="submit">Calcular</button>
 <p class="aviso">Estimativa com o mesmo salário em todos os meses e sem rendimento. Inclui o depósito sobre 1/12 de 13º por mês. Não calcula férias, horas extras nem rescisão.</p></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>
 <a class="fixo" id="fixo" href="#resultado" hidden><span></span><strong></strong></a>
