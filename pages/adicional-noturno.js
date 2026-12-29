@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'adicional-noturno', ordem: 6, curto: 'Adicional noturno',
+  slug: 'adicional-noturno', ordem: 6, curto: 'Adicional noturno', grupo: 'Horas e jornada',
   aviso: 'Estimativa com o divisor 210, em vigor desde 16/12/2026. Não substitui o cálculo do RH ou de um contador.',
   titulo: 'Calculadora de Adicional Noturno: 20%, hora reduzida e rural 25%',
   descricao: 'Calcule o adicional noturno de 20% com a hora reduzida de 52min30s, ou de 25% para rural, já com o divisor 210 da jornada de 42 horas. Grátis e sem cadastro.',

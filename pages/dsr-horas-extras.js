@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'dsr-horas-extras', ordem: 7, curto: 'DSR sobre horas extras',
+  slug: 'dsr-horas-extras', ordem: 7, curto: 'DSR sobre horas extras', grupo: 'Horas e jornada',
   aviso: 'Estimativa com a regra de 1/6 da Portaria MTE 2.041/2026 ou com a regra anterior, conforme o período escolhido. Não substitui o cálculo do RH ou de um contador.',
   titulo: 'Calculadora de DSR sobre Horas Extras: nova regra de 1/6',
   descricao: 'Calcule o DSR sobre horas extras pela regra de 1/6, em vigor com a jornada de 42 horas, ou pela conta antiga de dias úteis e domingos. Grátis e sem cadastro.',

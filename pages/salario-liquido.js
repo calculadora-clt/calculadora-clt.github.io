@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'salario-liquido', ordem: 1, curto: 'Salário líquido',
+  slug: 'salario-liquido', ordem: 1, curto: 'Salário líquido', grupo: 'Todo mês',
   titulo: 'Calculadora de Salário Líquido 2026 (com nova isenção do IR até R$ 5 mil)',
   descricao: 'Calcule seu salário líquido 2026: desconto de INSS, IRRF com a isenção até R$ 5.000 da Lei 15.270/2025 e dependentes. Grátis e sem cadastro.',
   h1: 'Calculadora de salário líquido 2026',

@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'decimo-terceiro', ordem: 4, curto: '13º salário',
+  slug: 'decimo-terceiro', ordem: 4, curto: '13º salário', grupo: 'Uma vez por ano',
   titulo: 'Calculadora de 13º Salário 2026: primeira e segunda parcela',
   descricao: 'Calcule seu 13º salário: valor da 1ª e da 2ª parcela, proporcional aos meses trabalhados, com INSS e IR. Grátis e sem cadastro.',
   h1: 'Calculadora de 13º salário',

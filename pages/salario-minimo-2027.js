@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'salario-minimo-2027', ordem: 9, curto: 'Salário mínimo 2027',
+  slug: 'salario-minimo-2027', ordem: 9, curto: 'Salário mínimo 2027', grupo: 'Todo mês',
   aviso: 'Valores brutos, com o mínimo do Decreto 13.219/2026 (2027) e do Decreto 12.797/2025 (2026). Não inclui descontos.',
   titulo: 'Salário mínimo 2027: R$ 1.743 por mês, valor do dia e da hora',
   descricao: 'O salário mínimo de 2027 é de R$ 1.743,00, com R$ 58,10 por dia e R$ 8,30 por hora. Veja quanto aumentou, quando começa e o que muda junto.',

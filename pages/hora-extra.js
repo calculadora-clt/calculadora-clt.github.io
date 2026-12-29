@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'hora-extra', ordem: 5, curto: 'Hora extra',
+  slug: 'hora-extra', ordem: 5, curto: 'Hora extra', grupo: 'Horas e jornada',
   aviso: 'Estimativa com o divisor 210, em vigor desde 16/12/2026. Não substitui o cálculo do RH ou de um contador.',
   titulo: 'Calculadora de Hora Extra: 50% e 100% com a jornada de 42 horas',
   descricao: 'Calcule o valor da sua hora extra com adicional de 50% e de 100% já com a jornada de 42 horas e o divisor 210. Grátis e sem cadastro.',

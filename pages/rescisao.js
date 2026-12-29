@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'rescisao', ordem: 2, curto: 'Rescisão',
+  slug: 'rescisao', ordem: 2, curto: 'Rescisão', grupo: 'Saída da empresa',
   titulo: 'Calculadora de Rescisão CLT 2026: sem justa causa, pedido de demissão e acordo',
   descricao: 'Calcule sua rescisão trabalhista 2026: saldo de salário, aviso prévio, 13º e férias proporcionais, multa de 40% do FGTS. Grátis, sem cadastro.',
   h1: 'Calculadora de rescisão trabalhista 2026',

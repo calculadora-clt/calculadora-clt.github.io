@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'ferias', ordem: 3, curto: 'Férias',
+  slug: 'ferias', ordem: 3, curto: 'Férias', grupo: 'Uma vez por ano',
   titulo: 'Calculadora de Férias 2026: valor líquido com 1/3 e venda de 10 dias',
   descricao: 'Calcule o valor das suas férias 2026: 1/3 constitucional, abono de 10 dias, INSS e IR com a isenção até R$ 5 mil. Grátis e sem cadastro.',
   h1: 'Calculadora de férias 2026',

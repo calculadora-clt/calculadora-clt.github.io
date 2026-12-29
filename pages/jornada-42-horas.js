@@ -1,5 +1,5 @@
 module.exports = {
-  slug: 'jornada-42-horas', ordem: 8, curto: 'Jornada de 42 h',
+  slug: 'jornada-42-horas', ordem: 8, curto: 'Jornada de 42 h', grupo: 'Horas e jornada',
   aviso: 'Estimativa com os divisores do Decreto 13.173/2026. Não substitui o cálculo do RH ou de um contador.',
   titulo: 'Jornada de 42 horas semanais: o que mudou e quanto vale a sua hora',
   descricao: 'Desde 16/12/2026 a jornada máxima é de 42 horas, com duas folgas por semana e sem redução de salário. Veja a regra das 8h24 e compare o valor da hora.',

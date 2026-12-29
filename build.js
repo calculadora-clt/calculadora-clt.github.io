@@ -19,32 +19,52 @@ function campo(c) {
   return `<label>${c.rotulo}<input type="number" name="${c.nome}" inputmode="decimal" step="${c.passo || '0.01'}" min="0" value="${c.valor ?? ''}"${c.obrigatorio ? ' required' : ''}></label>`;
 }
 
+const GRUPOS = ['Todo mês', 'Horas e jornada', 'Uma vez por ano', 'Saída da empresa', 'Outras'];
+const grupos = GRUPOS.map((g) => [g, calcs.filter((c) => (GRUPOS.includes(c.grupo) ? c.grupo : 'Outras') === g)]).filter(([, l]) => l.length);
+const SETA = '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="28" rx="3" fill="#ffc83d"/><path d="M10 10h12M10 16h12M10 22h6" stroke="#0f2f5f" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const nbsp = (html) => html.replace(/R\$ (?=\d)/g, 'R$$\u00a0');
+const lista = () => `<div class="lista">${grupos.map(([g, l]) => `<div class="grupo"><h3>${g}</h3><ul>${l.map((c) => `<li><a href="${c.slug}.html"><span><strong>${c.curto}</strong><span>${c.sub}</span></span>${SETA}</a></li>`).join('')}</ul></div>`).join('')}</div>`;
+const capa = '<div class="capa" aria-hidden="true"><span>Guia do Trabalhador CLT</span><i></i><small>Holerite, férias, 13º, horas extras e rescisão</small></div>';
+const oferta = `<aside class="oferta">${capa}<div><h2>Entenda cada linha do seu holerite</h2><p>O Guia do Trabalhador CLT explica as regras por trás dos cálculos e o que fazer quando o valor está errado, com modelos de mensagem para o RH.</p><p><a class="botao" href="guia.html">Conhecer o guia</a> <span class="valor">PDF por R$ 19,90</span></p></div></aside>`;
+
+function calculadora(p) {
+  return `<section class="calc" aria-label="Calculadora de ${esc(p.curto.toLowerCase())}">
+<form id="calc" novalidate>${p.campos.map(campo).join('\n')}<button type="submit">Calcular</button>
+<p class="aviso">${p.aviso || 'Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.'}</p></form>
+<div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div></section>`;
+}
+
 function render(p) {
-  const nav = calcs.map((c) => `<a href="${c.slug}.html">${c.curto}</a>`).join('');
+  const home = p.slug === 'index';
+  const calc = home ? calcs[0] : p.campos ? p : null;
   const faq = p.faq ? `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   })}</script>` : '';
-  const faqHtml = p.faq ? '<h2>Perguntas frequentes</h2>' + p.faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('') : '';
-  const form = p.campos ? `<section class="card" aria-label="Calculadora">
-<form id="calc">${p.campos.map(campo).join('\n')}<button type="submit">Calcular</button></form>
-<div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
-<p class="aviso">${p.aviso || 'Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.'}</p></section>
-<p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
-<script src="assets/calc.js"></script><script>window.calcular=${p.calcular.toString()};</script><script src="assets/app.js"></script>` : '';
+  const faqHtml = p.faq ? `<section class="faq"><h2>Perguntas frequentes</h2>${p.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>` : '';
+  const conteudo = (typeof p.conteudo === 'function' ? p.conteudo(calcs, { lista, oferta, capa }) : p.conteudo || '')
+    .replace(/<table>/g, '<div class="tabela" tabindex="0" role="region" aria-label="Tabela"><table>').replace(/<\/table>/g, '</table></div>');
+  const corpo = home ? conteudo : `<article class="texto">${conteudo}${faqHtml}</article>`;
+  const outras = p.campos ? `<nav class="outras" aria-label="Outras calculadoras"><h2>Outras calculadoras</h2><ul>${calcs.filter((c) => c !== p).map((c) => `<li><a href="${c.slug}.html">${c.curto}</a></li>`).join('')}</ul></nav>` : '';
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.titulo)}</title><meta name="description" content="${esc(p.descricao)}">
-<link rel="canonical" href="${url(p)}"><link rel="stylesheet" href="assets/style.css">
-<meta property="og:title" content="${esc(p.titulo)}"><meta property="og:description" content="${esc(p.descricao)}"><meta property="og:type" content="website"><meta property="og:url" content="${url(p)}">
+<link rel="canonical" href="${url(p)}"><link rel="icon" href="assets/icone.svg" type="image/svg+xml"><meta name="theme-color" content="#0f2f5f">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="${esc(p.titulo)}"><meta property="og:description" content="${esc(p.descricao)}"><meta property="og:type" content="website"><meta property="og:url" content="${url(p)}"><meta property="og:image" content="${BASE}/assets/og.png"><meta property="og:locale" content="pt_BR">
 ${faq}</head><body>
-<header><a class="logo" href="./">${SITE}</a><nav aria-label="Calculadoras">${nav}</nav></header>
-<main><h1>${p.h1}</h1><p class="sub">${p.sub}</p>
-${form}
-${typeof p.conteudo === 'function' ? p.conteudo(calcs) : p.conteudo || ''}
-${faqHtml}</main>
-<footer><p>${SITE} · cálculos feitos no seu navegador, nada é enviado. Tabelas de INSS e Imposto de Renda de 2026. Página atualizada em ${hoje}.</p>
-<p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo${calc ? ' com-calc' : ''}"><header><a class="logo" href="./">${LOGO}${SITE}</a>
+<nav aria-label="Principal"><details class="menu"><summary>Calculadoras</summary><div>${grupos.map(([g, l]) => `<div><p>${g}</p>${l.map((c) => `<a href="${c.slug}.html"${c === p ? ' aria-current="page"' : ''}>${c.curto}</a>`).join('')}</div>`).join('')}</div></details><a href="guia.html"${p.slug === 'guia' ? ' aria-current="page"' : ''}>Guia</a><a href="sobre.html"${p.slug === 'sobre' ? ' aria-current="page"' : ''}>Sobre</a></nav></header>
+<div class="titulo"><h1>${nbsp(p.h1)}</h1><p>${nbsp(p.sub)}</p></div></div>
+<main id="conteudo">
+${calc ? calculadora(calc) : ''}
+${p.campos ? `<div class="corpo">${nbsp(corpo)}${outras}</div>${nbsp(oferta)}` : nbsp(corpo)}</main>
+<footer><div><p><strong>${SITE}</strong><br>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
+<p>Tabelas de INSS e Imposto de Renda de 2026.<br>Página atualizada em ${hoje.split('-').reverse().join('/')}.</p>
+<p><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></p></div></footer>
+${calc ? `<script src="assets/calc.js"></script><script>window.calcular=${calc.calcular.toString()};</script>` : ''}<script src="assets/app.js"></script>
 </body></html>`;
 }
 

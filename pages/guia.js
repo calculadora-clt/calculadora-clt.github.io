@@ -5,10 +5,10 @@ module.exports = {
   descricao: 'Guia em PDF para conferir holerite, férias, 13º, horas extras e rescisão com as tabelas de 2026. Modelos de mensagem para o RH e checklists. R$ 19,90.',
   h1: 'Guia do Trabalhador CLT 2026',
   sub: 'Tudo o que você precisa para conferir cada linha do holerite e da rescisão, num PDF de 15 páginas.',
-  conteudo: `<section class="card">
-<p><strong>R$ 19,90</strong>, pagamento único. Acesso imediato ao PDF depois da compra.</p>
+  conteudo: (calcs, { capa }) => `<section class="compra">${capa}
+<div><p class="preco">R$ 19,90</p><p>Pagamento único. Acesso imediato ao PDF depois da compra.</p>
 <p><a class="botao" href="${CHECKOUT}" rel="nofollow">Comprar o guia</a></p>
-<p class="aviso">Pagamento processado pela Kiwify (Pix, cartão ou boleto). Garantia de 7 dias pelo Código de Defesa do Consumidor.</p>
+<p class="aviso">Pagamento processado pela Kiwify (Pix, cartão ou boleto). Garantia de 7 dias pelo Código de Defesa do Consumidor.</p></div>
 </section>
 <h2>O que tem no guia</h2>
 <ul>
