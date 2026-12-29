@@ -25,5 +25,5 @@ module.exports = {
     ['Ministério do Trabalho: calendário de 2027', 'https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/abono-salarial-2027-comeca-a-ser-pago-em-15-de-fevereiro-a-25-4-milhoes-de-trabalhadores'],
     ['Ministério do Trabalho: saque do abono de 2026', 'https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/mais-de-r-263-milhoes-do-abono-salarial-2026-ainda-estao-disponiveis-para-saque'],
   ],
-  link: ['Veja o que mais muda com o novo mínimo', 'salario-minimo-2027.html'],
+  link: ['Calcule o valor e a data do seu PIS', 'pis-2027.html'],
 };
