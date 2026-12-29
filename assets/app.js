@@ -1,4 +1,5 @@
 // Liga o formulário da página à função window.calcular(valores) -> { linhas: [[rótulo, valor, destaque?]], nota? }
+// linha só com [rótulo] é subtítulo: fecha a tabela e abre outra; não pode ser a primeira
 (function () {
   const menu = document.querySelector('.menu');
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
@@ -120,7 +121,7 @@
     return { novo, primeiro: [...form.elements].find((el) => erros.has(el)) };
   }
   function mostrar(r) {
-    out.innerHTML = '<table role="table">' + r.linhas.map(([k, x, d]) =>
+    out.innerHTML = '<table role="table">' + r.linhas.map(([k, x, d]) => x === undefined ? `</table><h2>${k}</h2><table role="table" aria-label="${k}">` :
       `<tr role="row" class="${d ? 'destaque' : ''}${x < 0 ? ' desconto' : ''}"><th scope="row" role="rowheader">${k}${traduzir(k)}</th><td role="cell">${typeof x !== 'number' ? x : d ? `<span class="sr-only">${brl(x)}</span><span class="conta" aria-hidden="true">${brl(x)}</span>` : brl(x || 0)}</td></tr>`).join('') + '</table>' +
       barra(r.linhas) + (r.nota ? `<p class="nota">${r.nota}</p>` : '');
     out.classList.toggle('entra', !entrou);

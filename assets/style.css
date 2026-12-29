@@ -111,6 +111,7 @@ button:active, .botao:active { transform: scale(.98); }
 .inicio #resultado { padding: 18px 26px 22px; gap: 12px; }
 #resultado:focus { outline: 0; box-shadow: none; }
 #resultado table, #resultado tbody { display: block; }
+#resultado h2 { margin: 10px 0 -12px; font-size: 20px; color: inherit; }
 #resultado tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 #resultado th, #resultado td { padding: 10px 0; border-bottom: 1.5px solid #0f2f5f33; text-align: left; line-height: 1.25; }
 #resultado th { font-weight: 600; }
@@ -121,6 +122,9 @@ button:active, .botao:active { transform: scale(.98); }
 #resultado .destaque th { font: 800 21px/1.1 var(--titulo); }
 #resultado .destaque th small { font: 400 15px/1.25 Figtree, sans-serif; }
 #resultado .destaque td { font: 900 clamp(29px, 3.3vw, 40px)/1 var(--titulo); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+/* destaque sem valor, só frase: divide a linha e quebra */
+#resultado .destaque:not(:has(.conta)) { grid-template-columns: 1fr 1fr; }
+#resultado .destaque td:not(:has(.conta)) { font-size: 21px; line-height: 1.1; white-space: normal; }
 .inicio #resultado th, .inicio #resultado td { padding-block: 6px; }
 .inicio #resultado .destaque > * { padding-block: 12px 4px; }
 .vazio { margin: 0; max-width: 22ch; font: 800 24px/1.2 var(--titulo); }

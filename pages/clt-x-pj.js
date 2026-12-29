@@ -26,12 +26,12 @@ module.exports = {
     if (!mei && v.pj - p.das - p.custos < p.proLabore) nota += ' Atenção: a nota não cobre o imposto, os custos e o pró-labore de um salário mínimo.';
     return { linhas: [
       ['PJ que empata, por mês', empate ?? (mei ? 'Não empata dentro do limite do MEI' : 'Acima de R$ 60.000'), 1],
-      ['CLT, total por mês', c.porMes], ['PJ, sobra por mês', p.liquido],
-      ['CLT, total por ano', c.total], ['PJ, sobra por ano', ano], [dif < 0 ? 'PJ a menos por ano' : 'PJ a mais por ano', Math.abs(dif)],
-      ['CLT no ano: 11 salários líquidos', c.salarios], ['CLT no ano: férias com 1/3, líquidas', c.ferias], ['CLT no ano: 13º líquido', c.decimo], ['CLT no ano: FGTS', c.fgts], ['CLT no ano: benefícios', c.beneficios],
-      [mei ? 'PJ no mês: guia DAS do MEI' : 'PJ no mês: imposto do Simples', p.das],
-      ...(mei ? [] : [['PJ no mês: INSS de 11% sobre o pró-labore de ' + brl(p.proLabore), p.inss], ['PJ no mês: Imposto de Renda do pró-labore', p.irrf]]),
-      ['PJ no mês: custos informados', p.custos]], nota };
+      ['Por mês: CLT e PJ'], ['CLT, total por mês', c.porMes], ['PJ, sobra por mês', p.liquido],
+      ['Por ano: CLT e PJ'], ['CLT, total por ano', c.total], ['PJ, sobra por ano', ano], [dif < 0 ? 'PJ a menos por ano' : 'PJ a mais por ano', Math.abs(dif)],
+      ['CLT: o que entra no ano'], ['11 salários líquidos', c.salarios], ['Férias com 1/3, líquidas', c.ferias], ['13º líquido', c.decimo], ['FGTS', c.fgts], ['Benefícios', c.beneficios],
+      ['PJ: o que sai da nota no mês'], [mei ? 'Guia DAS do MEI' : 'Imposto do Simples', p.das],
+      ...(mei ? [] : [['INSS de 11% sobre o pró-labore de ' + brl(p.proLabore), p.inss], ['Imposto de Renda do pró-labore', p.irrf]]),
+      ['Custos informados', p.custos]], nota };
   },
   conteudo: `<h2>Como comparar CLT e PJ</h2>
 <p>Comparar o salário bruto com o valor da nota engana. No CLT, parte do dinheiro vem fora do salário do mês: 13º, 1/3 de férias e FGTS. No PJ, é do valor da nota que saem o imposto, o INSS e os custos da empresa. Por isso a conta usa o <strong>ano inteiro</strong> e depois divide por 12.</p>

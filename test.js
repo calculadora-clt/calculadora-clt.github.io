@@ -247,7 +247,7 @@ for (const g of [() => C.cltAnual(0), () => C.pjMensal(0), () => C.pjMensal(6000
   try { g(); } catch { erro = 1; }
   eq(erro, 1, 'clt x pj recusa: ' + g);
 }
-eq(pagina('clt-x-pj')[0], 3736.61, 'pagina clt x pj empate'); eq(pagina('clt-x-pj')[5], 2971.04, 'pagina clt x pj diferenca no ano');
+eq(pagina('clt-x-pj')[0], 3736.61, 'pagina clt x pj empate'); eq(pagina('clt-x-pj')[7], 2971.04, 'pagina clt x pj diferenca no ano');
 
 // leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
 const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
