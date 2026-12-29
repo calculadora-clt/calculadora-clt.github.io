@@ -7,5 +7,5 @@ module.exports = {
   conteudo: `<p>Os valores digitados nas calculadoras são processados apenas no seu navegador. O site não coleta, armazena nem envia esses dados a nenhum servidor.</p>
 <p>O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso (como endereço IP) para segurança e funcionamento do serviço, conforme a política de privacidade do GitHub.</p>
 <p>O site não usa cookies próprios. Se no futuro forem exibidos anúncios ou usada medição de audiência, esta página será atualizada antes, informando quais parceiros usam cookies e como recusá-los.</p>
-<p>Dúvidas sobre privacidade podem ser enviadas em <a href="https://github.com/erczmmr/erczmmr.github.io/issues">github.com/erczmmr/erczmmr.github.io/issues</a>.</p>`,
+<p>Dúvidas sobre privacidade podem ser enviadas em <a href="https://github.com/calculadora-clt/calculadora-clt.github.io/issues">github.com/calculadora-clt/calculadora-clt.github.io/issues</a>.</p>`,
 };

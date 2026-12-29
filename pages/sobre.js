@@ -14,5 +14,5 @@ module.exports = {
 <li>Lei 12.506/2011 (aviso prévio proporcional) e Lei 4.090/1962 (13º salário).</li></ul>
 <h2>Limites</h2>
 <p>Os resultados são estimativas. Convenções coletivas, adicionais, faltas e médias de variáveis podem mudar os valores. Para decisões importantes, confirme com o RH, o sindicato ou um contador.</p>
-<p>Encontrou um erro? Abra um aviso em <a href="https://github.com/erczmmr/erczmmr.github.io/issues">github.com/erczmmr/erczmmr.github.io/issues</a>.</p>`,
+<p>Encontrou um erro? Abra um aviso em <a href="https://github.com/calculadora-clt/calculadora-clt.github.io/issues">github.com/calculadora-clt/calculadora-clt.github.io/issues</a>.</p>`,
 };

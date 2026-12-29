@@ -1,7 +1,7 @@
 // node build.js — gera as páginas HTML, sitemap.xml e robots.txt a partir de pages/*.js
 const fs = require('fs');
 const path = require('path');
-const BASE = 'https://erczmmr.github.io';
+const BASE = 'https://calculadora-clt.github.io';
 const SITE = 'Calculadora CLT';
 const hoje = new Date().toISOString().slice(0, 10);
 
