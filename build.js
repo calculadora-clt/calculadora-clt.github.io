@@ -63,6 +63,7 @@ const TRADUCAO = {
   'aviso-previo': ['Quantos dias de aviso eu tenho?', 'Aviso indenizado', 'aviso pago sem você trabalhar'],
   'fgts': ['Quanto tem no meu FGTS?', 'Multa rescisória', 'o que a empresa paga sobre o seu FGTS'],
   'clt-x-pj': ['CLT ou PJ: qual vale mais?', 'Pró-labore', 'o pagamento do dono pelo trabalho na empresa'],
+  'calculadora-de-preco': ['Quanto cobrar pelo que eu faço?', 'Margem de lucro', 'a parte do preço que sobra para você'],
   'limite-mei-2027': ['Quanto ainda posso faturar como MEI?', 'Desenquadramento', 'quando você deixa de ser MEI'],
 };
 const SETA = '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

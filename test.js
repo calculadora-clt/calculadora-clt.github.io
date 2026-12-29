@@ -328,6 +328,10 @@ if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em a
     ['1.234.567,89', 1234567.89], ['R$ 3.500,00', 3500], [' 3500 ', 3500], ['0,5', 0.5], ['0', 0], ['', 0], ['   ', 0],
     ['abc', NaN], ['3,500.00', NaN], ['3.50.0', NaN], ['35.00,00', NaN], ['0.500', NaN], ['1,2,3', NaN], ['-100', NaN], ['1e3', NaN], [',5', NaN],
   ]) if (!Object.is(ler(texto), n)) { console.error('FALHOU leitura de', JSON.stringify(texto), ler(texto), '!=', n); process.exitCode = 1; }
+  // valor inicial aparece com vírgula no campo e tem de ser lido igual
+  for (const p of require('fs').readdirSync(__dirname + '/pages')) for (const c of require('./pages/' + p).campos || []) {
+    if (typeof c.valor === 'number') exato(ler(String(c.valor).replace('.', ',')), c.valor, p + ' valor inicial de ' + c.nome);
+  }
 }
 
 if (!process.exitCode) console.log('OK: todos os testes passaram');

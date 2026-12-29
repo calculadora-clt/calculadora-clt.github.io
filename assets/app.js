@@ -25,7 +25,8 @@
 
   // type=number lê "3.500" como 3,5; como texto, o valor é lido do jeito que se escreve no Brasil
   const numeros = [...form.querySelectorAll('input[type=number]')];
-  for (const el of numeros) { el.type = 'text'; if (el.step === '1') el.inputMode = 'numeric'; }
+  // defaultValue: troca 51.49 por 51,49 sem mexer no que a pessoa digitou e o navegador restaurou
+  for (const el of numeros) { el.type = 'text'; el.defaultValue = el.defaultValue.replace('.', ','); if (el.step === '1') el.inputMode = 'numeric'; }
   function ler(texto) {
     const s = texto.replace(/R\$|\s/g, '');
     if (/^([1-9]\d{0,2}(\.\d{3})+|\d+)(,\d*)?$/.test(s)) return Number(s.replace(/\./g, '').replace(',', '.'));

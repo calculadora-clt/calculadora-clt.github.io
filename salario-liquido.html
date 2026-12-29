@@ -44,5 +44,5 @@
     const r = CLT.salarioLiquido(v.bruto, v.deps, v.outros);
     return { linhas: [['Salário bruto', r.bruto], ['INSS', -r.inss], ['Imposto de Renda', -r.irrf], ['Outros descontos', -r.outros], ['Salário líquido', r.liquido, 1]],
       nota: r.irrf === 0 && v.bruto <= 5000 ? 'Isento de IR: salário até R$ 5.000 (Lei 15.270/2025).' : '' };
-  };</script><script src="assets/app.js?v=5e813ddd"></script>
+  };</script><script src="assets/app.js?v=91e2a058"></script>
 </body></html>
