@@ -45,7 +45,7 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=11a11375"></script><script>window.calcular=function (v) {
     const r = CLT.rescisao({ sal: v.sal, admissao: v.admissao, saida: v.saida, tipo: v.tipo, aviso: v.aviso, vencidas: v.vencidas, fgts: v.fgts > 0 ? v.fgts : null, deps: v.deps });
     const l = [['Saldo de salário (' + r.saldoDias + ' dias)', r.saldo]];
     if (r.aviso) l.push(['Aviso prévio indenizado (' + String(r.diasAviso).replace('.', ',') + ' dias)', r.aviso]);
@@ -62,5 +62,5 @@
     if (r.seguroDesemprego) nota += 'Você pode ter direito ao seguro-desemprego: <a href="seguro-desemprego.html">calcule as parcelas</a>.';
     if (r.meses13 > 12) nota += ' Se o 13º deste ano já foi pago, ele não entra de novo.';
     return { linhas: l, nota };
-  };</script><script src="assets/app.js?v=b9a49163"></script>
+  };</script><script src="assets/app.js?v=5e813ddd"></script>
 </body></html>

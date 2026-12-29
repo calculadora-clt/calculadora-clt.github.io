@@ -54,7 +54,7 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=11a11375"></script><script>window.calcular=function (v) {
     const r = CLT.fgts({ sal: v.sal, meses: v.meses, tipo: v.tipo, saldoReal: v.saldo, saques: v.saques, aniversario: v.aniversario });
     const l = [['Depósito por mês (8%)', r.deposito]];
     if (r.estimado) l.push(['Depósitos sobre os salários', r.depSalarios], ['Depósitos sobre o 13º', r.dep13]);
@@ -67,5 +67,5 @@
     else if (v.aniversario) nota += v.tipo === 'sem_justa' ? 'No saque-aniversário, a demissão libera a multa, mas não o saldo. ' : 'No saque-aniversário, o acordo não libera o saldo. Confirme com a Caixa como sacar a multa. ';
     if (r.multa && v.saques) nota += 'A multa é calculada sobre todos os depósitos, sem descontar os saques. ';
     return { linhas: l, nota: nota + 'Veja as outras verbas na <a href="rescisao.html">calculadora de rescisão</a>.' };
-  };</script><script src="assets/app.js?v=b9a49163"></script>
+  };</script><script src="assets/app.js?v=5e813ddd"></script>
 </body></html>

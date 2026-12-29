@@ -1,6 +1,8 @@
 // Cálculos trabalhistas CLT. Tabelas 2026 (atualizar todo janeiro).
 // Fontes: Portaria interministerial INSS 2026; Lei 15.270/2025 (redutor IRRF).
 (function (root) {
+  // campo = nome do campo da página onde o erro aparece
+  const erro = (campo, msg) => Object.assign(new Error(msg), { campo });
   const T = {
     ano: 2026,
     minimos: { 2026: 1621, 2027: 1743 }, // Decretos 12.797/2025 e 13.219/2026; a tabela do INSS abaixo ainda é a de 2026
@@ -69,8 +71,8 @@
 
   // regra até 15/12/2026; extras = valor das horas extras do mês, já com adicional; sábado conta como dia útil
   function dsrHorasExtras(extras, diasUteis, descansos) {
-    if (!(diasUteis > 0)) throw new Error('Informe pelo menos 1 dia útil');
-    if (diasUteis + descansos > 31) throw new Error('Dias úteis, domingos e feriados somam mais de 31 dias');
+    if (!(diasUteis > 0)) throw erro('uteis', 'Informe pelo menos 1 dia útil');
+    if (diasUteis + descansos > 31) throw erro('uteis', 'Dias úteis, domingos e feriados somam mais de 31 dias');
     return r2(extras / diasUteis * descansos);
   }
 
@@ -123,8 +125,8 @@
   // tipo: sem_justa | pedido | acordo ; fim = null quando a lei não define a data (acordo) ou não há projeção (pedido não cumprido)
   function avisoPrevio({ sal, admissao, comunicacao, tipo, trabalhado }) {
     const adm = D(admissao), com = D(comunicacao);
-    if (!(sal > 0)) throw new Error('Informe o salário');
-    if (com < adm) throw new Error('A data do aviso está antes da admissão');
+    if (!(sal > 0)) throw erro('sal', 'Informe o salário');
+    if (com < adm) throw erro('comunicacao', 'A data do aviso está antes da admissão');
     const anos = anosCompletos(adm, com);
     const cheio = tipo === 'pedido' ? 30 : diasAvisoPrevio(anos); // o proporcional só vale a favor do empregado
     const dias = tipo === 'acordo' && !trabalhado ? cheio / 2 : cheio;
@@ -140,11 +142,11 @@
 
   // saldoReal = saldo do extrato (0 = estimar, sem rendimento); a multa incide sobre os depósitos, sem descontar saques (Decreto 99.684, art. 9º, § 1º)
   function fgts({ sal, meses, tipo, saldoReal = 0, saques = 0, aniversario = false }) {
-    if (!(sal > 0)) throw new Error('Informe o salário');
-    if (!(meses > 0)) throw new Error('Informe pelo menos 1 mês de trabalho');
+    if (!(sal > 0)) throw erro('sal', 'Informe o salário');
+    if (!(meses > 0)) throw erro('meses', 'Informe pelo menos 1 mês de trabalho');
     const { deposito, depSalarios, dep13, base: soma } = depositosFgts(sal, meses);
     const estimado = !(saldoReal > 0), base = estimado ? soma : r2(saldoReal + saques);
-    if (saques > base) throw new Error('Os saques passam do total de depósitos estimado. Informe também o saldo do extrato');
+    if (saques > base) throw erro('saques', 'Os saques passam do total de depósitos estimado. Informe também o saldo do extrato');
     const saldo = r2(base - saques), pctMulta = MULTA_FGTS[tipo] || 0;
     return { deposito, depSalarios, dep13, estimado, base, saldo, pctMulta, multa: r2(base * pctMulta / 100), saque: aniversario ? 0 : r2(saldo * (SAQUE_FGTS[tipo] || 0) / 100) };
   }
@@ -152,7 +154,7 @@
   // tipo: sem_justa | pedido | acordo | justa ; aviso: indenizado | trabalhado | nao_cumprido
   function rescisao({ sal, admissao, saida, tipo, aviso = 'indenizado', vencidas = 0, fgts = null, deps = 0 }) {
     const adm = D(admissao), fim = D(saida);
-    if (fim < adm) throw new Error('Data de saída antes da admissão');
+    if (fim < adm) throw erro('saida', 'Data de saída antes da admissão');
     const anos = anosCompletos(adm, fim);
     const diasAviso = diasAvisoPrevio(anos);
     let diasAvisoPago = 0, descontoAviso = 0;
@@ -199,11 +201,11 @@
     const nao = (motivo) => ({ direito: false, motivo });
     const dom = pedido === 'domestico', [exigidos, janela] = CARENCIA[pedido];
     if (tipo !== 'sem_justa') return nao('O seguro-desemprego só é pago a quem foi dispensado sem justa causa, inclusive por rescisão indireta.');
-    if (!dom && !(media > 0)) throw new Error('Informe a média dos 3 últimos salários');
-    if (carencia > janela) throw new Error('Os meses com salário não podem passar de ' + janela + ' neste tipo de pedido');
-    if (!dom && meses36 > 36) throw new Error('Os meses trabalhados não podem passar de 36');
-    if (pedido === '1' && meses36 < carencia) throw new Error('Os meses trabalhados nos últimos 36 não podem ser menos que os meses com salário nos últimos 18');
-    if ((pedido === '2' || pedido === '3') && !(intervalo > 0)) throw new Error('Informe quantos meses se passaram desde a dispensa do último seguro');
+    if (!dom && !(media > 0)) throw erro('media', 'Informe a média dos 3 últimos salários');
+    if (carencia > janela) throw erro('carencia', 'Os meses com salário não podem passar de ' + janela + ' neste tipo de pedido');
+    if (!dom && meses36 > 36) throw erro('meses36', 'Os meses trabalhados não podem passar de 36');
+    if (pedido === '1' && meses36 < carencia) throw erro('meses36', 'Os meses trabalhados nos últimos 36 não podem ser menos que os meses com salário nos últimos 18');
+    if ((pedido === '2' || pedido === '3') && !(intervalo > 0)) throw erro('intervalo', 'Informe quantos meses se passaram desde a dispensa do último seguro');
     if (carencia < exigidos) return nao('Faltam meses de trabalho: este pedido exige ' + exigidos + ' nos últimos ' + janela + ' meses, e você informou ' + carencia + '.');
     if (pedido !== '1' && intervalo > 0 && intervalo < 16) return nao('Um novo seguro exige 16 meses desde a dispensa que gerou o último. Se sobraram parcelas daquele pedido, você pode retomar o saldo.');
     if (!dom && meses36 < exigidos) return nao('Sem os empregos já usados em outro pedido, faltam meses de trabalho: são pelo menos ' + exigidos + ' nos últimos 36.');
@@ -228,7 +230,7 @@
   const PIS = { limite: 2874, datas: ['15/02/2027', '15/03/2027', '15/04/2027', '15/04/2027', '17/05/2027', '17/05/2027', '15/06/2027', '15/06/2027', '15/07/2027', '15/07/2027', '16/08/2027', '16/08/2027'] };
   // meses: 0 (menos de 30 dias no ano) a 12, já com 15 dias ou mais contados como mês; nascimento: 1 a 12
   function abonoPis({ meses, media, nascimento, cadastro5 }) {
-    if (!(media > 0)) throw new Error('Informe a média salarial de 2025');
+    if (!(media > 0)) throw erro('media', 'Informe a média salarial de 2025');
     const faltas = [];
     if (meses < 1) faltas.push('é preciso ter trabalhado pelo menos 30 dias em 2025');
     if (media > PIS.limite) faltas.push('a média salarial de 2025 passa do limite de R$ 2.874,00');
@@ -240,7 +242,7 @@
   // ---- CLT x PJ, regras do Simples de 2027 (LC 123/2006, art. 18, com os Anexos III e V dados pela LC 214/2025) ----
   // um ano completo de CLT: 11 salários, um mês de férias com 1/3, 13º, FGTS (também sobre o 1/3) e 12 meses de benefícios
   function cltAnual(sal, deps = 0, beneficios = 0) {
-    if (!(sal > 0)) throw new Error('Informe o salário CLT');
+    if (!(sal > 0)) throw erro('sal', 'Informe o salário CLT');
     const mes = salarioLiquido(sal, deps).liquido, salarios = r2(11 * mes), fer = ferias(sal, 30, false, deps).liquido;
     const d13 = decimoTerceiro(sal, 12, deps).liquido, dep = r2(depositosFgts(sal, 12).base + sal / 3 * 0.08), ben = r2(12 * beneficios);
     const total = r2(salarios + fer + d13 + dep + ben);
@@ -251,13 +253,13 @@
   const PJ_MAX = 60000, ANEXO3 = [[180000, 0.06, 0], [360000, 0.112, 9360], [720000, 0.135, 17640]];
   // 12 notas iguais por ano. simples: pró-labore de 28% da nota (Fator R), no mínimo um salário mínimo; o resto é lucro isento
   function pjMensal(valor, { regime = 'simples', custos = 0, deps = 0 } = {}) {
-    if (!(valor > 0)) throw new Error('Informe o valor mensal como PJ');
+    if (!(valor > 0)) throw erro('pj', 'Informe o valor mensal como PJ');
     if (regime === 'mei') {
       const { situacao, das } = limiteMei({ fat: r2(12 * valor), atividade: 'servicos' });
-      if (situacao !== 'dentro') throw new Error('Esse valor passa do limite do MEI em 2027, de R$ 110.000 por ano. Escolha Simples Nacional em Tipo de empresa');
+      if (situacao !== 'dentro') throw erro('pj', 'Esse valor passa do limite do MEI em 2027, de R$ 110.000 por ano. Escolha Simples Nacional em Tipo de empresa');
       return { das, proLabore: 0, inss: 0, irrf: 0, custos: r2(custos), liquido: r2(valor - das - custos) };
     }
-    if (valor > PJ_MAX) throw new Error('Esta calculadora vai até R$ 60.000 por mês como PJ');
+    if (valor > PJ_MAX) throw erro('pj', 'Esta calculadora vai até R$ 60.000 por mês como PJ');
     const ano = r2(12 * valor), [, aliq, deduzir] = ANEXO3.find(([lim]) => ano <= lim);
     const das = r2(valor * (ano * aliq - deduzir) / ano), proLabore = r2(Math.max(T.minimos[2027], valor * 0.28));
     const i = r2(Math.min(proLabore, T.inss.at(-1)[0]) * 0.11), ir = irrf(proLabore, i, deps);
@@ -280,8 +282,8 @@
 
   // sal = verbas com INSS no mês; outros = descontos obrigatórios que não reduzem o IR (ordem judicial, Fies)
   function margemConsignado({ sal, faltas = 0, pensao = 0, outros = 0, deps = 0 }) {
-    if (!(sal > 0)) throw new Error('Informe o salário');
-    if (faltas > sal) throw new Error('O desconto de faltas não pode passar do salário');
+    if (!(sal > 0)) throw erro('sal', 'Informe o salário');
+    if (faltas > sal) throw erro('faltas', 'O desconto de faltas não pode passar do salário');
     const base = sal - faltas, i = inss(base), ir = irrf(base, i, deps, pensao);
     const disponivel = r2(Math.max(0, base - i - ir - pensao - outros));
     return { inss: i, irrf: ir, disponivel, margem: parteConsig(disponivel, CONSIG_MAX) };
@@ -289,11 +291,11 @@
 
   // base = verbas rescisórias já sem INSS, IR, pensão e outros descontos obrigatórios; pct = percentual dado em garantia
   function consignadoRescisao({ base, pct, saldo }) {
-    if (pct > CONSIG_MAX) throw new Error('O percentual em garantia vai até 35%');
+    if (pct > CONSIG_MAX) throw erro('pct', 'O percentual em garantia vai até 35%');
     const limite = parteConsig(base, pct), desconto = r2(Math.min(limite, saldo));
     return { limite, desconto, divida: r2(saldo - desconto), recebe: r2(base - desconto) };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, margemConsignado, consignadoRescisao, meses13, mesesFerias, anosCompletos };
+  const api = { T, erro, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, margemConsignado, consignadoRescisao, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

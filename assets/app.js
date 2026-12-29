@@ -49,10 +49,8 @@
     const n = ler(el.value), inteiro = el.step === '1';
     return Number.isNaN(n) || (inteiro && n % 1) ? (inteiro ? 'Digite um número inteiro, como 2.' : 'Digite um número, como 3500 ou 3.500,00.') : '';
   }
-  // campo que corrige cada erro lançado por calc.js; erro fora da lista aparece acima do botão Calcular
+  // o erro de cálculo diz em qual campo aparecer (CLT.erro); sem campo, aparece acima do botão Calcular
   const botao = form.querySelector('button');
-  const ONDE = [[/saída/, 'saida'], [/dia útil|Dias úteis/, 'uteis'], [/média/, 'media'], [/^Os meses com salário/, 'carencia'], [/^Os meses trabalhados/, 'meses36'], [/último seguro/, 'intervalo'], [/^Informe o salário/, 'sal'], [/^A data do aviso/, 'comunicacao'], [/1 mês de trabalho/, 'meses'], [/^Os saques/, 'saques']];
-  const campoDoErro = (msg) => form.elements[ONDE.find(([re]) => re.test(msg))?.[1]] || botao;
 
   // escreve, troca ou apaga a mensagem acima do campo; devolve o campo só quando a mensagem é nova
   function marcar(el, msg) {
@@ -111,7 +109,7 @@
       v[el.name] = el.type === 'checkbox' ? el.checked : numeros.includes(el) ? ler(el.value) : el.value;
     }
     if (!erros.size) {
-      try { r = window.calcular(v); } catch (err) { erros.set(campoDoErro(err.message), err.message); cobrar = true; }
+      try { r = window.calcular(v); } catch (err) { erros.set(form.elements[err.campo] || botao, err.message); cobrar = true; }
     }
     for (const el of form.elements) {
       if (erros.has(el) && !cobrar && !el.hasAttribute('aria-describedby')) continue;

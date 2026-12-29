@@ -67,7 +67,7 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=11a11375"></script><script>window.calcular=function (v) {
     const op = { regime: v.regime, custos: v.custos, deps: v.deps }, mei = v.regime === 'mei';
     const c = CLT.cltAnual(v.sal, v.deps, v.beneficios), p = CLT.pjMensal(v.pj, op), empate = CLT.pjEmpate(c.porMes, op);
     const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -83,5 +83,5 @@
       ['PJ: o que sai da nota no mês'], [mei ? 'Guia DAS do MEI' : 'Imposto do Simples', p.das],
       ...(mei ? [] : [['INSS de 11% sobre o pró-labore de ' + brl(p.proLabore), p.inss], ['Imposto de Renda do pró-labore', p.irrf]]),
       ['Custos informados', p.custos]], nota };
-  };</script><script src="assets/app.js?v=b9a49163"></script>
+  };</script><script src="assets/app.js?v=5e813ddd"></script>
 </body></html>

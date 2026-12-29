@@ -55,7 +55,7 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=11a11375"></script><script>window.calcular=function (v) {
     const r = CLT.avisoPrevio({ sal: v.sal, admissao: v.admissao, comunicacao: v.comunicacao, tipo: v.tipo, trabalhado: v.forma === 'sim' });
     const dias = String(r.dias).replace('.', ',') + ' dias', data = r.fim && r.fim.split('-').reverse().join('/');
     const l = [['Anos completos de empresa', String(r.anos)]];
@@ -80,5 +80,5 @@
       nota = 'O aviso indenizado conta como tempo de serviço. Por isso, a data de saída na carteira é o fim do aviso, e não o último dia trabalhado.';
     }
     return { linhas: l, nota: nota + ' Para ver o total a receber, use a <a href="rescisao.html">calculadora de rescisão</a>.' };
-  };</script><script src="assets/app.js?v=b9a49163"></script>
+  };</script><script src="assets/app.js?v=5e813ddd"></script>
 </body></html>

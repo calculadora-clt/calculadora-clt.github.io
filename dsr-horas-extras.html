@@ -43,11 +43,11 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=11a11375"></script><script>window.calcular=function (v) {
     const antiga = v.regra === 'antiga';
     const he = CLT.horaExtra(v.sal, Number(v.jornada), v.h50, v.h100);
     const dsr = antiga ? CLT.dsrHorasExtras(he.total, v.uteis, v.descansos) : CLT.dsrUmSexto(he.total);
     return { linhas: [['Valor da hora normal', he.valorHora], ['Total de horas extras', he.total], ['DSR sobre horas extras', dsr, 1], ['Horas extras + DSR', he.total + dsr]],
       nota: 'Valor bruto, antes de INSS e IR, a somar ao salário. Vale para horas extras habituais.' + (antiga ? ' Se você fazia 44 horas por semana, escolha a jornada de 220 h.' : '') };
-  };</script><script src="assets/app.js?v=b9a49163"></script>
+  };</script><script src="assets/app.js?v=5e813ddd"></script>
 </body></html>

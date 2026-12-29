@@ -61,7 +61,7 @@
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé"><a href="noticias.html">Notícias</a><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">INSS e Imposto de Renda pelas últimas tabelas oficiais, de 2026. A tabela do INSS de 2027 ainda não foi publicada. Página atualizada em 29/12/2026.</p></div></footer>
-<script src="assets/calc.js?v=90ba5514"></script><script>window.calcular=function (v) {
+<script src="assets/calc.js?v=11a11375"></script><script>window.calcular=function (v) {
     const r = CLT.limiteMei({ fat: v.fat, abertura: Number(v.abertura), atividade: v.atividade });
     const inicio = v.abertura === '0' ? '1º de janeiro de 2027' : 'a data de abertura';
     const texto = {
@@ -74,5 +74,5 @@
       r.excesso ? ['Passou do limite em', r.excesso, 1] : ['Falta para o limite', r.falta, 1],
       ['Situação', texto[0]], ['Guia DAS por mês em 2027', r.das]],
       nota: texto[1] + 'O valor do DAS é a soma das parcelas oficiais. Se a guia emitida pelo governo vier diferente, vale a guia.' };
-  };</script><script src="assets/app.js?v=b9a49163"></script>
+  };</script><script src="assets/app.js?v=5e813ddd"></script>
 </body></html>

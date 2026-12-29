@@ -281,6 +281,28 @@ eq(pagina('consignado-clt')[0], 962.99, 'pagina consignado margem'); exato(pagin
 eq(pagina('consignado-clt', { base: 17245, pct: 25, saldo: 15600 })[1], 4311.25, 'pagina consignado rescisao');
 eq(pagina('consignado-clt', { base: 17245, pct: 25 })[1], 4311.25, 'pagina consignado sem saldo mostra so o limite'); exato(pagina('consignado-clt', { base: 17245, pct: 25 }).length, 5, 'pagina consignado sem saldo');
 
+// cada erro de cálculo aponta um campo que existe na página
+for (const [nome, v, campo] of [
+  ['dsr-horas-extras', { regra: 'antiga', uteis: 0 }, 'uteis'], ['dsr-horas-extras', { regra: 'antiga', uteis: 28, descansos: 5 }, 'uteis'],
+  ['aviso-previo', { sal: 0, admissao: '2024-01-10', comunicacao: '2026-01-10' }, 'sal'], ['aviso-previo', { admissao: '2026-01-10', comunicacao: '2024-01-10' }, 'comunicacao'],
+  ['fgts', { sal: 0 }, 'sal'], ['fgts', { meses: 0 }, 'meses'], ['fgts', { saldo: 0, saques: 9999999 }, 'saques'],
+  ['rescisao', { admissao: '2026-01-10', saida: '2024-01-10' }, 'saida'],
+  ['seguro-desemprego', { media: 0 }, 'media'], ['seguro-desemprego', { pedido: '1', carencia: 19 }, 'carencia'], ['seguro-desemprego', { pedido: '1', carencia: 12, meses36: 37 }, 'meses36'],
+  ['seguro-desemprego', { pedido: '1', carencia: 12, meses36: 11 }, 'meses36'], ['seguro-desemprego', { pedido: '2', carencia: 9, meses36: 12, intervalo: 0 }, 'intervalo'],
+  ['pis-2027', { media: 0 }, 'media'], ['primeiro-emprego', { sal: 0 }, 'sal'], ['primeiro-emprego', { meses: 25 }, 'meses'],
+  ['clt-x-pj', { sal: 0 }, 'sal'], ['clt-x-pj', { pj: 0 }, 'pj'], ['clt-x-pj', { pj: 60001 }, 'pj'], ['clt-x-pj', { pj: 9167, regime: 'mei' }, 'pj'],
+  ['consignado-clt', { sal: 0 }, 'sal'], ['consignado-clt', { faltas: 3000.01 }, 'faltas'], ['consignado-clt', { base: 5000, pct: 36, saldo: 100 }, 'pct'],
+]) {
+  let e = {};
+  try { pagina(nome, v); } catch (err) { e = err; }
+  exato(e.campo, campo, 'campo do erro em ' + nome + ' ' + JSON.stringify(v));
+  exato(require('./pages/' + nome).campos.some((c) => c.nome === campo), true, nome + ' tem o campo ' + campo);
+}
+// erro novo tem de dizer o campo: use erro('campo', 'texto') em calc.js e CLT.erro nas páginas
+for (const f of ['assets/calc.js', ...require('fs').readdirSync(__dirname + '/pages').map((x) => 'pages/' + x)]) {
+  exato(/throw new Error/.test(require('fs').readFileSync(__dirname + '/' + f, 'utf8')), false, f + ' lança erro sem campo');
+}
+
 // leitura dos números digitados: usa a função ler() do próprio app.js, que só roda no navegador
 const fonteLer = require('fs').readFileSync(require('path').join(__dirname, 'assets/app.js'), 'utf8').match(/^  function ler\(texto\) \{[\s\S]*?^  \}/m);
 if (!fonteLer) { console.error('FALHOU: function ler(texto) não encontrada em assets/app.js'); process.exitCode = 1; } else {

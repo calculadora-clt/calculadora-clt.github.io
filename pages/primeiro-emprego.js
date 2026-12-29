@@ -11,8 +11,8 @@ module.exports = {
     { nome: 'aliquota', rotulo: 'Tipo de empresa', tipo: 'select', valor: '6', opcoes: [['2', 'Microempresa (2%)'], ['4', 'Empresa de pequeno porte ou entidade sem fins lucrativos (4%)'], ['6', 'Demais empresas (6%)']] },
   ],
   calcular: function (v) {
-    if (!(v.sal > 0)) throw new Error('Informe o salário');
-    if (!(v.meses >= 6 && v.meses <= 24)) throw new Error('O contrato de primeiro emprego dura de 6 a 24 meses');
+    if (!(v.sal > 0)) throw CLT.erro('sal', 'Informe o salário');
+    if (!(v.meses >= 6 && v.meses <= 24)) throw CLT.erro('meses', 'O contrato de primeiro emprego dura de 6 a 24 meses');
     const p = CLT.depositosFgts(v.sal, v.meses, Number(v.aliquota)), c = CLT.depositosFgts(v.sal, v.meses);
     return { linhas: [
       ['Depósito por mês no primeiro emprego (' + v.aliquota + '%)', p.deposito], ['Depósito por mês no contrato comum (8%)', c.deposito],
