@@ -18,7 +18,7 @@ module.exports = {
   },
   oferta: `<aside class="oferta"><div class="capa" aria-hidden="true"><span>Pacote CLT 2027</span><i></i><small>Guia, planilha de horas extras e Kit Rescisão</small></div><div><h2>E as horas extras do mês inteiro?</h2><p>Para uma conta só, use esta calculadora, grátis. Para anotar o ponto e somar o mês, basta a <a href="https://pay.kiwify.com.br/J0U1OiQ" rel="nofollow" style="color:inherit">planilha, de R$ 14,90</a>. O pacote só vale se você também quer o guia do holerite e o Kit Rescisão. INSS e IR pelas tabelas de 2026. Material informativo.</p><p><a class="botao" href="https://pay.kiwify.com.br/vMV2RnH" rel="nofollow">Ver o pacote na Kiwify</a> <span class="valor">Tudo por R$ 39,90</span></p></div></aside>`,
   conteudo: `<h2>Como calcular a hora extra</h2>
-<p>Divida o salário pela jornada mensal para achar o valor da hora normal. A hora extra vale pelo menos 50% a mais em dias comuns. O trabalho em dia de folga ou feriado, sem outra folga para compensar, é pago em dobro. Convenções coletivas podem garantir percentuais maiores.</p>
+<p>Divida o salário pela jornada mensal para achar o valor da hora normal. A hora extra vale pelo menos 50% a mais em dias comuns. O trabalho em dia de folga ou feriado, sem outra folga para compensar, é pago em dobro: veja a conta do <a href="feriado-trabalhado.html">feriado trabalhado</a>. Convenções coletivas podem garantir percentuais maiores.</p>
 <p>Exemplo: salário de R$ 2.100 e jornada de 210 horas dão R$ 10 por hora. A hora extra a 50% vale R$ 15, e a 100% vale R$ 20.</p>
 <h2>Qual jornada mensal usar</h2>
 <table><tr><th>Quando a hora foi trabalhada</th><th>Jornada máxima</th><th>Divida o salário por</th></tr>

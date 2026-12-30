@@ -28,7 +28,7 @@ module.exports = {
 <p>Quem recebe por hora, dia, tarefa ou peça deve ter o valor da unidade ajustado, para que a remuneração do mês não caia. Para quem ganha o piso nacional, veja o valor da hora no <a href="salario-minimo-2027.html">salário mínimo de 2027</a>.</p>
 <h2>Duas folgas por semana</h2>
 <p>Cada folga tem 24 horas seguidas, e uma delas deve cair, de preferência, no domingo. As duas podem ser juntas ou separadas, e não precisam ser no sábado e no domingo. Uma semana com só uma folga exige convenção ou acordo coletivo, com média de duas folgas por semana no mês.</p>
-<p>Para quem recebe por mês, a segunda folga não aumenta o salário, porque o descanso já está incluído nele.</p>
+<p>Para quem recebe por mês, a segunda folga não aumenta o salário, porque o descanso já está incluído nele. O <a href="feriado-trabalhado.html">feriado trabalhado</a> continua com regra própria: outra folga ou pagamento em dobro.</p>
 <h2>A regra das 8h24 por dia</h2>
 <p>O limite normal continua em 8 horas por dia, e 42 horas em cinco dias dão 8 horas e 24 minutos. O STF decidiu que, até 15/12/2027, a empresa pode adotar cinco dias de 8h24 sem pagar hora extra pelos 24 minutos, se não houver convenção ou acordo coletivo com outra distribuição.</p>
 <ul><li>O que passar de 8h24 no dia ou de 42 horas na semana, sem compensação válida, é hora extra.</li>

@@ -66,6 +66,16 @@
     return { valorHora: r2(vh), extra50: r2(v50), extra100: r2(v100), total: r2(v50 + v100) };
   }
 
+  // mensalista: o salário já paga o descanso; o trabalho sem folga vale mais 2 dias (Lei 605/1949, art. 9º; Súmula 146 do TST)
+  // doze = escala 12x36: feriado já pago no salário e compensado (CLT, art. 59-A, parágrafo único)
+  function feriadoTrabalhado({ sal, feriados, folgas = 0, doze = false }) {
+    if (!(sal > 0)) throw erro('sal', 'Informe o salário');
+    if (!(feriados > 0)) throw erro('feriados', 'Informe pelo menos 1 feriado trabalhado');
+    if (folgas > feriados) throw erro('folgas', 'As folgas não podem passar dos feriados trabalhados');
+    const emDobro = doze ? 0 : feriados - folgas, extra = r2(sal / 30 * 2 * emDobro);
+    return { dia: r2(sal / 30), emDobro, extra, total: r2(sal + extra) };
+  }
+
   // regra desde 16/12/2026 (Portaria MTE 2.041/2026, art. 11, § 7º): 1/6 das extras da semana, logo 1/6 do total do mês
   const dsrUmSexto = (extras) => r2(extras / 6);
 
@@ -309,6 +319,6 @@
     return { materiais: r2(mat), trabalho: r2(trabalho), fixo: r2(fixo), custo: r2(custo), preco, taxas: r2(r2(preco * taxa / 100) + taxaFixa), lucro: r2(lucro(preco)), somado, lucroSomado: r2(lucro(somado)) };
   }
 
-  const api = { T, erro, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, margemConsignado, consignadoRescisao, precoVenda, meses13, mesesFerias, anosCompletos };
+  const api = { T, erro, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, feriadoTrabalhado, dsrUmSexto, dsrHorasExtras, adicionalNoturno, avisoPrevio, depositosFgts, fgts, rescisao, seguroDesemprego, limiteMei, abonoPis, cltAnual, pjMensal, pjEmpate, margemConsignado, consignadoRescisao, precoVenda, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

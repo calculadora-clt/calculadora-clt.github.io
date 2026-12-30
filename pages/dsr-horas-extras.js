@@ -38,7 +38,7 @@ module.exports = {
 <tr><td>24</td><td>6</td><td>R$ 37,50</td><td>R$ 25,00</td></tr></table>
 <p>Em dezembro de 2026, faça duas contas: uma com as horas extras até o dia 15 e outra com as horas a partir do dia 16.</p>
 <h2>E os feriados?</h2>
-<p>A regra de 1/6 trata do descanso semanal. A portaria não diz como calcular o reflexo das horas extras nos feriados que caem em outros dias, e esta calculadora não soma esse valor. Confira o que a convenção coletiva da sua categoria prevê, porque ela pode trazer regra mais favorável.</p>
+<p>A regra de 1/6 trata do descanso semanal. A portaria não diz como calcular o reflexo das horas extras nos feriados que caem em outros dias, e esta calculadora não soma esse valor. Confira o que a convenção coletiva da sua categoria prevê, porque ela pode trazer regra mais favorável. Trabalhou no feriado? Calcule o <a href="feriado-trabalhado.html">pagamento em dobro</a>.</p>
 <p>Fontes: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf">Portaria MTE 2.041/2026</a> e <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1">perguntas e respostas do Ministério do Trabalho</a> (pergunta 22).</p>`,
   faq: [
     ['Com duas folgas por semana, o DSR sobre horas extras dobra?', 'Não. As duas folgas são remuneradas em conjunto e valem um dia de trabalho. O reflexo é de 1/6 do total de horas extras da semana, uma única vez.'],

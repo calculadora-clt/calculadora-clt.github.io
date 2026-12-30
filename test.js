@@ -296,6 +296,21 @@ exato(C.precoVenda(dez).preco, 14.29, 'margem de 30%'); exato(C.precoVenda(dez).
 exato(C.precoVenda({ ...dez, margem: 50 }).preco, 20, 'preco redondo nao ganha 1 centavo');
 exato(pagina('calculadora-de-preco')[0], 12.5, 'pagina preco: bolo de pote da planilha');
 
+// feriado trabalhado, contas feitas à mão: salário ÷ 30 x 2 por feriado sem folga
+for (const [v, dia, emDobro, extra, total] of [
+  [{ sal: 3000, feriados: 1 }, 100, 1, 200, 3200],
+  [{ sal: 1743, feriados: 1 }, 58.1, 1, 116.2, 1859.2], // o dia do mínimo de 2027 confere com o Decreto 13.219
+  [{ sal: 2000, feriados: 3, folgas: 1 }, 66.67, 2, 266.67, 2266.67], // arredonda só no fim: 4 x 66,67 daria 266,68
+  [{ sal: 3000, feriados: 2, folgas: 2 }, 100, 0, 0, 3000],
+  [{ sal: 3000, feriados: 2, doze: true }, 100, 0, 0, 3000],
+]) {
+  const x = C.feriadoTrabalhado(v), caso = 'feriado ' + JSON.stringify(v);
+  exato(x.dia, dia, caso + ' dia'); exato(x.emDobro, emDobro, caso + ' em dobro'); exato(x.extra, extra, caso + ' extra'); exato(x.total, total, caso + ' total');
+}
+exato(pagina('feriado-trabalhado')[0], 140, 'pagina feriado: exemplo do texto'); exato(pagina('feriado-trabalhado')[4], 2240, 'pagina feriado total');
+exato(pagina('feriado-trabalhado', { folgas: 1 })[0], 0, 'pagina feriado com folga'); exato(pagina('feriado-trabalhado', { escala: '12x36' })[0], 0, 'pagina feriado 12x36');
+exato(C.horaExtra(2100, 210, 0, 8.4).extra100, 168, 'feriado pago por hora, exemplo do texto');
+
 // cada erro de cálculo aponta um campo que existe na página
 for (const [nome, v, campo] of [
   ['dsr-horas-extras', { regra: 'antiga', uteis: 0 }, 'uteis'], ['dsr-horas-extras', { regra: 'antiga', uteis: 28, descansos: 5 }, 'uteis'],
@@ -307,6 +322,7 @@ for (const [nome, v, campo] of [
   ['pis-2027', { media: 0 }, 'media'], ['primeiro-emprego', { sal: 0 }, 'sal'], ['primeiro-emprego', { meses: 25 }, 'meses'],
   ['clt-x-pj', { sal: 0 }, 'sal'], ['clt-x-pj', { pj: 0 }, 'pj'], ['clt-x-pj', { pj: 60001 }, 'pj'], ['clt-x-pj', { pj: 9167, regime: 'mei' }, 'pj'],
   ['consignado-clt', { sal: 0 }, 'sal'], ['consignado-clt', { faltas: 3000.01 }, 'faltas'], ['consignado-clt', { base: 5000, pct: 36, saldo: 100 }, 'pct'],
+  ['feriado-trabalhado', { sal: 0 }, 'sal'], ['feriado-trabalhado', { feriados: 0 }, 'feriados'], ['feriado-trabalhado', { folgas: 2 }, 'folgas'],
   ['calculadora-de-preco', { rende: 0 }, 'rende'], ['calculadora-de-preco', { horas: 0 }, 'horas'], ['calculadora-de-preco', { taxa: 75 }, 'margem'],
 ]) {
   let e = {};
