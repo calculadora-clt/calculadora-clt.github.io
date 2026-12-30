@@ -106,6 +106,11 @@ button:active, .botao:active { transform: scale(.98); }
 .calc .aviso { grid-column: 1 / -1; padding: 16px 32px; }
 .inicio .calc .aviso { padding: 12px 26px 16px; font-size: 14px; }
 
+/* mandar a calculadora: só depois de haver resultado */
+.mandar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; padding: 20px 32px 0; font-size: 15px; line-height: 1.4; color: var(--suave); }
+#resultado:has(.vazio) + .mandar { display: none; }
+.inicio .mandar { padding: 16px 26px 0; }
+
 /* resultado: a resposta, por isso amarela nos dois modos */
 #resultado { display: flex; flex-direction: column; gap: 18px; padding: 30px 32px; background: var(--sol); color: var(--no-sol); scroll-margin-top: 12px; }
 .inicio #resultado { padding: 18px 26px 22px; gap: 12px; }
@@ -256,8 +261,9 @@ main { padding: 0 var(--margem) 88px; }
 .outras { padding-top: 64px; }
 .outras h2 { margin: 0 0 18px; }
 .outras ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
-.outras a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--ceu-suave); color: var(--tinta); font-weight: 700; text-decoration: none; }
-.outras a:hover { background: var(--sol); color: var(--no-sol); }
+.outras a, .mandar a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--ceu-suave); color: var(--tinta); font-weight: 700; text-decoration: none; }
+.outras a:hover, .mandar a:hover { background: var(--sol); color: var(--no-sol); }
+.mandar a { padding: 0 18px; }
 
 footer { background: var(--ceu); padding: 48px var(--margem) 40px; color: var(--no-ceu); }
 footer .logo { font-size: clamp(28px, 5vw, 56px); gap: .35em; }
@@ -302,6 +308,7 @@ footer .letra { max-width: 80ch; font-size: 15px; }
   form, .inicio form { padding: 20px 18px; }
   #resultado, .inicio #resultado { padding: 18px 18px 22px; }
   .calc .aviso, .inicio .calc .aviso { padding: 14px 18px 16px; }
+  .mandar, .inicio .mandar { padding: 18px 18px 0; }
   .novidades { padding-top: 52px; }
   .avisos, .porque { grid-template-columns: minmax(0, 1fr); }
   #calculadoras { margin-top: 44px; padding-block: 52px 28px; }

@@ -115,10 +115,14 @@ ${n.link ? `<p><a class="botao" href="${n.pagina === 'index' ? './' : n.pagina +
 }
 if (noticias.length) pages.push(paginaDaLista(), ...noticias.map(paginaDaNoticia));
 
+// link pronto no HTML, fora do alcance do script: os números digitados não têm como entrar nele
+const zap = (p) => 'https://wa.me/?text=' + encodeURIComponent(`${TRADUCAO[p.slug]?.[0] || p.curto + '.'} Esta calculadora faz a conta de graça: ${url(p)}`);
+
 function calculadora(p) {
   return `<section class="calc" aria-label="Calculadora de ${esc(p.curto.toLowerCase())}">
 <form id="calc" novalidate>${p.campos.map(campo).join('\n')}<button type="submit">Calcular</button></form>
 <div id="resultado" tabindex="-1" aria-live="polite"><p class="vazio">Preencha os dados e toque em Calcular para ver o resultado.</p></div>
+<p class="mandar"><a href="${zap(p)}" target="_blank" rel="noopener">Mandar a calculadora no WhatsApp</a> <span>Vai só o link, sem os seus números.</span></p>
 <p class="aviso">${p.aviso || `${TABELAS} Estimativa: não substitui o cálculo do RH ou de um contador.`}</p></section>
 <a class="fixo" id="fixo" href="#resultado" hidden><span></span><strong></strong></a>`;
 }
