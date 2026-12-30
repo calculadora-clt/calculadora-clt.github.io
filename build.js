@@ -75,6 +75,15 @@ const nomeGrupo = (g) => (g === 'Outras' ? 'MEI e outros' : g);
 const lista = () => `<div class="perguntas">${grupos.map(([g, l]) => `<div class="grupo"><h3>${nomeGrupo(g)}</h3><ul>${l.map((c) => `<li><a href="${c.slug}.html"><span><strong>${TRADUCAO[c.slug]?.[0] || c.curto}</strong><span>${TRADUCAO[c.slug] ? c.curto : c.sub}</span></span>${SETA}</a></li>`).join('')}</ul></div>`).join('')}</div>`;
 const capa = '<div class="capa" aria-hidden="true"><span>Guia do Trabalhador CLT</span><i></i><small>Holerite, férias, 13º, horas extras e rescisão</small></div>';
 const oferta = `<aside class="oferta">${capa}<div><h2>Entenda cada linha do seu holerite</h2><p>O Guia do Trabalhador CLT explica as regras por trás dos cálculos e o que fazer quando o valor está errado, com modelos de mensagem para o RH.</p><p><a class="botao" href="guia.html">Conhecer o guia</a> <span class="valor">PDF por R$ 19,90</span></p></div></aside>`;
+// AdSense: ponha aqui o código da conta aprovada (ca-pub-...) e rode node build.js. Vazio, nenhum script de terceiros entra no site.
+const ADSENSE = '';
+if (ADSENSE && !/^ca-pub-\d{16}$/.test(ADSENSE)) throw new Error('ADSENSE inválido: use ca-pub- e 16 números');
+const PRODUTOS = {
+  pacote: ['Pacote CLT 2027', 'Guia, planilha de horas extras e Kit Rescisão juntos.', 'R$ 39,90', 'vMV2RnH'],
+  planilha: ['Planilha de Horas Extras 2027', 'Digite os horários e veja horas extras, DSR e banco de horas do mês.', 'R$ 14,90', 'J0U1OiQ'],
+  mei: ['Kit MEI 2027', 'Planilha de vendas, limite de R$ 110 mil e DAS, com guia em PDF.', 'R$ 19,90', 'eXIEOem'],
+};
+const anuncio = (p) => { const [n, t, v, id] = PRODUTOS[p.grupo === 'Horas e jornada' ? 'planilha' : p.grupo === 'Outras' ? 'mei' : 'pacote']; return `<aside class="anuncio" aria-label="Publicidade"><small>Publicidade</small><p><strong>${n}</strong> ${t}</p><a href="https://pay.kiwify.com.br/${id}" rel="nofollow">Ver por ${v}</a></aside>`; };
 const ofertaKit = `<aside class="oferta"><div class="capa" aria-hidden="true"><span>Kit Rescisão 2027</span><i></i><small>Planilha de conferência e guia em PDF</small></div><div><h2>Compare com o termo da empresa, linha por linha</h2><p>O Kit Rescisão traz uma planilha que aponta a diferença em cada verba e um PDF com checklist, prazos e 5 mensagens prontas para o RH. INSS e Imposto de Renda pelas tabelas de 2026. Material informativo.</p><p><a class="botao" href="https://pay.kiwify.com.br/GugCCAb" rel="nofollow">Comprar o kit</a> <span class="valor">Planilha e PDF por R$ 24,90</span></p></div></aside>`;
 
 const data = (d, op = { day: 'numeric', month: 'long', year: 'numeric' }) => `<time datetime="${d}">${new Date(d).toLocaleDateString('pt-BR', { ...op, timeZone: 'UTC' })}</time>`;
@@ -151,13 +160,13 @@ function render(p) {
 <link rel="canonical" href="${url(p)}"><link rel="icon" href="assets/icone.svg" type="image/svg+xml"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#a9cdff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17335f" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${ativo('style.css')}">
 <meta property="og:site_name" content="${SITE}"><meta property="og:title" content="${esc(p.titulo)}"><meta property="og:description" content="${esc(p.descricao)}"><meta property="og:type" content="${p.noticia ? 'article' : 'website'}"><meta property="og:url" content="${url(p)}"><meta property="og:image" content="${BASE}/assets/og.png"><meta property="og:locale" content="pt_BR">
-${site}${faq}${p.cabeca || ''}</head><body class="${home ? 'inicio' : p.noticia ? 'noticia' : 'interna'}">
+${site}${faq}${p.cabeca || ''}${ADSENSE && p.slug !== 'privacidade' ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>` : ''}</head><body class="${home ? 'inicio' : p.noticia ? 'noticia' : 'interna'}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="topo${p.campos ? ' com-calc' : ''}"><header><a class="logo" href="./">${LOGO}<span>Descomplicando <b>CLT</b></span></a>
 <nav aria-label="Principal">${noticias.length ? `<a href="noticias.html"${aqui('noticias')}>Notícias</a>` : ''}<details class="menu"><summary><span class="grande">Calculadoras</span><span class="pequeno">Menu</span></summary><div>${grupos.map(([g, l]) => `<div><p>${nomeGrupo(g)}</p>${l.map((c) => `<a href="${c.slug}.html"${c === p ? ' aria-current="page"' : ''}>${c.curto.replace(/ (?=h$)/, '\u00a0')}</a>`).join('')}</div>`).join('')}<div class="pequeno"><p>O site</p><a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a></div></div></details><a class="grande" href="guia.html"${aqui('guia')}>Guia</a><a class="grande" href="sobre.html"${aqui('sobre')}>Sobre</a></nav></header>
 ${home ? `<div class="abertura">${titulo}${calculadora(calc)}</div>` : titulo}</div>
 <main id="conteudo">
-${p.campos ? `${calculadora(p)}${nbsp(corpo)}${nbsp(p.oferta || (p.grupo === 'Saída da empresa' ? ofertaKit : oferta))}${outras}` : nbsp(corpo)}${nbsp(p.depois || '')}</main>
+${p.campos ? `${calculadora(p)}${nbsp(anuncio(p))}${nbsp(corpo)}${nbsp(p.oferta || (p.grupo === 'Saída da empresa' ? ofertaKit : oferta))}${outras}` : nbsp(corpo)}${nbsp(p.depois || '')}</main>
 <footer><div><a class="logo" href="./">${LOGO}<span>Descomplicando <b>CLT</b></span></a>
 <p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
 <nav aria-label="Rodapé">${noticias.length ? '<a href="noticias.html">Notícias</a>' : ''}<a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
@@ -173,3 +182,4 @@ ${pages.map((p) => `<url><loc>${url(p)}</loc><lastmod>${p.lastmod || hoje}</last
 </urlset>`);
 fs.writeFileSync(path.join(__dirname, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log('Geradas', pages.length, 'páginas');
+if (ADSENSE) fs.writeFileSync(path.join(__dirname, 'ads.txt'), `google.com, ${ADSENSE.slice(3)}, DIRECT, f08c47fec0942fa0\n`);

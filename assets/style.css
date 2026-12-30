@@ -215,6 +215,13 @@ main { padding: 0 var(--margem) 88px; }
 .porque p { margin: 0; font-size: 20px; }
 
 /* ofertas */
+.anuncio { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; align-items: center; margin: 32px 0 0; padding: 16px 20px; border-radius: 18px; background: var(--painel); color: #d6e6ff; }
+.anuncio small { grid-column: 1 / -1; font-size: 13px; color: #b9d0f2; }
+.anuncio p { margin: 0; max-width: none; }
+.anuncio strong { display: block; color: #fff; }
+.anuncio a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--sol); color: var(--no-sol); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.anuncio a:hover { background: #ffd970; }
+@media (max-width: 560px) { .anuncio { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
 .oferta, .compra { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 52px; align-items: center; margin: 72px 0 0; padding: 48px 56px; border-radius: 28px; background: var(--painel); color: #d6e6ff; }
 .oferta h2, .compra h2 { color: #fff; margin: 0 0 12px; }
 .oferta p, .compra p { margin: 0 0 20px; max-width: 56ch; }
