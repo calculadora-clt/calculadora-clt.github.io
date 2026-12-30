@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const BASE = 'https://descomplicandoclt.com.br';
 const SITE = 'Descomplicando CLT';
-const hoje = new Date().toISOString().slice(0, 10);
+const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); // AAAA-MM-DD no Brasil; em UTC, a data vira às 21h
 
 const pages = fs.readdirSync(path.join(__dirname, 'pages')).filter((f) => f.endsWith('.js')).sort()
   .map((f) => require('./pages/' + f));
@@ -52,6 +52,7 @@ const TRADUCAO = {
   'salario-minimo-2027': ['Quanto é o mínimo em 2027?', 'Piso nacional', 'o menor salário para a jornada completa'],
   'consignado-clt': ['Quanto o consignado pode tirar do meu salário?', 'Margem consignável', 'o máximo que as parcelas podem tirar do seu salário'],
   'hora-extra': ['Quanto vale a minha hora extra?', 'H.E. 50%', 'sua hora normal e mais metade'],
+  'feriado-trabalhado': ['Trabalhei no feriado: quanto recebo?', 'Feriado em dobro', 'o que entra além do salário se não houver outra folga'],
   'adicional-noturno': ['Quanto a mais por trabalhar de noite?', 'Adic. noturno', 'o extra de quem trabalha de noite'],
   'dsr-horas-extras': ['Hora extra aumenta a minha folga paga?', 'Reflexo DSR', 'a parte das extras na sua folga paga'],
   'jornada-42-horas': ['Quanto vale a minha hora com 42 horas?', 'Divisor 210', 'por quanto dividir o salário para achar a sua hora'],
