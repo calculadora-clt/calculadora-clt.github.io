@@ -76,7 +76,7 @@ const lista = () => `<div class="perguntas">${grupos.map(([g, l]) => `<div class
 const capa = '<div class="capa" aria-hidden="true"><span>Guia do Trabalhador CLT</span><i></i><small>Holerite, férias, 13º, horas extras e rescisão</small></div>';
 const oferta = `<aside class="oferta">${capa}<div><h2>Entenda cada linha do seu holerite</h2><p>O Guia do Trabalhador CLT explica as regras por trás dos cálculos e o que fazer quando o valor está errado, com modelos de mensagem para o RH.</p><p><a class="botao" href="guia.html">Conhecer o guia</a> <span class="valor">PDF por R$ 19,90</span></p></div></aside>`;
 // AdSense: ponha aqui o código da conta aprovada (ca-pub-...) e rode node build.js. Vazio, nenhum script de terceiros entra no site.
-const ADSENSE = '';
+const ADSENSE = 'ca-pub-1530573242710743';
 if (ADSENSE && !/^ca-pub-\d{16}$/.test(ADSENSE)) throw new Error('ADSENSE inválido: use ca-pub- e 16 números');
 const PRODUTOS = {
   pacote: ['Pacote CLT 2027', 'Guia, planilha de horas extras e Kit Rescisão juntos.', 'R$ 39,90', 'vMV2RnH'],
@@ -168,7 +168,7 @@ ${home ? `<div class="abertura">${titulo}${calculadora(calc)}</div>` : titulo}</
 <main id="conteudo">
 ${p.campos ? `${calculadora(p)}${nbsp(anuncio(p))}${nbsp(corpo)}${nbsp(p.oferta || (p.grupo === 'Saída da empresa' ? ofertaKit : oferta))}${outras}` : nbsp(corpo)}${nbsp(p.depois || '')}</main>
 <footer><div><a class="logo" href="./">${LOGO}<span>Descomplicando <b>CLT</b></span></a>
-<p>Os cálculos são feitos no seu navegador. Nada é enviado.</p>
+<p>Os cálculos são feitos no seu navegador. Seus números não são enviados.</p>
 <nav aria-label="Rodapé">${noticias.length ? '<a href="noticias.html">Notícias</a>' : ''}<a href="guia.html">Guia em PDF</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></nav>
 <p class="letra">${TABELAS} Página atualizada em ${(p.lastmod || hoje).split('-').reverse().join('/')}.</p></div></footer>
 ${calc ? `<script src="${ativo('calc.js')}"></script><script>window.calcular=${calc.calcular.toString()};</script>` : ''}<script src="${ativo('app.js')}"></script>
